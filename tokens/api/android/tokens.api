@@ -30,10 +30,12 @@ public final class com/senalflow/ui/tokens/SfSizes {
 	public final fun getLinkIllustrationTall-D9Ej5fM ()F
 	public final fun getListItemMinHeight-D9Ej5fM ()F
 	public final fun getMinTouchTarget-D9Ej5fM ()F
+	public final fun getPinnedBottomMinHeight-D9Ej5fM ()F
 	public final fun getPlayButton-D9Ej5fM ()F
 	public final fun getPlayIcon-D9Ej5fM ()F
 	public final fun getPlayRing-D9Ej5fM ()F
 	public final fun getPlayRingStroke-D9Ej5fM ()F
+	public final fun getReadableWidth-D9Ej5fM ()F
 	public final fun getStatusDot-D9Ej5fM ()F
 }
 

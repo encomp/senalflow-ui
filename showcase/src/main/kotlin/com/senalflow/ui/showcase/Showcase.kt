@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -36,6 +37,7 @@ import com.senalflow.ui.SfIcon
 import com.senalflow.ui.SfIconButton
 import com.senalflow.ui.SfLinkIllustration
 import com.senalflow.ui.SfPlayButton
+import com.senalflow.ui.SfScrollScreen
 import com.senalflow.ui.SfTextTone
 import com.senalflow.ui.SfListItem
 import com.senalflow.ui.SfStatusDot
@@ -110,6 +112,10 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         }
         Text("SfPlayButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfPlayButton(playing = false, onClick = {}, contentDescription = "Play")
+        Text("SfScrollScreen", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        SfScrollScreen(Modifier.height(260.dp), bottom = { SfButton("Pair a tablet", {}, Modifier.fillMaxWidth()) }) {
+            repeat(4) { SfListItem("Tablet ${it + 1}", supporting = "Online") }
+        }
         Text("SfDialog", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfButton("Show the confirm dialog", { showDialog = true }, variant = SfButtonVariant.Tonal)
         if (showDialog) {

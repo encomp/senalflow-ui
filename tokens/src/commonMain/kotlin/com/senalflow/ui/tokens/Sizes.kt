@@ -30,4 +30,10 @@ public object SfSizes {
     /** Link illustration: height with up to two tablets; three need [linkIllustrationTall]. */
     public val linkIllustration: Dp = 84.dp
     public val linkIllustrationTall: Dp = 124.dp
+
+    /** Widest a phone-style column grows on Medium and Expanded windows (Material's Medium breakpoint). */
+    public val readableWidth: Dp = 600.dp
+
+    /** Below this window height a pinned bottom area would leave too little room to scroll. */
+    public val pinnedBottomMinHeight: Dp = 440.dp
 }

@@ -91,6 +91,9 @@ class ScreenshotTest {
     @Test fun sfLinkIllustration_light() = capture("sfLinkIllustration_light") { SfTheme(false) { OnBackground { LinkSample() } } }
     @Test fun sfLinkIllustration_dark() = capture("sfLinkIllustration_dark") { SfTheme(true) { OnBackground { LinkSample() } } }
 
+    @Test fun sfScrollScreen_light() = capture("sfScrollScreen_light") { SfTheme(false) { ScrollSample() } }
+    @Test fun sfScrollScreen_dark() = capture("sfScrollScreen_dark") { SfTheme(true) { ScrollSample() } }
+
     private fun capture(name: String, content: @Composable () -> Unit) =
         captureRoboImage("screenshots/$name.png", content = content)
 }
@@ -176,4 +179,13 @@ private fun Scaled(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = 2f)) {
         Box(Modifier.width(260.dp)) { content() }
     }
+}
+
+@Composable
+private fun ScrollSample() = SfScrollScreen(
+    Modifier.size(320.dp, 460.dp),
+    bottom = { SfButton("Pair a tablet", {}, Modifier.fillMaxWidth()) },
+) {
+    SfText("Tablets", style = SfTextStyle.Headline)
+    repeat(6) { SfListItem("Tablet ${it + 1}", supporting = "Online") }
 }

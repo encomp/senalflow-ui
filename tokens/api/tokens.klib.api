@@ -5,7 +5,7 @@
 // - Show manifest properties: true
 // - Show declarations: true
 
-// Library unique name: <senalflow-ui:tokens>
+// Library unique name: <com.senalflow.ui:tokens>
 final object com.senalflow.ui.tokens/SfColors { // com.senalflow.ui.tokens/SfColors|null[0]
     final val dark // com.senalflow.ui.tokens/SfColors.dark|{}dark[0]
         final fun <get-dark>(): androidx.compose.material3/ColorScheme // com.senalflow.ui.tokens/SfColors.dark.<get-dark>|<get-dark>(){}[0]
@@ -52,6 +52,8 @@ final object com.senalflow.ui.tokens/SfSizes { // com.senalflow.ui.tokens/SfSize
         final fun <get-listItemMinHeight>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.listItemMinHeight.<get-listItemMinHeight>|<get-listItemMinHeight>(){}[0]
     final val minTouchTarget // com.senalflow.ui.tokens/SfSizes.minTouchTarget|{}minTouchTarget[0]
         final fun <get-minTouchTarget>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.minTouchTarget.<get-minTouchTarget>|<get-minTouchTarget>(){}[0]
+    final val pinnedBottomMinHeight // com.senalflow.ui.tokens/SfSizes.pinnedBottomMinHeight|{}pinnedBottomMinHeight[0]
+        final fun <get-pinnedBottomMinHeight>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.pinnedBottomMinHeight.<get-pinnedBottomMinHeight>|<get-pinnedBottomMinHeight>(){}[0]
     final val playButton // com.senalflow.ui.tokens/SfSizes.playButton|{}playButton[0]
         final fun <get-playButton>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.playButton.<get-playButton>|<get-playButton>(){}[0]
     final val playIcon // com.senalflow.ui.tokens/SfSizes.playIcon|{}playIcon[0]
@@ -60,6 +62,8 @@ final object com.senalflow.ui.tokens/SfSizes { // com.senalflow.ui.tokens/SfSize
         final fun <get-playRing>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.playRing.<get-playRing>|<get-playRing>(){}[0]
     final val playRingStroke // com.senalflow.ui.tokens/SfSizes.playRingStroke|{}playRingStroke[0]
         final fun <get-playRingStroke>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.playRingStroke.<get-playRingStroke>|<get-playRingStroke>(){}[0]
+    final val readableWidth // com.senalflow.ui.tokens/SfSizes.readableWidth|{}readableWidth[0]
+        final fun <get-readableWidth>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.readableWidth.<get-readableWidth>|<get-readableWidth>(){}[0]
     final val statusDot // com.senalflow.ui.tokens/SfSizes.statusDot|{}statusDot[0]
         final fun <get-statusDot>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.statusDot.<get-statusDot>|<get-statusDot>(){}[0]
 }

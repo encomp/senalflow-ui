@@ -1,3 +1,9 @@
+public final class com/senalflow/ui/ComposableSingletons$SfScrollScreenKt {
+	public static final field INSTANCE Lcom/senalflow/ui/ComposableSingletons$SfScrollScreenKt;
+	public fun <init> ()V
+	public final fun getLambda$-2006945794$com_senalflow_ui_components ()Lkotlin/jvm/functions/Function3;
+}
+
 public final class com/senalflow/ui/SfButtonKt {
 	public static final fun SfButton (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLcom/senalflow/ui/SfButtonVariant;Lcom/senalflow/ui/SfIcon;Landroidx/compose/runtime/Composer;II)V
 }
@@ -60,6 +66,10 @@ public final class com/senalflow/ui/SfPlayButtonKt {
 
 public final class com/senalflow/ui/SfScreenKt {
 	public static final fun SfScreen (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/senalflow/ui/SfScrollScreenKt {
+	public static final fun SfScrollScreen (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfStatusDotKt {
