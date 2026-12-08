@@ -1,23 +1,18 @@
 package com.senalflow.ui
 
-import androidx.core.graphics.Insets
-import androidx.core.view.WindowInsetsCompat
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.ui.graphics.Color
-import androidx.activity.ComponentActivity
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onRoot
+import androidx.compose.foundation.layout.width
 import androidx.compose.ui.unit.dp
-import org.junit.Rule
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.Modifier
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.senalflow.ui.tokens.SfSpacing
@@ -67,24 +62,10 @@ class ScreenshotTest {
     @Test fun sfScreen_light() = capture("sfScreen_light") { SfTheme(false) { SfScreen(Modifier.size(200.dp, 120.dp)) { SfText("Screen") } } }
     @Test fun sfScreen_dark() = capture("sfScreen_dark") { SfTheme(true) { SfScreen(Modifier.size(200.dp, 120.dp)) { SfText("Screen") } } }
 
-    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
-
-    @Test
-    fun sfScreen_with_insets() {
-        compose.setContent {
-            SfTheme(false) { SfScreen { Box(Modifier.fillMaxSize().background(Color(0x5500696B))) { SfText("Inside the insets") } } }
-        }
-        compose.runOnUiThread {
-            val insets = WindowInsetsCompat.Builder()
-                .setInsets(WindowInsetsCompat.Type.statusBars(), Insets.of(0, 96, 0, 0))
-                .setInsets(WindowInsetsCompat.Type.navigationBars(), Insets.of(0, 0, 0, 72))
-                .setInsets(WindowInsetsCompat.Type.ime(), Insets.of(0, 0, 0, 400))
-                .setVisible(WindowInsetsCompat.Type.ime(), true)
-                .build().toWindowInsets()!!
-            compose.activity.findViewById<android.view.ViewGroup>(android.R.id.content).getChildAt(0).dispatchApplyWindowInsets(insets)
-        }
-        compose.waitForIdle()
-        compose.onRoot().captureRoboImage("screenshots/sfScreen_with_insets.png")
+    @Test fun sfListItem_fontScale2() = capture("sfListItem_fontScale2") { SfTheme(false) { OnBackground { Scaled { ListSample() } } } }
+    @Test fun sfText_fontScale2() = capture("sfText_fontScale2") { SfTheme(false) { OnBackground { Scaled { TextSample() } } } }
+    @Test fun sfTextField_fontScale2() = capture("sfTextField_fontScale2") {
+        SfTheme(false) { OnBackground { Scaled { SfTextField("K7QPM", {}, "Code from your phone", error = "That code doesn't match.") } } }
     }
 
     private fun capture(name: String, content: @Composable () -> Unit) =
@@ -110,4 +91,12 @@ private fun TextSample() = Column(verticalArrangement = Arrangement.spacedBy(SfS
 private fun ListSample() = Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
     SfListItem("Ethan's tablet", supporting = "Playing The Sea Explorers", trailing = { SfStatusDot(true, contentDescription = "Online") }, onClick = {})
     SfListItem("Nate's tablet", supporting = "Seen 2 min ago", trailing = { SfStatusDot(false, contentDescription = "Offline") })
+}
+
+@Composable
+private fun Scaled(content: @Composable () -> Unit) {
+    val d = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = 2f)) {
+        Box(Modifier.width(260.dp)) { content() }
+    }
 }

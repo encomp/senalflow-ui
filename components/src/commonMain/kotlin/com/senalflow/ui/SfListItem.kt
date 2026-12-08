@@ -12,7 +12,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextOverflow
 import com.senalflow.ui.tokens.SfSizes
 import com.senalflow.ui.tokens.SfSpacing
 
@@ -27,7 +26,7 @@ public fun SfListItem(
 ) {
     val row: @Composable () -> Unit = {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = SfSizes.listItemMinHeight).padding(horizontal = SfSpacing.m, vertical = SfSpacing.s),
+            Modifier.fillMaxWidth().heightIn(min = if (onClick != null) maxOf(SfSizes.listItemMinHeight, SfSizes.minTouchTarget) else SfSizes.listItemMinHeight).padding(horizontal = SfSpacing.m, vertical = SfSpacing.s),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(SfSpacing.m),
         ) {
@@ -38,8 +37,6 @@ public fun SfListItem(
                         supporting,
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
