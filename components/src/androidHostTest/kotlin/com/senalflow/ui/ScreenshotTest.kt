@@ -54,6 +54,9 @@ class ScreenshotTest {
         SfTheme(false) { OnBackground { SfTextField("K7QPM", {}, "Code from your phone", error = "That code doesn't match.") } }
     }
 
+    @Test fun sfTextField_mono_light() = capture("sfTextField_mono_light") { SfTheme(false) { OnBackground { MonoFieldSample() } } }
+    @Test fun sfTextField_mono_dark() = capture("sfTextField_mono_dark") { SfTheme(true) { OnBackground { MonoFieldSample() } } }
+
     @Test fun sfListItem_light() = capture("sfListItem_light") { SfTheme(false) { OnBackground { ListSample() } } }
     @Test fun sfListItem_dark() = capture("sfListItem_dark") { SfTheme(true) { OnBackground { ListSample() } } }
 
@@ -188,4 +191,10 @@ private fun ScrollSample() = SfScrollScreen(
 ) {
     SfText("Tablets", style = SfTextStyle.Headline)
     repeat(6) { SfListItem("Tablet ${it + 1}", supporting = "Online") }
+}
+
+@Composable
+private fun MonoFieldSample() = Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+    SfTextField("K7QPM-W3XRA-5TBCE-H4N2Z-Q", {}, "Code from your phone", mono = true)
+    SfTextField("", {}, "Code from your phone", mono = true, placeholder = "XXXXX-XXXXX-XXXXX-XXXXX-X")
 }

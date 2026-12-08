@@ -66,3 +66,7 @@ public val SfCodeStyle: TextStyle
             TextStyle(fontFamily = FontFamily(fonts), fontWeight = FontWeight.SemiBold, fontSize = 16.sp, letterSpacing = 1.sp)
         }
     }
+
+/** [SfCodeStyle] at the size of a field for typing the code (AgentSetup board: 22 sp). */
+public val SfCodeFieldStyle: TextStyle
+    @Composable get() = SfCodeStyle.copy(fontSize = 22.sp)

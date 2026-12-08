@@ -24,6 +24,7 @@ public final class com/senalflow/ui/tokens/SfSizes {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/senalflow/ui/tokens/SfSizes;
 	public final fun getBorder-D9Ej5fM ()F
+	public final fun getCodeField-D9Ej5fM ()F
 	public final fun getIcon-D9Ej5fM ()F
 	public final fun getIconTile-D9Ej5fM ()F
 	public final fun getLinkIllustration-D9Ej5fM ()F
@@ -54,6 +55,7 @@ public final class com/senalflow/ui/tokens/ShapesKt {
 }
 
 public final class com/senalflow/ui/tokens/TypeKt {
+	public static final fun getSfCodeFieldStyle (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
 	public static final fun getSfCodeStyle (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
 	public static final fun getSfTypography (Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/Typography;
 }

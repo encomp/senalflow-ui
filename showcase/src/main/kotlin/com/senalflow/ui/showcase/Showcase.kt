@@ -84,6 +84,7 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         Text("SfTextField", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfTextField("K7QPM", {}, "Code from your phone", Modifier.fillMaxWidth())
         SfTextField("K7QPM", {}, "Code from your phone", Modifier.fillMaxWidth(), error = "That code doesn't match.")
+        SfTextField("K7QPM-W3XRA-5TBCE-H4N2Z-Q", {}, "Code from your phone", Modifier.fillMaxWidth(), mono = true)
         Text("SfListItem and SfStatusDot", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfListItem("Ethan's tablet", supporting = "Playing The Sea Explorers", trailing = { SfStatusDot(true, contentDescription = "Online") }, onClick = {})
         SfListItem("Nate's tablet", supporting = "Seen 2 min ago", trailing = { SfStatusDot(false, contentDescription = "Offline") })

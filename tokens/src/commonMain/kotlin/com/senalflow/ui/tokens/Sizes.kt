@@ -18,6 +18,9 @@ public object SfSizes {
     /** The rounded square behind a row's leading icon. */
     public val iconTile: Dp = 44.dp
 
+    /** A field for typing a code (AgentSetup board). */
+    public val codeField: Dp = 64.dp
+
     /** Outlined button and field borders. */
     public val border: Dp = 2.dp
 
