@@ -24,6 +24,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import com.senalflow.ui.SfButton
+import com.senalflow.ui.SfListItem
+import com.senalflow.ui.SfStatusDot
+import com.senalflow.ui.SfText
+import com.senalflow.ui.SfTextField
+import com.senalflow.ui.SfTextStyle
 import com.senalflow.ui.SfTheme
 import com.senalflow.ui.tokens.SfCodeStyle
 import com.senalflow.ui.tokens.SfSpacing
@@ -55,6 +60,17 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfButton("Pair a tablet", {})
             SfButton("Play", {}, enabled = false)
         }
+        Text("SfText", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        SfText("Tablets", style = SfTextStyle.Title)
+        SfText("Playing The Sea Explorers")
+        SfText("Online", style = SfTextStyle.Label)
+        SfText("K7QPM-W3XRA", style = SfTextStyle.Mono)
+        Text("SfTextField", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        SfTextField("K7QPM", {}, "Code from your phone", Modifier.fillMaxWidth())
+        SfTextField("K7QPM", {}, "Code from your phone", Modifier.fillMaxWidth(), error = "That code doesn't match.")
+        Text("SfListItem and SfStatusDot", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        SfListItem("Ethan's tablet", supporting = "Playing The Sea Explorers", trailing = { SfStatusDot(true, contentDescription = "Online") }, onClick = {})
+        SfListItem("Nate's tablet", supporting = "Seen 2 min ago", trailing = { SfStatusDot(false, contentDescription = "Offline") })
     }
 }
 

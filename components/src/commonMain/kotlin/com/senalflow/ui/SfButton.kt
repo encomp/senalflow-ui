@@ -7,7 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import com.senalflow.ui.tokens.SfSizes
 import com.senalflow.ui.tokens.SfSpacing
 
 /** The filled primary button: 48 dp tall (also the touch target), 14 dp corners. */
@@ -20,7 +20,7 @@ public fun SfButton(
 ) {
     Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = 48.dp),
+        modifier = modifier.heightIn(min = SfSizes.minTouchTarget),
         enabled = enabled,
         shape = MaterialTheme.shapes.medium,
         contentPadding = PaddingValues(horizontal = SfSpacing.l),

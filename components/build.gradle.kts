@@ -27,12 +27,14 @@ kotlin {
         commonMain.dependencies {
             api(project(":tokens"))
             api(libs.compose.material3)
+            implementation(libs.compose.material3.adaptive)
         }
         getByName("androidHostTest").dependencies {
             implementation(libs.roborazzi)
             implementation(libs.roborazzi.compose)
             implementation(libs.robolectric)
             implementation(libs.junit)
+            implementation(libs.androidx.core)
             implementation(libs.androidx.compose.ui.test.junit4)
             implementation(libs.androidx.compose.ui.test.manifest)
         }

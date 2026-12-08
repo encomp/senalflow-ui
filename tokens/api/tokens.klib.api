@@ -37,6 +37,15 @@ final object com.senalflow.ui.tokens/SfMotion { // com.senalflow.ui.tokens/SfMot
     final fun linkDot(kotlin/Int): androidx.compose.animation.core/InfiniteRepeatableSpec<kotlin/Float> // com.senalflow.ui.tokens/SfMotion.linkDot|linkDot(kotlin.Int){}[0]
 }
 
+final object com.senalflow.ui.tokens/SfSizes { // com.senalflow.ui.tokens/SfSizes|null[0]
+    final val listItemMinHeight // com.senalflow.ui.tokens/SfSizes.listItemMinHeight|{}listItemMinHeight[0]
+        final fun <get-listItemMinHeight>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.listItemMinHeight.<get-listItemMinHeight>|<get-listItemMinHeight>(){}[0]
+    final val minTouchTarget // com.senalflow.ui.tokens/SfSizes.minTouchTarget|{}minTouchTarget[0]
+        final fun <get-minTouchTarget>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.minTouchTarget.<get-minTouchTarget>|<get-minTouchTarget>(){}[0]
+    final val statusDot // com.senalflow.ui.tokens/SfSizes.statusDot|{}statusDot[0]
+        final fun <get-statusDot>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.statusDot.<get-statusDot>|<get-statusDot>(){}[0]
+}
+
 final object com.senalflow.ui.tokens/SfSpacing { // com.senalflow.ui.tokens/SfSpacing|null[0]
     final val l // com.senalflow.ui.tokens/SfSpacing.l|{}l[0]
         final fun <get-l>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSpacing.l.<get-l>|<get-l>(){}[0]
@@ -63,6 +72,7 @@ final val com.senalflow.ui.tokens/SfTypography // com.senalflow.ui.tokens/SfTypo
     final fun <get-SfTypography>(androidx.compose.runtime/Composer?, kotlin/Int): androidx.compose.material3/Typography // com.senalflow.ui.tokens/SfTypography.<get-SfTypography>|<get-SfTypography>(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfColors$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfColors$stableprop|#static{}com_senalflow_ui_tokens_SfColors$stableprop[0]
 final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop|#static{}com_senalflow_ui_tokens_SfMotion$stableprop[0]
+final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSizes$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSizes$stableprop|#static{}com_senalflow_ui_tokens_SfSizes$stableprop[0]
 final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop|#static{}com_senalflow_ui_tokens_SfSpacing$stableprop[0]
 
 final fun com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_array$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_array$stableprop_getter|com_senalflow_ui_tokens_resources_Res_array$stableprop_getter(){}[0]
@@ -72,4 +82,5 @@ final fun com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Re
 final fun com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_string$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_string$stableprop_getter|com_senalflow_ui_tokens_resources_Res_string$stableprop_getter(){}[0]
 final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfColors$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfColors$stableprop_getter|com_senalflow_ui_tokens_SfColors$stableprop_getter(){}[0]
 final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop_getter|com_senalflow_ui_tokens_SfMotion$stableprop_getter(){}[0]
+final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSizes$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSizes$stableprop_getter|com_senalflow_ui_tokens_SfSizes$stableprop_getter(){}[0]
 final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop_getter|com_senalflow_ui_tokens_SfSpacing$stableprop_getter(){}[0]

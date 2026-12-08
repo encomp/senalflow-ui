@@ -48,8 +48,9 @@ public object SfColors {
         scrim = Color(0xFF000000),
         surfaceBright = Color(0xFFF4F7F6),
         surfaceDim = Color(0xFFD5DBDA),
-        surfaceContainerLowest = white,
-        surfaceContainerLow = white,
+        // Small steps from the background toward the white card, so each level separates.
+        surfaceContainerLowest = Color(0xFFFCFDFD),
+        surfaceContainerLow = Color(0xFFF9FBFA),
         surfaceContainer = white, // board: card
         surfaceContainerHigh = Color(0xFFE3E9E8),
         surfaceContainerHighest = Color(0xFFDDE4E3),
