@@ -6,8 +6,39 @@
 // - Show declarations: true
 
 // Library unique name: <senalflow-ui:components>
+final enum class com.senalflow.ui/SfButtonVariant : kotlin/Enum<com.senalflow.ui/SfButtonVariant> { // com.senalflow.ui/SfButtonVariant|null[0]
+    enum entry Danger // com.senalflow.ui/SfButtonVariant.Danger|null[0]
+    enum entry Filled // com.senalflow.ui/SfButtonVariant.Filled|null[0]
+    enum entry Text // com.senalflow.ui/SfButtonVariant.Text|null[0]
+    enum entry Tonal // com.senalflow.ui/SfButtonVariant.Tonal|null[0]
+
+    final val entries // com.senalflow.ui/SfButtonVariant.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.senalflow.ui/SfButtonVariant> // com.senalflow.ui/SfButtonVariant.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.senalflow.ui/SfButtonVariant // com.senalflow.ui/SfButtonVariant.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.senalflow.ui/SfButtonVariant> // com.senalflow.ui/SfButtonVariant.values|values#static(){}[0]
+}
+
+final enum class com.senalflow.ui/SfIcon : kotlin/Enum<com.senalflow.ui/SfIcon> { // com.senalflow.ui/SfIcon|null[0]
+    enum entry Add // com.senalflow.ui/SfIcon.Add|null[0]
+    enum entry Back // com.senalflow.ui/SfIcon.Back|null[0]
+    enum entry Check // com.senalflow.ui/SfIcon.Check|null[0]
+    enum entry Pause // com.senalflow.ui/SfIcon.Pause|null[0]
+    enum entry Play // com.senalflow.ui/SfIcon.Play|null[0]
+    enum entry Settings // com.senalflow.ui/SfIcon.Settings|null[0]
+    enum entry Tablet // com.senalflow.ui/SfIcon.Tablet|null[0]
+
+    final val entries // com.senalflow.ui/SfIcon.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.senalflow.ui/SfIcon> // com.senalflow.ui/SfIcon.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.senalflow.ui/SfIcon // com.senalflow.ui/SfIcon.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.senalflow.ui/SfIcon> // com.senalflow.ui/SfIcon.values|values#static(){}[0]
+}
+
 final enum class com.senalflow.ui/SfTextStyle : kotlin/Enum<com.senalflow.ui/SfTextStyle> { // com.senalflow.ui/SfTextStyle|null[0]
     enum entry Body // com.senalflow.ui/SfTextStyle.Body|null[0]
+    enum entry Caption // com.senalflow.ui/SfTextStyle.Caption|null[0]
+    enum entry Headline // com.senalflow.ui/SfTextStyle.Headline|null[0]
     enum entry Label // com.senalflow.ui/SfTextStyle.Label|null[0]
     enum entry Mono // com.senalflow.ui/SfTextStyle.Mono|null[0]
     enum entry Title // com.senalflow.ui/SfTextStyle.Title|null[0]
@@ -17,6 +48,19 @@ final enum class com.senalflow.ui/SfTextStyle : kotlin/Enum<com.senalflow.ui/SfT
 
     final fun valueOf(kotlin/String): com.senalflow.ui/SfTextStyle // com.senalflow.ui/SfTextStyle.valueOf|valueOf#static(kotlin.String){}[0]
     final fun values(): kotlin/Array<com.senalflow.ui/SfTextStyle> // com.senalflow.ui/SfTextStyle.values|values#static(){}[0]
+}
+
+final enum class com.senalflow.ui/SfTextTone : kotlin/Enum<com.senalflow.ui/SfTextTone> { // com.senalflow.ui/SfTextTone|null[0]
+    enum entry Default // com.senalflow.ui/SfTextTone.Default|null[0]
+    enum entry Error // com.senalflow.ui/SfTextTone.Error|null[0]
+    enum entry Muted // com.senalflow.ui/SfTextTone.Muted|null[0]
+    enum entry Primary // com.senalflow.ui/SfTextTone.Primary|null[0]
+
+    final val entries // com.senalflow.ui/SfTextTone.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.senalflow.ui/SfTextTone> // com.senalflow.ui/SfTextTone.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.senalflow.ui/SfTextTone // com.senalflow.ui/SfTextTone.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.senalflow.ui/SfTextTone> // com.senalflow.ui/SfTextTone.values|values#static(){}[0]
 }
 
 final enum class com.senalflow.ui/SfWidth : kotlin/Enum<com.senalflow.ui/SfWidth> { // com.senalflow.ui/SfWidth|null[0]
@@ -31,11 +75,22 @@ final enum class com.senalflow.ui/SfWidth : kotlin/Enum<com.senalflow.ui/SfWidth
     final fun values(): kotlin/Array<com.senalflow.ui/SfWidth> // com.senalflow.ui/SfWidth.values|values#static(){}[0]
 }
 
-final fun com.senalflow.ui/SfButton(kotlin/String, kotlin/Function0<kotlin/Unit>, androidx.compose.ui/Modifier?, kotlin/Boolean, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfButton|SfButton(kotlin.String;kotlin.Function0<kotlin.Unit>;androidx.compose.ui.Modifier?;kotlin.Boolean;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
-final fun com.senalflow.ui/SfListItem(kotlin/String, androidx.compose.ui/Modifier?, kotlin/String?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, kotlin/Function0<kotlin/Unit>?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfListItem|SfListItem(kotlin.String;androidx.compose.ui.Modifier?;kotlin.String?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;kotlin.Function0<kotlin.Unit>?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final const val com.senalflow.ui/SF_LINK_MAX_TABLETS // com.senalflow.ui/SF_LINK_MAX_TABLETS|{}SF_LINK_MAX_TABLETS[0]
+    final fun <get-SF_LINK_MAX_TABLETS>(): kotlin/Int // com.senalflow.ui/SF_LINK_MAX_TABLETS.<get-SF_LINK_MAX_TABLETS>|<get-SF_LINK_MAX_TABLETS>(){}[0]
+
+final fun com.senalflow.ui/SfButton(kotlin/String, kotlin/Function0<kotlin/Unit>, androidx.compose.ui/Modifier?, kotlin/Boolean, com.senalflow.ui/SfButtonVariant?, com.senalflow.ui/SfIcon?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfButton|SfButton(kotlin.String;kotlin.Function0<kotlin.Unit>;androidx.compose.ui.Modifier?;kotlin.Boolean;com.senalflow.ui.SfButtonVariant?;com.senalflow.ui.SfIcon?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.senalflow.ui/SfCard(androidx.compose.ui/Modifier?, androidx.compose.ui/Alignment.Horizontal?, kotlin/Function3<androidx.compose.foundation.layout/ColumnScope, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfCard|SfCard(androidx.compose.ui.Modifier?;androidx.compose.ui.Alignment.Horizontal?;kotlin.Function3<androidx.compose.foundation.layout.ColumnScope,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.senalflow.ui/SfChip(kotlin/String, androidx.compose.ui/Modifier?, kotlin/Boolean?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfChip|SfChip(kotlin.String;androidx.compose.ui.Modifier?;kotlin.Boolean?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.senalflow.ui/SfDialog(kotlin/String, kotlin/String, kotlin/String, kotlin/Function0<kotlin/Unit>, kotlin/String, kotlin/Function0<kotlin/Unit>, kotlin/Boolean, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfDialog|SfDialog(kotlin.String;kotlin.String;kotlin.String;kotlin.Function0<kotlin.Unit>;kotlin.String;kotlin.Function0<kotlin.Unit>;kotlin.Boolean;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.senalflow.ui/SfIconButton(com.senalflow.ui/SfIcon, kotlin/String, kotlin/Function0<kotlin/Unit>, androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfIconButton|SfIconButton(com.senalflow.ui.SfIcon;kotlin.String;kotlin.Function0<kotlin.Unit>;androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.senalflow.ui/SfIconImage(com.senalflow.ui/SfIcon, kotlin/String?, androidx.compose.ui/Modifier?, androidx.compose.ui.graphics/Color, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfIconImage|SfIconImage(com.senalflow.ui.SfIcon;kotlin.String?;androidx.compose.ui.Modifier?;androidx.compose.ui.graphics.Color;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.senalflow.ui/SfLinkIllustration(kotlin.collections/List<kotlin/Boolean>, androidx.compose.ui/Modifier?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfLinkIllustration|SfLinkIllustration(kotlin.collections.List<kotlin.Boolean>;androidx.compose.ui.Modifier?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.senalflow.ui/SfListItem(kotlin/String, androidx.compose.ui/Modifier?, kotlin/String?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, kotlin/Function0<kotlin/Unit>?, com.senalflow.ui/SfIcon?, kotlin/Boolean, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfListItem|SfListItem(kotlin.String;androidx.compose.ui.Modifier?;kotlin.String?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;kotlin.Function0<kotlin.Unit>?;com.senalflow.ui.SfIcon?;kotlin.Boolean;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.senalflow.ui/SfPlayButton(kotlin/Boolean, kotlin/Function0<kotlin/Unit>, kotlin/String, androidx.compose.ui/Modifier?, kotlin/Boolean, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfPlayButton|SfPlayButton(kotlin.Boolean;kotlin.Function0<kotlin.Unit>;kotlin.String;androidx.compose.ui.Modifier?;kotlin.Boolean;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun com.senalflow.ui/SfScreen(androidx.compose.ui/Modifier?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfScreen|SfScreen(androidx.compose.ui.Modifier?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun com.senalflow.ui/SfStatusDot(kotlin/Boolean, androidx.compose.ui/Modifier?, kotlin/String, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfStatusDot|SfStatusDot(kotlin.Boolean;androidx.compose.ui.Modifier?;kotlin.String;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
-final fun com.senalflow.ui/SfText(kotlin/String, androidx.compose.ui/Modifier?, com.senalflow.ui/SfTextStyle?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfText|SfText(kotlin.String;androidx.compose.ui.Modifier?;com.senalflow.ui.SfTextStyle?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.senalflow.ui/SfText(kotlin/String, androidx.compose.ui/Modifier?, com.senalflow.ui/SfTextStyle?, com.senalflow.ui/SfTextTone?, androidx.compose.ui.text.style/TextAlign, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfText|SfText(kotlin.String;androidx.compose.ui.Modifier?;com.senalflow.ui.SfTextStyle?;com.senalflow.ui.SfTextTone?;androidx.compose.ui.text.style.TextAlign;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.senalflow.ui/SfText(kotlin/String, androidx.compose.ui/Modifier?, com.senalflow.ui/SfTextStyle?, com.senalflow.ui/SfTextTone?, androidx.compose.ui.text.style/TextAlign?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfText|SfText(kotlin.String;androidx.compose.ui.Modifier?;com.senalflow.ui.SfTextStyle?;com.senalflow.ui.SfTextTone?;androidx.compose.ui.text.style.TextAlign?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun com.senalflow.ui/SfTextField(kotlin/String, kotlin/Function1<kotlin/String, kotlin/Unit>, kotlin/String, androidx.compose.ui/Modifier?, kotlin/String?, kotlin/Boolean, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfTextField|SfTextField(kotlin.String;kotlin.Function1<kotlin.String,kotlin.Unit>;kotlin.String;androidx.compose.ui.Modifier?;kotlin.String?;kotlin.Boolean;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun com.senalflow.ui/SfTheme(kotlin/Boolean, androidx.compose.material3/MotionScheme?, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfTheme|SfTheme(kotlin.Boolean;androidx.compose.material3.MotionScheme?;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun com.senalflow.ui/sfWidth(androidx.compose.runtime/Composer?, kotlin/Int): com.senalflow.ui/SfWidth // com.senalflow.ui/sfWidth|sfWidth(androidx.compose.runtime.Composer?;kotlin.Int){}[0]

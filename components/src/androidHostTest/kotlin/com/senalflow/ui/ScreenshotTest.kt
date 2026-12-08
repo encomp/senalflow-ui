@@ -3,6 +3,8 @@ package com.senalflow.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.unit.dp
@@ -68,6 +70,27 @@ class ScreenshotTest {
         SfTheme(false) { OnBackground { Scaled { SfTextField("K7QPM", {}, "Code from your phone", error = "That code doesn't match.") } } }
     }
 
+    @Test fun sfButtonVariants_light() = capture("sfButtonVariants_light") { SfTheme(false) { OnBackground { ButtonSample() } } }
+    @Test fun sfButtonVariants_dark() = capture("sfButtonVariants_dark") { SfTheme(true) { OnBackground { ButtonSample() } } }
+
+    @Test fun sfIconButton_light() = capture("sfIconButton_light") { SfTheme(false) { OnBackground { IconSample() } } }
+    @Test fun sfIconButton_dark() = capture("sfIconButton_dark") { SfTheme(true) { OnBackground { IconSample() } } }
+
+    @Test fun sfCard_light() = capture("sfCard_light") { SfTheme(false) { OnBackground { CardSample() } } }
+    @Test fun sfCard_dark() = capture("sfCard_dark") { SfTheme(true) { OnBackground { CardSample() } } }
+
+    @Test fun sfChip_light() = capture("sfChip_light") { SfTheme(false) { OnBackground { ChipSample() } } }
+    @Test fun sfChip_dark() = capture("sfChip_dark") { SfTheme(true) { OnBackground { ChipSample() } } }
+
+    @Test fun sfDialog_light() = capture("sfDialog_light") { SfTheme(false) { OnBackground { DialogSample() } } }
+    @Test fun sfDialog_dark() = capture("sfDialog_dark") { SfTheme(true) { OnBackground { DialogSample() } } }
+
+    @Test fun sfPlayButton_light() = capture("sfPlayButton_light") { SfTheme(false) { OnBackground { PlaySample() } } }
+    @Test fun sfPlayButton_dark() = capture("sfPlayButton_dark") { SfTheme(true) { OnBackground { PlaySample() } } }
+
+    @Test fun sfLinkIllustration_light() = capture("sfLinkIllustration_light") { SfTheme(false) { OnBackground { LinkSample() } } }
+    @Test fun sfLinkIllustration_dark() = capture("sfLinkIllustration_dark") { SfTheme(true) { OnBackground { LinkSample() } } }
+
     private fun capture(name: String, content: @Composable () -> Unit) =
         captureRoboImage("screenshots/$name.png", content = content)
 }
@@ -85,12 +108,66 @@ private fun TextSample() = Column(verticalArrangement = Arrangement.spacedBy(SfS
     SfText("Playing The Sea Explorers")
     SfText("Online", style = SfTextStyle.Label)
     SfText("K7QPM-W3XRA", style = SfTextStyle.Mono)
+    SfText("Pair a tablet", style = SfTextStyle.Headline)
+    SfText("Seen 2 min ago", style = SfTextStyle.Caption, tone = SfTextTone.Muted)
+    SfText("Waiting for the tablet", style = SfTextStyle.Caption, tone = SfTextTone.Primary)
+    SfText("Couldn't reach the tablet", style = SfTextStyle.Caption, tone = SfTextTone.Error)
+}
+
+@Composable
+private fun ButtonSample() = Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+    SfButton("Pair a tablet", {}, icon = SfIcon.Add)
+    SfButton("Cancel", {}, variant = SfButtonVariant.Tonal)
+    SfButton("Remove this tablet", {}, variant = SfButtonVariant.Danger)
+    SfButton("Tablets", {}, variant = SfButtonVariant.Text, icon = SfIcon.Back)
+}
+
+@Composable
+private fun IconSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+    SfIconButton(SfIcon.Settings, "Tablet settings", {})
+    SfIcon.entries.forEach { SfIconImage(it, null) }
+}
+
+@Composable
+private fun CardSample() = SfCard(Modifier.width(300.dp)) {
+    SfText("Tablets can't reach this phone", style = SfTextStyle.Title)
+    SfText("No hotspot or Wi-Fi is on.", style = SfTextStyle.Caption, tone = SfTextTone.Muted)
+    SfButton("Open hotspot settings", {}, Modifier.fillMaxWidth())
+}
+
+@Composable
+private fun ChipSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+    SfChip("Hub on", online = true)
+    SfChip("Hub off", online = false)
+    SfChip("+1 more")
+}
+
+@Composable
+private fun DialogSample() = Box(Modifier.width(320.dp)) {
+    SfDialogCard("Remove Ethan's tablet?", "It has to be paired again with a new code.", "Remove", {}, "Keep", {}, destructive = true)
+}
+
+@Composable
+private fun PlaySample() = Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+    SfPlayButton(playing = false, onClick = {}, contentDescription = "Play")
+    SfPlayButton(playing = true, onClick = {}, contentDescription = "Pause")
+    SfPlayButton(playing = false, onClick = {}, contentDescription = "Play", enabled = false)
+}
+
+@Composable
+private fun LinkSample() = Column(Modifier.width(340.dp), verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+    SfLinkIllustration(emptyList())
+    SfLinkIllustration(listOf(true))
+    SfLinkIllustration(listOf(true, false))
+    SfLinkIllustration(listOf(true, true, false))
 }
 
 @Composable
 private fun ListSample() = Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
     SfListItem("Ethan's tablet", supporting = "Playing The Sea Explorers", trailing = { SfStatusDot(true, contentDescription = "Online") }, onClick = {})
     SfListItem("Nate's tablet", supporting = "Seen 2 min ago", trailing = { SfStatusDot(false, contentDescription = "Offline") })
+    SfListItem("Mia's tablet", supporting = "Online", leading = SfIcon.Tablet, onClick = {})
+    SfListItem("Leo's tablet", supporting = "Seen 1 h ago", leading = SfIcon.Tablet, leadingActive = false)
 }
 
 @Composable

@@ -23,8 +23,17 @@ public final class com/senalflow/ui/tokens/SfMotion {
 public final class com/senalflow/ui/tokens/SfSizes {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/senalflow/ui/tokens/SfSizes;
+	public final fun getBorder-D9Ej5fM ()F
+	public final fun getIcon-D9Ej5fM ()F
+	public final fun getIconTile-D9Ej5fM ()F
+	public final fun getLinkIllustration-D9Ej5fM ()F
+	public final fun getLinkIllustrationTall-D9Ej5fM ()F
 	public final fun getListItemMinHeight-D9Ej5fM ()F
 	public final fun getMinTouchTarget-D9Ej5fM ()F
+	public final fun getPlayButton-D9Ej5fM ()F
+	public final fun getPlayIcon-D9Ej5fM ()F
+	public final fun getPlayRing-D9Ej5fM ()F
+	public final fun getPlayRingStroke-D9Ej5fM ()F
 	public final fun getStatusDot-D9Ej5fM ()F
 }
 

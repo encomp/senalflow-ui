@@ -1,0 +1,80 @@
+package com.senalflow.ui
+
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.PathBuilder
+import androidx.compose.ui.graphics.vector.path
+import androidx.compose.ui.unit.dp
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.math.sin
+
+/** The few icons the apps use, drawn from the boards' 24-unit SVGs. */
+public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check }
+
+/** An icon in the current content color, or [tint]. Decorative when [contentDescription] is null. */
+@Composable
+public fun SfIconImage(icon: SfIcon, contentDescription: String?, modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) {
+    Icon(icon.vector, contentDescription, modifier, tint)
+}
+
+internal val SfIcon.vector: ImageVector
+    get() = when (this) {
+        SfIcon.Back -> back
+        SfIcon.Settings -> settings
+        SfIcon.Add -> add
+        SfIcon.Tablet -> tablet
+        SfIcon.Play -> play
+        SfIcon.Pause -> pause
+        SfIcon.Check -> check
+    }
+
+private fun icon(name: String, stroke: Float? = 2f, block: PathBuilder.() -> Unit): ImageVector =
+    ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).path(
+        fill = if (stroke == null) SolidColor(Color.Black) else null,
+        stroke = if (stroke != null) SolidColor(Color.Black) else null,
+        strokeLineWidth = stroke ?: 0f,
+        strokeLineCap = StrokeCap.Round,
+        strokeLineJoin = StrokeJoin.Round,
+        pathBuilder = block,
+    ).build()
+
+private val back = icon("Back") { moveTo(15f, 18f); lineTo(9f, 12f); lineTo(15f, 6f) }
+private val add = icon("Add") { moveTo(12f, 5f); verticalLineTo(19f); moveTo(5f, 12f); horizontalLineTo(19f) }
+private val check = icon("Check", 2.2f) { moveTo(5f, 12.5f); lineTo(9.5f, 17f); lineTo(19f, 7f) }
+private val play = icon("Play", null) { moveTo(8f, 5f); verticalLineTo(19f); lineTo(19f, 12f); close() }
+private val pause = icon("Pause", null) {
+    moveTo(6f, 5f); horizontalLineTo(10f); verticalLineTo(19f); horizontalLineTo(6f); close()
+    moveTo(14f, 5f); horizontalLineTo(18f); verticalLineTo(19f); horizontalLineTo(14f); close()
+}
+private val tablet = icon("Tablet", 1.8f) {
+    moveTo(5f, 5f); horizontalLineTo(19f); arcTo(2f, 2f, 0f, false, true, 21f, 7f); verticalLineTo(17f)
+    arcTo(2f, 2f, 0f, false, true, 19f, 19f); horizontalLineTo(5f); arcTo(2f, 2f, 0f, false, true, 3f, 17f)
+    verticalLineTo(7f); arcTo(2f, 2f, 0f, false, true, 5f, 5f); close()
+    moveTo(10f, 9f); lineTo(15f, 12f); lineTo(10f, 15f); close()
+}
+
+// A ring with eight teeth around a hub.
+private val settings = icon("Settings", 1.8f) {
+    circle(12f, 12f, 3f)
+    circle(12f, 12f, 6.5f)
+    repeat(8) { i ->
+        val a = i * PI / 4
+        moveTo(12f + 6.5f * cos(a).toFloat(), 12f + 6.5f * sin(a).toFloat())
+        lineTo(12f + 9f * cos(a).toFloat(), 12f + 9f * sin(a).toFloat())
+    }
+}
+
+private fun PathBuilder.circle(cx: Float, cy: Float, r: Float) {
+    moveTo(cx - r, cy)
+    arcTo(r, r, 0f, true, true, cx + r, cy)
+    arcTo(r, r, 0f, true, true, cx - r, cy)
+    close()
+}

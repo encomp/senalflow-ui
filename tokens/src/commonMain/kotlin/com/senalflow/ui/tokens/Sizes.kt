@@ -11,4 +11,23 @@ public object SfSizes {
     public val listItemMinHeight: Dp = 76.dp
 
     public val statusDot: Dp = 10.dp
+
+    /** Icons in buttons and rows. */
+    public val icon: Dp = 24.dp
+
+    /** The rounded square behind a row's leading icon. */
+    public val iconTile: Dp = 44.dp
+
+    /** Outlined button and field borders. */
+    public val border: Dp = 2.dp
+
+    /** Remote board: the coral button, its ring and its icon. */
+    public val playButton: Dp = 152.dp
+    public val playRing: Dp = 208.dp
+    public val playRingStroke: Dp = 4.dp
+    public val playIcon: Dp = 64.dp
+
+    /** Link illustration: height with up to two tablets; three need [linkIllustrationTall]. */
+    public val linkIllustration: Dp = 84.dp
+    public val linkIllustrationTall: Dp = 124.dp
 }

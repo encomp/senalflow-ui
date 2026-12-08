@@ -18,12 +18,25 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import com.senalflow.ui.SfButton
+import com.senalflow.ui.SfButtonVariant
+import com.senalflow.ui.SfCard
+import com.senalflow.ui.SfChip
+import com.senalflow.ui.SfDialog
+import com.senalflow.ui.SfIcon
+import com.senalflow.ui.SfIconButton
+import com.senalflow.ui.SfLinkIllustration
+import com.senalflow.ui.SfPlayButton
+import com.senalflow.ui.SfTextTone
 import com.senalflow.ui.SfListItem
 import com.senalflow.ui.SfStatusDot
 import com.senalflow.ui.SfText
@@ -45,6 +58,7 @@ fun Showcase() {
 @Composable
 private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkTheme) {
     val colors = MaterialTheme.colorScheme
+    var showDialog by remember { mutableStateOf(false) }
     Column(
         Modifier
             .fillMaxWidth()
@@ -71,6 +85,36 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         Text("SfListItem and SfStatusDot", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfListItem("Ethan's tablet", supporting = "Playing The Sea Explorers", trailing = { SfStatusDot(true, contentDescription = "Online") }, onClick = {})
         SfListItem("Nate's tablet", supporting = "Seen 2 min ago", trailing = { SfStatusDot(false, contentDescription = "Offline") })
+        SfListItem("Mia's tablet", supporting = "Online", leading = SfIcon.Tablet, onClick = {})
+        Text("SfButton variants and SfIconButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        SfButton("Pair a tablet", {}, icon = SfIcon.Add)
+        Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+            SfButton("Cancel", {}, variant = SfButtonVariant.Tonal)
+            SfButton("Remove", {}, variant = SfButtonVariant.Danger)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            SfButton("Tablets", {}, variant = SfButtonVariant.Text, icon = SfIcon.Back)
+            SfIconButton(SfIcon.Settings, "Tablet settings", {})
+        }
+        Text("SfChip", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+            SfChip("Hub on", online = true)
+            SfChip("Hub off", online = false)
+            SfChip("+1 more")
+        }
+        Text("SfCard and SfLinkIllustration", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        SfCard(Modifier.fillMaxWidth()) {
+            SfText("1 of 2 tablets linked", style = SfTextStyle.Title)
+            SfText("Nate's tablet is out of range", style = SfTextStyle.Caption, tone = SfTextTone.Muted)
+            SfLinkIllustration(listOf(true, false))
+        }
+        Text("SfPlayButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        SfPlayButton(playing = false, onClick = {}, contentDescription = "Play")
+        Text("SfDialog", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        SfButton("Show the confirm dialog", { showDialog = true }, variant = SfButtonVariant.Tonal)
+        if (showDialog) {
+            SfDialog("Remove Ethan's tablet?", "It has to be paired again with a new code.", "Remove", { showDialog = false }, "Keep", { showDialog = false }, destructive = true)
+        }
     }
 }
 
