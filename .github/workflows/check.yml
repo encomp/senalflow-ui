@@ -17,8 +17,8 @@ jobs:
       # compileSdk is 37.1 (release(37) { minorApiLevel = 1 }), which the runner image may not have.
       - name: Install Android platform 37.1
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-37.1"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1"
       - uses: gradle/actions/setup-gradle@v6
       # Kotlin/Native toolchain for the iOS targets.
       - uses: actions/cache@v6
