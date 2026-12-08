@@ -67,6 +67,9 @@ public val SfCodeStyle: TextStyle
         }
     }
 
-/** [SfCodeStyle] at the size of a field for typing the code (AgentSetup board: 22 sp). */
+/**
+ * [SfCodeStyle] for a field typing the code. The board's 22 sp would clip the 25-character code in a Fire HD 8
+ * portrait pane, so 18 sp with tighter tracking: the whole code is about 283 dp wide.
+ */
 public val SfCodeFieldStyle: TextStyle
-    @Composable get() = SfCodeStyle.copy(fontSize = 22.sp)
+    @Composable get() = SfCodeStyle.copy(fontSize = 18.sp, letterSpacing = 0.5.sp)
