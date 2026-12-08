@@ -1,0 +1,87 @@
+package com.senalflow.ui.showcase
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.unit.dp
+import com.senalflow.ui.SfButton
+import com.senalflow.ui.SfTheme
+import com.senalflow.ui.tokens.SfCodeStyle
+import com.senalflow.ui.tokens.SfSpacing
+
+/** Every component, light then dark, with the palette roles to check against the Palette board. */
+@Composable
+fun Showcase() {
+    Column(Modifier.verticalScroll(rememberScrollState())) {
+        Panel(darkTheme = false, title = "Light")
+        Panel(darkTheme = true, title = "Dark")
+    }
+}
+
+@Composable
+private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkTheme) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(colors.background)
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .padding(SfSpacing.l),
+        verticalArrangement = Arrangement.spacedBy(SfSpacing.m),
+    ) {
+        Text(title, style = MaterialTheme.typography.titleLarge, color = colors.onBackground)
+        palette(colors).forEach { (name, color) -> Swatch(name, color) }
+        Text("SfButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+            SfButton("Pair a tablet", {})
+            SfButton("Play", {}, enabled = false)
+        }
+    }
+}
+
+private fun palette(c: ColorScheme) = listOf(
+    "Primary" to c.primary,
+    "Primary container" to c.primaryContainer,
+    "Play button" to c.tertiaryContainer,
+    "Coral accent" to c.tertiary,
+    "Background" to c.background,
+    "Card" to c.surfaceContainer,
+    "Text" to c.onBackground,
+    "Muted text" to c.onSurfaceVariant,
+    "Outline" to c.outline,
+    "Error" to c.error,
+)
+
+@Composable
+private fun Swatch(name: String, color: Color) {
+    val colors = MaterialTheme.colorScheme
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+        Box(
+            Modifier.size(44.dp, 28.dp).background(color, MaterialTheme.shapes.small)
+                .border(1.dp, colors.onBackground.copy(alpha = 0.12f), MaterialTheme.shapes.small),
+        )
+        Text(name, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge, color = colors.onBackground)
+        Text(hex(color), style = SfCodeStyle, color = colors.onSurfaceVariant)
+    }
+}
+
+private fun hex(color: Color) = "#" + (color.toArgb() and 0xFFFFFF).toString(16).uppercase().padStart(6, '0')

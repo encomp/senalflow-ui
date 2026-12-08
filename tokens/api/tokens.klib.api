@@ -1,0 +1,75 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <senalflow-ui:tokens>
+final object com.senalflow.ui.tokens/SfColors { // com.senalflow.ui.tokens/SfColors|null[0]
+    final val dark // com.senalflow.ui.tokens/SfColors.dark|{}dark[0]
+        final fun <get-dark>(): androidx.compose.material3/ColorScheme // com.senalflow.ui.tokens/SfColors.dark.<get-dark>|<get-dark>(){}[0]
+    final val light // com.senalflow.ui.tokens/SfColors.light|{}light[0]
+        final fun <get-light>(): androidx.compose.material3/ColorScheme // com.senalflow.ui.tokens/SfColors.light.<get-light>|<get-light>(){}[0]
+}
+
+final object com.senalflow.ui.tokens/SfMotion { // com.senalflow.ui.tokens/SfMotion|null[0]
+    final const val LINK_DOT_MILLIS // com.senalflow.ui.tokens/SfMotion.LINK_DOT_MILLIS|{}LINK_DOT_MILLIS[0]
+        final fun <get-LINK_DOT_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.LINK_DOT_MILLIS.<get-LINK_DOT_MILLIS>|<get-LINK_DOT_MILLIS>(){}[0]
+    final const val LINK_DOT_SPACING_MILLIS // com.senalflow.ui.tokens/SfMotion.LINK_DOT_SPACING_MILLIS|{}LINK_DOT_SPACING_MILLIS[0]
+        final fun <get-LINK_DOT_SPACING_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.LINK_DOT_SPACING_MILLIS.<get-LINK_DOT_SPACING_MILLIS>|<get-LINK_DOT_SPACING_MILLIS>(){}[0]
+    final const val PRESS_MILLIS // com.senalflow.ui.tokens/SfMotion.PRESS_MILLIS|{}PRESS_MILLIS[0]
+        final fun <get-PRESS_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.PRESS_MILLIS.<get-PRESS_MILLIS>|<get-PRESS_MILLIS>(){}[0]
+    final const val STATE_CHANGE_LONG_MILLIS // com.senalflow.ui.tokens/SfMotion.STATE_CHANGE_LONG_MILLIS|{}STATE_CHANGE_LONG_MILLIS[0]
+        final fun <get-STATE_CHANGE_LONG_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.STATE_CHANGE_LONG_MILLIS.<get-STATE_CHANGE_LONG_MILLIS>|<get-STATE_CHANGE_LONG_MILLIS>(){}[0]
+    final const val STATE_CHANGE_MILLIS // com.senalflow.ui.tokens/SfMotion.STATE_CHANGE_MILLIS|{}STATE_CHANGE_MILLIS[0]
+        final fun <get-STATE_CHANGE_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.STATE_CHANGE_MILLIS.<get-STATE_CHANGE_MILLIS>|<get-STATE_CHANGE_MILLIS>(){}[0]
+
+    final val breathe // com.senalflow.ui.tokens/SfMotion.breathe|{}breathe[0]
+        final fun <get-breathe>(): androidx.compose.animation.core/InfiniteRepeatableSpec<kotlin/Float> // com.senalflow.ui.tokens/SfMotion.breathe.<get-breathe>|<get-breathe>(){}[0]
+    final val easing // com.senalflow.ui.tokens/SfMotion.easing|{}easing[0]
+        final fun <get-easing>(): androidx.compose.animation.core/Easing // com.senalflow.ui.tokens/SfMotion.easing.<get-easing>|<get-easing>(){}[0]
+    final val ping // com.senalflow.ui.tokens/SfMotion.ping|{}ping[0]
+        final fun <get-ping>(): androidx.compose.animation.core/InfiniteRepeatableSpec<kotlin/Float> // com.senalflow.ui.tokens/SfMotion.ping.<get-ping>|<get-ping>(){}[0]
+    final val progressEasing // com.senalflow.ui.tokens/SfMotion.progressEasing|{}progressEasing[0]
+        final fun <get-progressEasing>(): androidx.compose.animation.core/Easing // com.senalflow.ui.tokens/SfMotion.progressEasing.<get-progressEasing>|<get-progressEasing>(){}[0]
+
+    final fun linkDot(kotlin/Int): androidx.compose.animation.core/InfiniteRepeatableSpec<kotlin/Float> // com.senalflow.ui.tokens/SfMotion.linkDot|linkDot(kotlin.Int){}[0]
+}
+
+final object com.senalflow.ui.tokens/SfSpacing { // com.senalflow.ui.tokens/SfSpacing|null[0]
+    final val l // com.senalflow.ui.tokens/SfSpacing.l|{}l[0]
+        final fun <get-l>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSpacing.l.<get-l>|<get-l>(){}[0]
+    final val m // com.senalflow.ui.tokens/SfSpacing.m|{}m[0]
+        final fun <get-m>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSpacing.m.<get-m>|<get-m>(){}[0]
+    final val s // com.senalflow.ui.tokens/SfSpacing.s|{}s[0]
+        final fun <get-s>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSpacing.s.<get-s>|<get-s>(){}[0]
+    final val xl // com.senalflow.ui.tokens/SfSpacing.xl|{}xl[0]
+        final fun <get-xl>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSpacing.xl.<get-xl>|<get-xl>(){}[0]
+    final val xs // com.senalflow.ui.tokens/SfSpacing.xs|{}xs[0]
+        final fun <get-xs>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSpacing.xs.<get-xs>|<get-xs>(){}[0]
+}
+
+final val com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_array$stableprop // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_array$stableprop|#static{}com_senalflow_ui_tokens_resources_Res_array$stableprop[0]
+final val com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_drawable$stableprop // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_drawable$stableprop|#static{}com_senalflow_ui_tokens_resources_Res_drawable$stableprop[0]
+final val com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_font$stableprop // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_font$stableprop|#static{}com_senalflow_ui_tokens_resources_Res_font$stableprop[0]
+final val com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_plurals$stableprop // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_plurals$stableprop|#static{}com_senalflow_ui_tokens_resources_Res_plurals$stableprop[0]
+final val com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_string$stableprop // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_string$stableprop|#static{}com_senalflow_ui_tokens_resources_Res_string$stableprop[0]
+final val com.senalflow.ui.tokens/SfCodeStyle // com.senalflow.ui.tokens/SfCodeStyle|{}SfCodeStyle[0]
+    final fun <get-SfCodeStyle>(androidx.compose.runtime/Composer?, kotlin/Int): androidx.compose.ui.text/TextStyle // com.senalflow.ui.tokens/SfCodeStyle.<get-SfCodeStyle>|<get-SfCodeStyle>(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final val com.senalflow.ui.tokens/SfShapes // com.senalflow.ui.tokens/SfShapes|{}SfShapes[0]
+    final fun <get-SfShapes>(): androidx.compose.material3/Shapes // com.senalflow.ui.tokens/SfShapes.<get-SfShapes>|<get-SfShapes>(){}[0]
+final val com.senalflow.ui.tokens/SfTypography // com.senalflow.ui.tokens/SfTypography|{}SfTypography[0]
+    final fun <get-SfTypography>(androidx.compose.runtime/Composer?, kotlin/Int): androidx.compose.material3/Typography // com.senalflow.ui.tokens/SfTypography.<get-SfTypography>|<get-SfTypography>(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfColors$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfColors$stableprop|#static{}com_senalflow_ui_tokens_SfColors$stableprop[0]
+final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop|#static{}com_senalflow_ui_tokens_SfMotion$stableprop[0]
+final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop|#static{}com_senalflow_ui_tokens_SfSpacing$stableprop[0]
+
+final fun com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_array$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_array$stableprop_getter|com_senalflow_ui_tokens_resources_Res_array$stableprop_getter(){}[0]
+final fun com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_drawable$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_drawable$stableprop_getter|com_senalflow_ui_tokens_resources_Res_drawable$stableprop_getter(){}[0]
+final fun com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_font$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_font$stableprop_getter|com_senalflow_ui_tokens_resources_Res_font$stableprop_getter(){}[0]
+final fun com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_plurals$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_plurals$stableprop_getter|com_senalflow_ui_tokens_resources_Res_plurals$stableprop_getter(){}[0]
+final fun com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_string$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_string$stableprop_getter|com_senalflow_ui_tokens_resources_Res_string$stableprop_getter(){}[0]
+final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfColors$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfColors$stableprop_getter|com_senalflow_ui_tokens_SfColors$stableprop_getter(){}[0]
+final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop_getter|com_senalflow_ui_tokens_SfMotion$stableprop_getter(){}[0]
+final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop_getter|com_senalflow_ui_tokens_SfSpacing$stableprop_getter(){}[0]

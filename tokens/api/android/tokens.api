@@ -1,0 +1,41 @@
+public final class com/senalflow/ui/tokens/SfColors {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/senalflow/ui/tokens/SfColors;
+	public final fun getDark ()Landroidx/compose/material3/ColorScheme;
+	public final fun getLight ()Landroidx/compose/material3/ColorScheme;
+}
+
+public final class com/senalflow/ui/tokens/SfMotion {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/senalflow/ui/tokens/SfMotion;
+	public static final field LINK_DOT_MILLIS I
+	public static final field LINK_DOT_SPACING_MILLIS I
+	public static final field PRESS_MILLIS I
+	public static final field STATE_CHANGE_LONG_MILLIS I
+	public static final field STATE_CHANGE_MILLIS I
+	public final fun getBreathe ()Landroidx/compose/animation/core/InfiniteRepeatableSpec;
+	public final fun getEasing ()Landroidx/compose/animation/core/Easing;
+	public final fun getPing ()Landroidx/compose/animation/core/InfiniteRepeatableSpec;
+	public final fun getProgressEasing ()Landroidx/compose/animation/core/Easing;
+	public final fun linkDot (I)Landroidx/compose/animation/core/InfiniteRepeatableSpec;
+}
+
+public final class com/senalflow/ui/tokens/SfSpacing {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/senalflow/ui/tokens/SfSpacing;
+	public final fun getL-D9Ej5fM ()F
+	public final fun getM-D9Ej5fM ()F
+	public final fun getS-D9Ej5fM ()F
+	public final fun getXl-D9Ej5fM ()F
+	public final fun getXs-D9Ej5fM ()F
+}
+
+public final class com/senalflow/ui/tokens/ShapesKt {
+	public static final fun getSfShapes ()Landroidx/compose/material3/Shapes;
+}
+
+public final class com/senalflow/ui/tokens/TypeKt {
+	public static final fun getSfCodeStyle (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
+	public static final fun getSfTypography (Landroidx/compose/runtime/Composer;I)Landroidx/compose/material3/Typography;
+}
+
