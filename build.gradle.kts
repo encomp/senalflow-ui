@@ -6,3 +6,6 @@ plugins {
     alias(libs.plugins.compose.multiplatform) apply false
     alias(libs.plugins.roborazzi) apply false
 }
+
+// Coordinates apps use through the composite build: com.senalflow.ui:components.
+subprojects { group = "com.senalflow.ui" }
