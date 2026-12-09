@@ -91,6 +91,10 @@ public object SfSizes {
     public val navPillHeight: Dp = 30.dp
     public val navRailWidth: Dp = 96.dp
 
+    /** Space above a nav item's pill, and between the rail's items. */
+    public val navItemTopPad: Dp = 10.dp
+    public val navRailGap: Dp = 12.dp
+
     /** Items entering rise this far (st-rise). */
     public val enterRise: Dp = 14.dp
 

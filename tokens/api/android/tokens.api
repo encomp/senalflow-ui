@@ -69,8 +69,10 @@ public final class com/senalflow/ui/tokens/SfSizes {
 	public final fun getMediaTileWidth-D9Ej5fM ()F
 	public final fun getMinTouchTarget-D9Ej5fM ()F
 	public final fun getNavItemMinHeight-D9Ej5fM ()F
+	public final fun getNavItemTopPad-D9Ej5fM ()F
 	public final fun getNavPillHeight-D9Ej5fM ()F
 	public final fun getNavPillWidth-D9Ej5fM ()F
+	public final fun getNavRailGap-D9Ej5fM ()F
 	public final fun getNavRailWidth-D9Ej5fM ()F
 	public final fun getPinnedBottomMinHeight-D9Ej5fM ()F
 	public final fun getPlaceholderGap-D9Ej5fM ()F

@@ -30,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import com.senalflow.ui.tokens.SfMotion
 import com.senalflow.ui.tokens.SfSizes
 import com.senalflow.ui.tokens.SfSpacing
@@ -57,7 +56,7 @@ public fun SfNavBar(items: List<SfNavItem>, selected: Int, onSelect: (Int) -> Un
                     .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Start + WindowInsetsSides.Vertical))
                     .padding(top = SfSpacing.l),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(SfSpacing.s + SfSpacing.xs),
+                verticalArrangement = Arrangement.spacedBy(SfSizes.navRailGap),
             ) {
                 items.forEachIndexed { i, item -> NavItem(item, i == selected, { onSelect(i) }, Modifier.fillMaxWidth()) }
             }
@@ -83,7 +82,7 @@ private fun NavItem(item: SfNavItem, selected: Boolean, onClick: () -> Unit, mod
         modifier
             .heightIn(min = SfSizes.navItemMinHeight)
             .selectable(selected, onClick = onClick, role = Role.Tab)
-            .padding(top = SfSpacing.s + SfSpacing.xs / 2),
+            .padding(top = SfSizes.navItemTopPad),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(SfSpacing.xs),
     ) {
@@ -97,7 +96,7 @@ private fun NavItem(item: SfNavItem, selected: Boolean, onClick: () -> Unit, mod
         Text(
             item.label,
             color = tint,
-            style = MaterialTheme.typography.labelSmall.copy(fontSize = 12.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium),
+            style = MaterialTheme.typography.labelMedium.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium),
         )
     }
 }
