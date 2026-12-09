@@ -3,7 +3,7 @@ package com.senalflow.ui
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -18,11 +18,11 @@ import com.senalflow.ui.tokens.SfMotion
 import com.senalflow.ui.tokens.SfSizes
 
 /**
- * A check that draws itself once when first shown (st-draw, Remote and FirstRun boards), in the current content color or
+ * A check that draws itself once when first shown (st-draw, Remote and FirstRun boards), in the primary color or
  * [tint]. Under reduced motion, or once played ([SfPlayOnce]), it is drawn at once. Decorative: say what it means in text.
  */
 @Composable
-public fun SfDrawnCheck(modifier: Modifier = Modifier, tint: Color = LocalContentColor.current) {
+public fun SfDrawnCheck(modifier: Modifier = Modifier, tint: Color = MaterialTheme.colorScheme.primary) {
     val drawn = rememberOnce(Unit, tween(SfMotion.CHECK_DRAW_MILLIS, easing = SfMotion.easing), SfMotion.CHECK_DRAW_DELAY_MILLIS)
     Canvas(modifier.size(SfSizes.icon)) {
         if (drawn.value > 0f) drawCheck(tint, drawn.value, Offset.Zero, size.minDimension / 24, 2.2f, 1f)
