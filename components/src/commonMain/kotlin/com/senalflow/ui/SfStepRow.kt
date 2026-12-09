@@ -16,7 +16,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import com.senalflow.ui.tokens.SfSizes
 import com.senalflow.ui.tokens.SfSpacing
@@ -27,7 +30,8 @@ public enum class SfStepState { Waiting, Active, Done }
 /**
  * A numbered step (TabletAccess board): the [number] in a circle, [title] and [supporting]. [SfStepState.Active] is
  * outlined in primary; [SfStepState.Done] fills the circle, draws a check ([SfDrawnCheck]) and shows [doneLabel];
- * [SfStepState.Waiting] is plain and grey.
+ * [SfStepState.Waiting] is plain and grey. Accessibility reads the active step as selected and a done one with
+ * [doneLabel] as its state.
  */
 @Composable
 public fun SfStepRow(
@@ -46,7 +50,11 @@ public fun SfStepRow(
         SfStepState.Waiting -> Modifier
     }
     Row(
-        modifier.fillMaxWidth().then(row).padding(SfSpacing.m).semantics(mergeDescendants = true) {},
+        modifier.fillMaxWidth().then(row).padding(SfSpacing.m).semantics(mergeDescendants = true) {
+            // TalkBack: the current step is "selected" (the platform's own, translated word); a done one says doneLabel.
+            selected = state == SfStepState.Active
+            if (state == SfStepState.Done) stateDescription = doneLabel
+        },
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SfSpacing.m),
     ) {
@@ -65,6 +73,7 @@ public fun SfStepRow(
             Text(title, style = MaterialTheme.typography.titleMedium)
             Text(supporting, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
         }
-        if (state == SfStepState.Done) Text(doneLabel, style = MaterialTheme.typography.labelLarge, color = colors.primary)
+        // Read once, as the row's state, not again as text.
+        if (state == SfStepState.Done) Text(doneLabel, Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.labelLarge, color = colors.primary)
     }
 }

@@ -94,6 +94,7 @@ public fun SfPlayButton(
                 .dropShadow(CircleShape) {
                     // st-breathe's shadow, 0 6 18 at 0.28 to 0 10 28 at 0.42; playing, 0 14 34 at 0.45.
                     // shortcut: the shadow keeps its board size when the button shrinks; scale it if compact layouts look heavy.
+                    // shortcut: DropShadow cuts its blur off at `radius` past the button, a faint 1-3/255 edge; draw our own blurred circle if it ever shows.
                     val b = breathe.value
                     fun shadow(paused: Float, breathing: Float, playing: Float) = lerp(lerp(paused, breathing, b), playing, shown)
                     radius = shadow(18f, 28f, 34f).dp.toPx()
