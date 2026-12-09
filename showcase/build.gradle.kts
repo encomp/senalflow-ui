@@ -25,6 +25,7 @@ dependencies {
     testImplementation(libs.roborazzi.compose)
     testImplementation(libs.robolectric)
     testImplementation(libs.junit)
+    testImplementation(project(":testing"))
 }
 
 roborazzi {

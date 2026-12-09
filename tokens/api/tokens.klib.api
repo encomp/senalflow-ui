@@ -14,6 +14,12 @@ final object com.senalflow.ui.tokens/SfColors { // com.senalflow.ui.tokens/SfCol
 }
 
 final object com.senalflow.ui.tokens/SfMotion { // com.senalflow.ui.tokens/SfMotion|null[0]
+    final const val CHECK_DRAW_DELAY_MILLIS // com.senalflow.ui.tokens/SfMotion.CHECK_DRAW_DELAY_MILLIS|{}CHECK_DRAW_DELAY_MILLIS[0]
+        final fun <get-CHECK_DRAW_DELAY_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.CHECK_DRAW_DELAY_MILLIS.<get-CHECK_DRAW_DELAY_MILLIS>|<get-CHECK_DRAW_DELAY_MILLIS>(){}[0]
+    final const val CHECK_DRAW_MILLIS // com.senalflow.ui.tokens/SfMotion.CHECK_DRAW_MILLIS|{}CHECK_DRAW_MILLIS[0]
+        final fun <get-CHECK_DRAW_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.CHECK_DRAW_MILLIS.<get-CHECK_DRAW_MILLIS>|<get-CHECK_DRAW_MILLIS>(){}[0]
+    final const val ENTER_FIRST_MILLIS // com.senalflow.ui.tokens/SfMotion.ENTER_FIRST_MILLIS|{}ENTER_FIRST_MILLIS[0]
+        final fun <get-ENTER_FIRST_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.ENTER_FIRST_MILLIS.<get-ENTER_FIRST_MILLIS>|<get-ENTER_FIRST_MILLIS>(){}[0]
     final const val ENTER_STAGGER_MILLIS // com.senalflow.ui.tokens/SfMotion.ENTER_STAGGER_MILLIS|{}ENTER_STAGGER_MILLIS[0]
         final fun <get-ENTER_STAGGER_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.ENTER_STAGGER_MILLIS.<get-ENTER_STAGGER_MILLIS>|<get-ENTER_STAGGER_MILLIS>(){}[0]
     final const val HALO_MILLIS // com.senalflow.ui.tokens/SfMotion.HALO_MILLIS|{}HALO_MILLIS[0]

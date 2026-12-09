@@ -7,6 +7,9 @@ public final class com/senalflow/ui/tokens/SfColors {
 
 public final class com/senalflow/ui/tokens/SfMotion {
 	public static final field $stable I
+	public static final field CHECK_DRAW_DELAY_MILLIS I
+	public static final field CHECK_DRAW_MILLIS I
+	public static final field ENTER_FIRST_MILLIS I
 	public static final field ENTER_STAGGER_MILLIS I
 	public static final field HALO_MILLIS I
 	public static final field HALO_SPACING_MILLIS I

@@ -54,7 +54,8 @@ public fun SfPlayButton(
             val r = SfSizes.playButton.toPx() / 2
             for (halo in halos) {
                 val p = halo.value
-                drawCircle(colors.tertiary, radius = r * lerp(1f, 1.4f, p), alpha = lerp(0.6f, 0f, p), style = Stroke(SfSizes.border.toPx()))
+                // 0 is also the second halo's wait (its start offset), when the board shows nothing.
+                if (p > 0f) drawCircle(colors.tertiary, radius = r * lerp(1f, 1.4f, p), alpha = lerp(0.6f, 0f, p), style = Stroke(SfSizes.border.toPx()))
             }
         }
         Surface(

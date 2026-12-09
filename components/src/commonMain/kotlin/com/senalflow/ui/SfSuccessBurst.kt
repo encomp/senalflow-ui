@@ -10,12 +10,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathMeasure
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
@@ -65,7 +59,7 @@ public fun SfSuccessBurst(modifier: Modifier = Modifier) {
             scale(pop.scale, c) {
                 drawCircle(colors.primaryContainer, r, c, pop.alpha)
                 val drawn = e.transform(window(ms, CHECK_DELAY_MILLIS, CHECK_MILLIS) ?: if (ms < CHECK_DELAY_MILLIS) 0f else 1f)
-                if (drawn > 0f) drawCheck(colors.primary, drawn, Offset(c.x - 22 * u, c.y - 22 * u), 44 * u / 24, pop.alpha)
+                if (drawn > 0f) drawCheck(colors.primary, drawn, Offset(c.x - 22 * u, c.y - 22 * u), 44 * u / 24, 2.4f, pop.alpha)
             }
         }
     }
@@ -74,18 +68,6 @@ public fun SfSuccessBurst(modifier: Modifier = Modifier) {
 /** Linear progress 0..1 of a window starting at [start] ms lasting [length] ms, or null outside it. */
 private fun window(ms: Float, start: Int, length: Int): Float? =
     ((ms - start) / length).takeIf { it in 0f..1f }
-
-private fun DrawScope.drawCheck(color: Color, drawn: Float, origin: Offset, unit: Float, alpha: Float) {
-    // The board's check, M5 12 l5 5 9 -10 in a 24-unit box.
-    val full = Path().apply {
-        moveTo(origin.x + 5 * unit, origin.y + 12 * unit)
-        lineTo(origin.x + 10 * unit, origin.y + 17 * unit)
-        lineTo(origin.x + 19 * unit, origin.y + 7 * unit)
-    }
-    val measure = PathMeasure().apply { setPath(full, false) }
-    val part = Path().also { measure.getSegment(0f, measure.length * drawn, it, true) }
-    drawPath(part, color, alpha, Stroke(2.4f * unit, cap = StrokeCap.Round, join = StrokeJoin.Round))
-}
 
 // The AgentSetup board's timeline in ms (SfMotion.SUCCESS_MILLIS is the whole of it).
 private const val RING_MILLIS = 900

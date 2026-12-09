@@ -57,8 +57,15 @@ public object SfMotion {
     /** Something new popping in (st-pop): scale 0.55 to 1.08 to 1 with a small turn. */
     public const val POP_MILLIS: Int = 420
 
-    /** Items entering one after another (Main board rows) start this far apart. */
+    /** Items entering one after another (Main board rows) start this far apart, the first after [ENTER_FIRST_MILLIS]. */
     public const val ENTER_STAGGER_MILLIS: Int = 80
+
+    /** The first item after the lead one (Main board: the link card at 0, rows from 120 ms) waits this long. */
+    public const val ENTER_FIRST_MILLIS: Int = 120
+
+    /** A check drawing itself (st-draw), after [CHECK_DRAW_DELAY_MILLIS]. */
+    public const val CHECK_DRAW_MILLIS: Int = 420
+    public const val CHECK_DRAW_DELAY_MILLIS: Int = 120
 
     /** The whole success burst (AgentSetup board): ring, pop, check and confetti. */
     public const val SUCCESS_MILLIS: Int = 1220

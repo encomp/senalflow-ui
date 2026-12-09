@@ -34,6 +34,10 @@ public final class com/senalflow/ui/SfDialogKt {
 	public static final fun SfDialog (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function0;ZLandroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/senalflow/ui/SfDrawnCheckKt {
+	public static final fun SfDrawnCheck-iJQMabo (Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
+}
+
 public final class com/senalflow/ui/SfEnter : java/lang/Enum {
 	public static final field Fade Lcom/senalflow/ui/SfEnter;
 	public static final field Pop Lcom/senalflow/ui/SfEnter;
@@ -78,6 +82,7 @@ public final class com/senalflow/ui/SfListItemKt {
 }
 
 public final class com/senalflow/ui/SfMotionSupportKt {
+	public static final fun SfPlayOnce (Ljava/lang/Object;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
 	public static final fun sfEnter (Landroidx/compose/ui/Modifier;ILcom/senalflow/ui/SfEnter;)Landroidx/compose/ui/Modifier;
 	public static synthetic fun sfEnter$default (Landroidx/compose/ui/Modifier;ILcom/senalflow/ui/SfEnter;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 }

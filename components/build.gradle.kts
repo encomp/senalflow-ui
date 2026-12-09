@@ -30,6 +30,7 @@ kotlin {
             implementation(libs.compose.material3.adaptive)
         }
         getByName("androidHostTest").dependencies {
+            implementation(project(":testing"))
             implementation(libs.roborazzi)
             implementation(libs.roborazzi.compose)
             implementation(libs.robolectric)

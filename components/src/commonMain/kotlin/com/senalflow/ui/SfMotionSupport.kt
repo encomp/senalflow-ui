@@ -11,6 +11,7 @@ import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -18,6 +19,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -49,6 +51,20 @@ internal val LocalSfReducedMotion = staticCompositionLocalOf { false }
 @Composable
 internal fun systemReducedMotion(): Boolean =
     rememberCoroutineScope().coroutineContext[MotionDurationScale]?.scaleFactor == 0f
+
+/** True inside an [SfPlayOnce] whose motion has already played: one-shot motion shows its end state. */
+internal val LocalSfPlayed = staticCompositionLocalOf { false }
+
+/**
+ * One-shot motion inside (entry, pop, success burst, a link drawing in) plays once per [key]. After a configuration
+ * change or a restored state it shows its end state instead of playing again; loops keep running.
+ */
+@Composable
+public fun SfPlayOnce(key: Any?, content: @Composable () -> Unit) {
+    var played by rememberSaveable(key) { mutableStateOf(false) }
+    LaunchedEffect(key) { played = true }
+    CompositionLocalProvider(LocalSfPlayed provides (played || LocalSfPlayed.current), content = content)
+}
 
 /** Every one-shot spec is a jump. */
 internal object InstantMotionScheme : MotionScheme {
@@ -98,12 +114,12 @@ internal fun rememberLoop(spec: InfiniteRepeatableSpec<Float>, rest: Float, run:
 
 /**
  * A one-shot value from 0 to 1 played once when first composed, or again whenever [key] changes; under reduced
- * motion it is 1 at once. [delayMillis] waits first.
+ * motion, or once played ([SfPlayOnce]), it is 1 at once. [delayMillis] waits first.
  */
 @Composable
 internal fun rememberOnce(key: Any?, spec: AnimationSpec<Float>, delayMillis: Int = 0): State<Float> {
-    val reduced = LocalSfReducedMotion.current
-    val value = remember(key) { Animatable(if (reduced) 1f else 0f) }
+    val done = LocalSfReducedMotion.current || LocalSfPlayed.current
+    val value = remember(key) { Animatable(if (done) 1f else 0f) }
     LaunchedEffect(value) {
         if (value.value < 1f) {
             delay(delayMillis.toLong())
@@ -117,8 +133,8 @@ internal fun rememberOnce(key: Any?, spec: AnimationSpec<Float>, delayMillis: In
 public enum class SfEnter { Rise, Fade, Pop }
 
 /**
- * Plays an entry motion once when this item is first shown, [order] staggering a list (Main board rows).
- * Under reduced motion the item just appears. Animates in the placement layer, so it never recomposes.
+ * Plays an entry motion once when this item is first shown, [order] staggering a list (Main board: order 0 at once,
+ * then 120, 200, 280 ms). Under reduced motion, or once played ([SfPlayOnce]), the item just appears. Animates in the placement layer, so it never recomposes.
  */
 public fun Modifier.sfEnter(order: Int = 0, kind: SfEnter = SfEnter.Rise): Modifier = this then SfEnterElement(order, kind)
 
@@ -131,18 +147,20 @@ private data class SfEnterElement(val order: Int, val kind: SfEnter) : ModifierN
 }
 
 private class SfEnterNode(var order: Int, var kind: SfEnter) : Modifier.Node(), LayoutModifierNode, CompositionLocalConsumerModifierNode {
-    private val progress = Animatable(1f)
+    private var progress = Animatable(1f)
 
     override fun onAttach() {
-        if (currentValueOf(LocalSfReducedMotion)) return
+        if (currentValueOf(LocalSfReducedMotion) || currentValueOf(LocalSfPlayed)) return
+        // Hidden from the very first frame, before the launched animation gets to run.
+        progress = Animatable(0f)
         val millis = when (kind) {
             SfEnter.Rise -> SfMotion.STATE_CHANGE_LONG_MILLIS
             SfEnter.Fade -> SfMotion.STATE_CHANGE_MILLIS
             SfEnter.Pop -> SfMotion.POP_MILLIS
         }
+        val wait = if (order == 0) 0 else SfMotion.ENTER_FIRST_MILLIS + (order - 1) * SfMotion.ENTER_STAGGER_MILLIS
         coroutineScope.launch {
-            progress.snapTo(0f)
-            delay((order * SfMotion.ENTER_STAGGER_MILLIS).toLong())
+            delay(wait.toLong())
             progress.animateTo(1f, tween(millis, easing = if (kind == SfEnter.Pop) LinearEasing else SfMotion.easing))
         }
     }

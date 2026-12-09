@@ -1,7 +1,6 @@
 package com.senalflow.ui.showcase
 
-import com.github.takahirom.roborazzi.captureRoboImage
-import com.senalflow.ui.SfTheme
+import com.senalflow.ui.testing.captureStill
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -15,5 +14,5 @@ import org.robolectric.annotation.GraphicsMode
 class ShowcaseScreenshotTest {
     // Still frames, so motion is reduced: a running loop would keep Robolectric's looper busy for ever. components' MotionTest captures motion.
     @Test
-    fun showcase() = captureRoboImage("screenshots/showcase.png") { SfTheme(reducedMotion = true) { Showcase() } }
+    fun showcase() = captureStill("screenshots/showcase.png") { Showcase() }
 }

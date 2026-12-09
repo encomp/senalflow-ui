@@ -1,7 +1,11 @@
 package com.senalflow.ui
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
@@ -12,10 +16,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
@@ -93,7 +99,7 @@ class MotionTest {
         assertFalse(at(100).same(at(500, "status_ping_600ms")))
     }
 
-    @Test fun play_icon_swaps_with_a_turn() {
+    @Test fun play_icon_jumps_under_reduced_motion() {
         var playing by mutableStateOf(false)
         show(reduced = true) { SfPlayButton(playing = playing, onClick = {}, contentDescription = "Play") }
         change { playing = true }
@@ -140,20 +146,101 @@ class MotionTest {
         assertFalse(at(200, "scan_200ms").same(at(1000, "scan_1200ms")))
     }
 
-    @Test fun reduced_motion_stops_every_loop() {
-        show(reduced = true) {
-            androidx.compose.foundation.layout.Column {
-                Box(Modifier.width(340.dp)) { SfLinkIllustration(listOf(true, true)) }
-                SfPlayButton(playing = false, onClick = {}, contentDescription = "Play")
-                SfPlayButton(playing = true, onClick = {}, contentDescription = "Pause")
-                SfStatusDot(true, contentDescription = "Online")
-                SfScanFrame { Box(Modifier.width(120.dp).padding(60.dp)) }
-                SfLinkLine()
+    @Test
+    @Config(qualifiers = "w411dp-h1000dp-xxhdpi")
+    fun reduced_motion_stops_every_loop() {
+        // Each loop in its own tagged box, all on screen. Reduced: nothing moves. Then motion on: each one moves, so the
+        // boxes do show their loop.
+        val loops: List<Pair<String, @Composable () -> Unit>> = listOf(
+            "dots" to { Box(Modifier.width(340.dp)) { SfLinkIllustration(listOf(true, true)) } },
+            "breathe" to { SfPlayButton(playing = false, onClick = {}, contentDescription = "Play") },
+            "halo" to { SfPlayButton(playing = true, onClick = {}, contentDescription = "Pause") },
+            "ping" to { SfStatusDot(true, contentDescription = "Online") },
+            "scan" to { SfScanFrame { Box(Modifier.width(120.dp).padding(40.dp)) } },
+            "line" to { SfLinkLine() },
+        )
+        var reduced by mutableStateOf(true)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            SfTheme(darkTheme = false, reducedMotion = reduced) {
+                Surface(Modifier.testTag(TAG), color = MaterialTheme.colorScheme.background) {
+                    Column(Modifier.padding(SfSpacing.l), verticalArrangement = Arrangement.spacedBy(SfSpacing.l)) {
+                        loops.forEach { (name, loop) -> Box(Modifier.testTag(name).padding(SfSpacing.m)) { loop() } }
+                    }
+                }
             }
         }
-        val start = at(0, "reduced_0ms")
-        assertTrue("nothing moves", start.same(at(900)))
-        assertTrue("nothing moves", start.same(at(1300, "reduced_2200ms")))
+        compose.mainClock.advanceTimeByFrame()
+        fun frames() = loops.associate { (name, _) -> name to compose.onNodeWithTag(name).captureToImage() }
+        val still = frames()
+        at(900, "reduced_0ms")
+        val later = frames()
+        loops.forEach { (name, _) -> assertTrue("$name stays still", still.getValue(name).same(later.getValue(name))) }
+
+        change { reduced = false }
+        val a = run { compose.mainClock.advanceTimeBy(300); frames() }
+        val b = run { compose.mainClock.advanceTimeBy(500); frames() }
+        compose.onNodeWithTag(TAG).captureRoboImage("screenshots/motion_reduced_off_800ms.png")
+        loops.forEach { (name, _) -> assertFalse("$name moves with motion on", a.getValue(name).same(b.getValue(name))) }
+    }
+
+    @Test fun entering_item_is_hidden_from_its_first_frame() {
+        var shown by mutableStateOf(false)
+        show { Box(Modifier.size(60.dp)) { if (shown) Box(Modifier.size(60.dp).sfEnter().background(Color.Red)) } }
+        val empty = at(0)
+        change { shown = true }
+        assertTrue("first frame is the from state", empty.same(at(0)))
+        assertFalse("then it rises in", empty.same(at(600)))
+    }
+
+    @Test fun rows_enter_at_the_board_times() {
+        show {
+            Box(Modifier.size(60.dp)) { Box(Modifier.size(60.dp).sfEnter(order = 2).background(Color.Red)) }
+        }
+        val empty = at(0)
+        assertTrue("order 2 waits 200 ms", empty.same(at(190)))
+        assertFalse("then rises", empty.same(at(60)))
+    }
+
+    @Test fun check_draws_itself_after_a_beat() {
+        show { SfDrawnCheck(Modifier.size(48.dp), tint = Color.Black) }
+        val empty = at(0)
+        assertTrue("waits 120 ms", empty.same(at(100)))
+        val mid = at(200, "check_draw_300ms")
+        assertFalse(empty.same(mid))
+        val end = at(600, "check_draw_end")
+        assertFalse(mid.same(end))
+        assertTrue(end.same(at(500)))
+    }
+
+    @Test fun burst_draws_past_its_card() {
+        show { Box(Modifier.padding(80.dp, 110.dp)) { SfCard { SfSuccessBurst() } } }
+        at(500, "success_in_card_500ms")
+    }
+
+    @Test fun played_motion_shows_its_end_after_recreation() {
+        val restore = StateRestorationTester(compose)
+        compose.mainClock.autoAdvance = false
+        restore.setContent {
+            SfTheme(darkTheme = false, reducedMotion = false) {
+                Surface(Modifier.testTag(TAG), color = MaterialTheme.colorScheme.background) {
+                    SfPlayOnce(Unit) {
+                        Column(Modifier.padding(80.dp, 110.dp).sfEnter()) { SfSuccessBurst() }
+                    }
+                }
+            }
+        }
+        compose.mainClock.advanceTimeByFrame()
+        compose.mainClock.advanceTimeBy(3000)
+        val end = compose.onNodeWithTag(TAG).captureToImage()
+        restore.emulateSavedInstanceStateRestore()
+        compose.mainClock.advanceTimeByFrame()
+        assertTrue("no replay: the end state at once", end.same(compose.onNodeWithTag(TAG).captureToImage()))
+    }
+
+    @Test fun play_once_plays_the_first_time() {
+        show { SfPlayOnce(Unit) { Box(Modifier.padding(80.dp, 110.dp)) { SfSuccessBurst() } } }
+        assertFalse(at(150).same(at(2000)))
     }
 }
 

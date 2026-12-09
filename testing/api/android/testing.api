@@ -1,0 +1,10 @@
+public final class com/senalflow/ui/testing/SfReducedMotionPlugin : org/robolectric/pluginapi/TestEnvironmentLifecyclePlugin {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun onSetupApplicationState ()V
+}
+
+public final class com/senalflow/ui/testing/StillKt {
+	public static final fun captureStill (Ljava/lang/String;Lkotlin/jvm/functions/Function2;)V
+}
+

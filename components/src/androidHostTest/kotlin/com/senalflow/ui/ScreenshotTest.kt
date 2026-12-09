@@ -16,7 +16,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.Modifier
-import com.github.takahirom.roborazzi.captureRoboImage
+import com.senalflow.ui.testing.captureStill
 import com.senalflow.ui.tokens.SfSpacing
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -101,8 +101,7 @@ class ScreenshotTest {
     @Test fun sfMotionParts_dark() = capture("sfMotionParts_dark") { SfTheme(true) { OnBackground { MotionPartsSample() } } }
 
     // Still frames, so motion is reduced: a running loop would keep Robolectric's looper busy for ever. MotionTest captures motion.
-    private fun capture(name: String, content: @Composable () -> Unit) =
-        captureRoboImage("screenshots/$name.png") { SfTheme(reducedMotion = true, content = content) }
+    private fun capture(name: String, content: @Composable () -> Unit) = captureStill("screenshots/$name.png", content)
 }
 
 // Tests may use Material directly; this only paints the theme background behind the component.
