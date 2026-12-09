@@ -18,13 +18,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.MotionDurationScale
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.layout.Measurable
@@ -44,14 +42,9 @@ import kotlinx.coroutines.launch
 /** True when motion is reduced: loops stop and state changes jump. Set once, by [SfTheme]. */
 internal val LocalSfReducedMotion = staticCompositionLocalOf { false }
 
-/**
- * The system's "remove animations" setting: Android reports it as animator duration scale 0, read live from the
- * composition's MotionDurationScale. shortcut: iOS has no MotionDurationScale here, so its Reduce Motion is not read;
- * read UIAccessibilityIsReduceMotionEnabled when the iOS app ships.
- */
+/** The system's "remove animations" setting, read live: Android's animator duration scale 0, or iOS (see its actual). */
 @Composable
-internal fun systemReducedMotion(): Boolean =
-    rememberCoroutineScope().coroutineContext[MotionDurationScale]?.scaleFactor == 0f
+internal expect fun systemReducedMotion(): Boolean
 
 /** True inside an [SfPlayOnce] whose motion has already played: one-shot motion shows its end state. */
 internal val LocalSfPlayed = staticCompositionLocalOf { false }
