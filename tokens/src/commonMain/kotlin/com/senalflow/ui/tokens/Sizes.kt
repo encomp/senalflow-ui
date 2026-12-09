@@ -30,6 +30,10 @@ public object SfSizes {
     public val playRingStroke: Dp = 4.dp
     public val playIcon: Dp = 64.dp
 
+    /** Remote board: the 10-second skip buttons beside the play button, and their icon. */
+    public val skipButton: Dp = 56.dp
+    public val skipIcon: Dp = 34.dp
+
     /** Link illustration: height with up to two tablets; three need [linkIllustrationTall]. */
     public val linkIllustration: Dp = 84.dp
     public val linkIllustrationTall: Dp = 124.dp

@@ -91,6 +91,10 @@ class ScreenshotTest {
     @Test fun sfPlayButton_light() = capture("sfPlayButton_light") { SfTheme(false) { OnBackground { PlaySample() } } }
     @Test fun sfPlayButton_dark() = capture("sfPlayButton_dark") { SfTheme(true) { OnBackground { PlaySample() } } }
 
+    @Test fun sfSkipButton_light() = capture("sfSkipButton_light") { SfTheme(false) { OnBackground { SkipSample() } } }
+    @Test fun sfSkipButton_dark() = capture("sfSkipButton_dark") { SfTheme(true) { OnBackground { SkipSample() } } }
+    @Test fun sfSkipButton_fontScale2() = capture("sfSkipButton_fontScale2") { SfTheme(false) { OnBackground { Scaled { SkipSample() } } } }
+
     @Test fun sfLinkIllustration_light() = capture("sfLinkIllustration_light") { SfTheme(false) { OnBackground { LinkSample() } } }
     @Test fun sfLinkIllustration_dark() = capture("sfLinkIllustration_dark") { SfTheme(true) { OnBackground { LinkSample() } } }
 
@@ -161,6 +165,13 @@ private fun PlaySample() = Column(verticalArrangement = Arrangement.spacedBy(SfS
     SfPlayButton(playing = false, onClick = {}, contentDescription = "Play")
     SfPlayButton(playing = true, onClick = {}, contentDescription = "Pause")
     SfPlayButton(playing = false, onClick = {}, contentDescription = "Play", enabled = false)
+}
+
+@Composable
+private fun SkipSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+    SfSkipButton(SfSkipDirection.Back, {}, "Back 10 seconds")
+    SfSkipButton(SfSkipDirection.Forward, {}, "Forward 10 seconds")
+    SfSkipButton(SfSkipDirection.Back, {}, "Back 10 seconds", enabled = false)
 }
 
 @Composable

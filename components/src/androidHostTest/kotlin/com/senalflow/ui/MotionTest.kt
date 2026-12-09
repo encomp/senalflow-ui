@@ -23,7 +23,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.senalflow.ui.tokens.SfSpacing
@@ -92,6 +94,17 @@ class MotionTest {
         show { SfPlayButton(playing = true, onClick = {}, contentDescription = "Pause") }
         val a = at(600, "play_halo_600ms")
         assertFalse("halo moved", a.same(at(600)))
+    }
+
+    @Test fun skip_press_shrinks_and_turns_in_160ms() {
+        show { SfSkipButton(SfSkipDirection.Forward, {}, "Forward 10 seconds") }
+        val rest = at(0)
+        compose.onNodeWithContentDescription("Forward 10 seconds").performTouchInput { down(center) }
+        val mid = at(80, "skip_press_80ms")
+        val held = at(160, "skip_press_held")
+        assertFalse("pressing", rest.same(mid))
+        assertFalse("still moving at 80 ms", mid.same(held))
+        assertTrue("settled after 160 ms", held.same(at(200)))
     }
 
     @Test fun status_dot_pings_when_online() {

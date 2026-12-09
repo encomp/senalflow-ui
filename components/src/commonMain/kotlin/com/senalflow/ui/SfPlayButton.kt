@@ -95,7 +95,8 @@ private fun PlayIcon(icon: SfIcon, description: String?, visible: () -> Float, t
     },
 )
 
-private const val DISABLED_ALPHA = 0.4f
+/** The offline frame fades its controls to 0.4. */
+internal const val DISABLED_ALPHA = 0.4f
 private const val HALOS = 2
 private const val BREATHE_SCALE = 1.035f
 private const val PRESSED_SCALE = 0.92f
