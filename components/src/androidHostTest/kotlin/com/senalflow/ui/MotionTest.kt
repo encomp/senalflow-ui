@@ -107,6 +107,24 @@ class MotionTest {
         assertTrue("settled after 160 ms", held.same(at(200)))
     }
 
+    @Test fun level_bars_still_under_reduced_motion() {
+        show(reduced = true) { SfLevelBars(active = true) }
+        assertTrue(at(100).same(at(400)))
+    }
+
+    @Test fun level_bars_move_while_active() {
+        show { SfLevelBars(active = true) }
+        assertFalse(at(100).same(at(300, "level_bars_400ms")))
+    }
+
+    @Test fun progress_arc_grows_from_twelve_oclock() {
+        var progress by mutableStateOf(0.25f)
+        show { SfPlayButton(playing = true, onClick = {}, contentDescription = "Pause", progress = progress, enabled = false) }
+        val quarter = at(0)
+        change { progress = 0.5f }
+        assertFalse("the arc follows progress", quarter.same(at(0, "progress_half")))
+    }
+
     @Test fun status_dot_pings_when_online() {
         show { SfStatusDot(true, contentDescription = "Online") }
         assertFalse(at(100).same(at(500, "status_ping_600ms")))
@@ -160,7 +178,7 @@ class MotionTest {
     }
 
     @Test
-    @Config(qualifiers = "w411dp-h1000dp-xxhdpi")
+    @Config(qualifiers = "w411dp-h1200dp-xxhdpi")
     fun reduced_motion_stops_every_loop() {
         // Each loop in its own tagged box, all on screen. Reduced: nothing moves. Then motion on: each one moves, so the
         // boxes do show their loop.
@@ -171,6 +189,7 @@ class MotionTest {
             "ping" to { SfStatusDot(true, contentDescription = "Online") },
             "scan" to { SfScanFrame { Box(Modifier.width(120.dp).padding(40.dp)) } },
             "line" to { SfLinkLine() },
+            "bars" to { SfLevelBars(active = true) },
         )
         var reduced by mutableStateOf(true)
         compose.mainClock.autoAdvance = false

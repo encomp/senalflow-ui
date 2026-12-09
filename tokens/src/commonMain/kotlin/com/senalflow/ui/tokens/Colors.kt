@@ -16,6 +16,16 @@ public object SfColors {
     private val play = Color(0xFFC24E36) // board, both themes
     private val white = Color(0xFFFFFFFF)
 
+    /** Placeholder art for a show with no picture (the boards' media tile), teal to coral at 135 degrees; both themes. */
+    public val placeholderArt: List<Color> = listOf(Color(0xFF00696B), Color(0xFF4FB3B4), Color(0xFFE0644A))
+
+    /** Where the [placeholderArt] colors sit along the gradient. */
+    public val placeholderArtStops: List<Float> = listOf(0f, 0.55f, 1f)
+
+    /** A badge over art, such as a running time: white text on dark ink at 45 %; both themes. */
+    public val artBadge: Color = Color(0x730E1F1F)
+    public val onArtBadge: Color = white
+
     public val light: ColorScheme = lightColorScheme(
         primary = Color(0xFF00696B), // board
         onPrimary = white,

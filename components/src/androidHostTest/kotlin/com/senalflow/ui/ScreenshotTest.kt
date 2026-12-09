@@ -88,8 +88,22 @@ class ScreenshotTest {
     @Test fun sfDialog_light() = capture("sfDialog_light") { SfTheme(false) { OnBackground { DialogSample() } } }
     @Test fun sfDialog_dark() = capture("sfDialog_dark") { SfTheme(true) { OnBackground { DialogSample() } } }
 
-    @Test fun sfPlayButton_light() = capture("sfPlayButton_light") { SfTheme(false) { OnBackground { PlaySample() } } }
-    @Test fun sfPlayButton_dark() = capture("sfPlayButton_dark") { SfTheme(true) { OnBackground { PlaySample() } } }
+    // Three full-size buttons need more than Robolectric's default 470 dp of height.
+    @Test @Config(qualifiers = "w320dp-h720dp-xxhdpi") fun sfPlayButton_light() = capture("sfPlayButton_light") { SfTheme(false) { OnBackground { PlaySample() } } }
+    @Test @Config(qualifiers = "w320dp-h720dp-xxhdpi") fun sfPlayButton_dark() = capture("sfPlayButton_dark") { SfTheme(true) { OnBackground { PlaySample() } } }
+
+    @Test fun sfPlayButton_progress_light() = capture("sfPlayButton_progress_light") { SfTheme(false) { OnBackground { ProgressSample() } } }
+    @Test fun sfPlayButton_progress_dark() = capture("sfPlayButton_progress_dark") { SfTheme(true) { OnBackground { ProgressSample() } } }
+    @Test fun sfPlayButton_small_light() = capture("sfPlayButton_small_light") { SfTheme(false) { OnBackground { SmallPlaySample() } } }
+    @Test fun sfPlayButton_small_dark() = capture("sfPlayButton_small_dark") { SfTheme(true) { OnBackground { SmallPlaySample() } } }
+
+    @Test fun sfLevelBars_active_light() = capture("sfLevelBars_active_light") { SfTheme(false) { OnBackground { SfLevelBars(active = true) } } }
+    @Test fun sfLevelBars_active_dark() = capture("sfLevelBars_active_dark") { SfTheme(true) { OnBackground { SfLevelBars(active = true) } } }
+    @Test fun sfLevelBars_inactive_light() = capture("sfLevelBars_inactive_light") { SfTheme(false) { OnBackground { SfLevelBars(active = false) } } }
+    @Test fun sfLevelBars_inactive_dark() = capture("sfLevelBars_inactive_dark") { SfTheme(true) { OnBackground { SfLevelBars(active = false) } } }
+
+    @Test fun sfMediaTile_badge_light() = capture("sfMediaTile_badge_light") { SfTheme(false) { OnBackground { TileSample() } } }
+    @Test fun sfMediaTile_badge_dark() = capture("sfMediaTile_badge_dark") { SfTheme(true) { OnBackground { TileSample() } } }
 
     @Test fun sfSkipButton_light() = capture("sfSkipButton_light") { SfTheme(false) { OnBackground { SkipSample() } } }
     @Test fun sfSkipButton_dark() = capture("sfSkipButton_dark") { SfTheme(true) { OnBackground { SkipSample() } } }
@@ -168,6 +182,25 @@ private fun PlaySample() = Column(verticalArrangement = Arrangement.spacedBy(SfS
     SfPlayButton(playing = false, onClick = {}, contentDescription = "Play")
     SfPlayButton(playing = true, onClick = {}, contentDescription = "Pause")
     SfPlayButton(playing = false, onClick = {}, contentDescription = "Play", enabled = false)
+}
+
+@Composable
+private fun ProgressSample() = Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+    SfPlayButton(playing = true, onClick = {}, contentDescription = "Pause", progress = 0.27f)
+    SfPlayButton(playing = false, onClick = {}, contentDescription = "Play", progress = 0.27f)
+}
+
+/** The Remote's compact-height floor (R23): ring and button shrink together, the button stays at least 48 dp. */
+@Composable
+private fun SmallPlaySample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+    Box(Modifier.size(120.dp)) { SfPlayButton(playing = false, onClick = {}, contentDescription = "Play", progress = 0.27f) }
+    Box(Modifier.size(40.dp)) { SfPlayButton(playing = true, onClick = {}, contentDescription = "Pause") }
+}
+
+@Composable
+private fun TileSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+    SfMediaTile(badge = "47 min")
+    SfMediaTile(badge = null, Modifier.size(64.dp, 36.dp))
 }
 
 @Composable

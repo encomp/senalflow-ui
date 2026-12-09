@@ -30,6 +30,23 @@ public object SfSizes {
     public val playRingStroke: Dp = 4.dp
     public val playIcon: Dp = 64.dp
 
+    /** Diameter of the ring's track, which the progress arc fills, inside a [playRing] box. */
+    public val playRingTrack: Dp = 180.dp
+
+    /** Compact height: the smallest the play ring shrinks to; below it the controls scroll instead. */
+    public val playRingMin: Dp = 120.dp
+
+    /** Remote board: the four equalizer bars (st-eq), each this wide and at most this tall, this far apart. */
+    public val levelBarWidth: Dp = 5.dp
+    public val levelBarHeight: Dp = 22.dp
+    public val levelBarGap: Dp = 4.dp
+
+    /** Remote board: the placeholder art tile, its corner, and the inset of its corner badge. */
+    public val mediaTileWidth: Dp = 88.dp
+    public val mediaTileHeight: Dp = 50.dp
+    public val mediaTileCorner: Dp = 10.dp
+    public val mediaTileInset: Dp = 5.dp
+
     /** Remote board: the 10-second skip buttons beside the play button, and their icon. */
     public val skipButton: Dp = 56.dp
     public val skipIcon: Dp = 34.dp

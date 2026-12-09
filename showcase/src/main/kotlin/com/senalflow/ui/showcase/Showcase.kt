@@ -41,6 +41,8 @@ import com.senalflow.ui.SfScanFrame
 import com.senalflow.ui.SfCountdownRing
 import com.senalflow.ui.SfLinkLine
 import com.senalflow.ui.SfPlayButton
+import com.senalflow.ui.SfLevelBars
+import com.senalflow.ui.SfMediaTile
 import com.senalflow.ui.SfControlsPlaceholder
 import com.senalflow.ui.SfScrollScreen
 import com.senalflow.ui.SfSkipButton
@@ -119,7 +121,17 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfLinkIllustration(listOf(true, false))
         }
         Text("SfPlayButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
-        SfPlayButton(playing = false, onClick = {}, contentDescription = "Play")
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+            SfPlayButton(playing = true, onClick = {}, contentDescription = "Pause", progress = 0.27f)
+            SfPlayButton(playing = false, onClick = {}, contentDescription = "Play", modifier = Modifier.size(120.dp), progress = 0.27f)
+        }
+        Text("SfLevelBars and SfMediaTile", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+            SfLevelBars(active = true)
+            SfLevelBars(active = false)
+            SfMediaTile(badge = "47 min")
+            SfMediaTile(badge = null)
+        }
         Text("SfSkipButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
             SfSkipButton(SfSkipDirection.Back, {}, "Back 10 seconds")

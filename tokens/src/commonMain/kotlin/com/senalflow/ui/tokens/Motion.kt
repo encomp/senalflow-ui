@@ -7,6 +7,7 @@ import androidx.compose.animation.core.InfiniteRepeatableSpec
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.StartOffset
+import androidx.compose.animation.core.StartOffsetType
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.tween
 
@@ -46,6 +47,21 @@ public object SfMotion {
         animation = tween(HALO_MILLIS, easing = easing),
         initialStartOffset = StartOffset(index * HALO_SPACING_MILLIS),
     )
+
+    /** One cycle of an equalizer bar (st-eq): 0.3 to full height and back in 0.9 s, CSS ease-in-out. */
+    public const val LEVEL_BAR_MILLIS: Int = 900
+
+    /**
+     * Equalizer bar [index] of four (st-eq): the board starts them 0, 0.3, 0.6 and 0.15 s into the cycle, so they
+     * never move together.
+     */
+    public fun levelBar(index: Int): InfiniteRepeatableSpec<Float> = infiniteRepeatable(
+        animation = tween(LEVEL_BAR_MILLIS / 2, easing = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)),
+        repeatMode = RepeatMode.Reverse,
+        initialStartOffset = StartOffset(LEVEL_BAR_PHASES[index % LEVEL_BAR_PHASES.size], StartOffsetType.FastForward),
+    )
+
+    private val LEVEL_BAR_PHASES = intArrayOf(0, 300, 600, 150)
 
     /** The scan line over the pairing QR: top to bottom and back in 2.8 s, CSS ease-in-out. */
     public val scan: InfiniteRepeatableSpec<Float> =

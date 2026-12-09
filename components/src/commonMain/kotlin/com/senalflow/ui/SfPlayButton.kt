@@ -6,7 +6,8 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -16,6 +17,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.unit.dp
+import kotlin.math.max
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.Stroke
 import com.senalflow.ui.tokens.SfMotion
@@ -23,11 +30,14 @@ import com.senalflow.ui.tokens.SfSizes
 
 /**
  * The big coral play/pause button inside its ring (Remote board). Shows the pause icon while [playing];
- * [contentDescription] names the action (Play or Pause).
- * Paused, it breathes ([SfMotion.breathe]); playing, two halo rings leave it ([SfMotion.halo]); the icons swap with a
- * fade and a quarter turn, and a press shrinks it. Disabled is the grey, faded look of the offline frame, and still.
+ * [contentDescription] names the action (Play or Pause). [progress], in 0..1, fills the ring clockwise from 12 o'clock
+ * (st-fill); null leaves the ring empty, for content of unknown length.
+ * Its size comes from [modifier]: up to [SfSizes.playRing], shrinking ring and button together to fit the room it is
+ * given, but the button never goes under [SfSizes.minTouchTarget].
+ * Paused, it breathes with its shadow ([SfMotion.breathe]); playing, two halo rings leave it ([SfMotion.halo]); the
+ * icons swap with a fade and a quarter turn, and a press shrinks it. Disabled is the grey, faded look of the offline
+ * frame, and still.
  */
-// shortcut: no progress arc (the skeleton has no playback position) and no breathing shadow; add both in tier 1.
 @Composable
 public fun SfPlayButton(
     playing: Boolean,
@@ -35,6 +45,7 @@ public fun SfPlayButton(
     contentDescription: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    progress: Float? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     val motion = MaterialTheme.motionScheme
@@ -46,12 +57,23 @@ public fun SfPlayButton(
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val press by animateFloatAsState(if (pressed) PRESSED_SCALE else 1f, motion.fastSpatialSpec(), label = "press")
-    Box(modifier.then(gate.modifier).size(SfSizes.playRing).alpha(if (enabled) 1f else DISABLED_ALPHA), contentAlignment = Alignment.Center) {
+    val ring = modifier.then(gate.modifier).sizeIn(maxWidth = SfSizes.playRing, maxHeight = SfSizes.playRing).aspectRatio(1f)
+    Box(ring.alpha(if (enabled) 1f else DISABLED_ALPHA), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
+            val scale = size.minDimension / SfSizes.playRing.toPx()
             val stroke = SfSizes.playRingStroke.toPx()
-            drawCircle(colors.surfaceContainerHigh, radius = size.minDimension / 2 - stroke, style = Stroke(stroke))
+            val track = SfSizes.playRingTrack.toPx() * scale / 2
+            drawCircle(colors.surfaceContainerHigh, radius = track, style = Stroke(stroke))
+            if (progress != null) {
+                // st-fill: primary, round cap, clockwise from 12 o'clock.
+                drawArc(
+                    colors.primary, startAngle = -90f, sweepAngle = 360f * progress.coerceIn(0f, 1f), useCenter = false,
+                    topLeft = center - Offset(track, track), size = Size(track * 2, track * 2),
+                    style = Stroke(stroke, cap = StrokeCap.Round),
+                )
+            }
             // st-halo: a 2 dp coral ring the button's size, growing to 1.4 while fading 0.6 to 0.
-            val r = SfSizes.playButton.toPx() / 2
+            val r = max(SfSizes.playButton.toPx() * scale, SfSizes.minTouchTarget.toPx()) / 2
             for (halo in halos) {
                 val p = halo.value
                 // 0 is also the second halo's wait (its start offset), when the board shows nothing.
@@ -60,12 +82,25 @@ public fun SfPlayButton(
         }
         Surface(
             onClick = onClick,
-            modifier = Modifier.size(SfSizes.playButton).graphicsLayer {
-                // st-breathe: 1 to 1.035 and back.
-                val s = press * lerp(1f, BREATHE_SCALE, breathe.value)
-                scaleX = s
-                scaleY = s
-            },
+            modifier = Modifier
+                .sizeIn(minWidth = SfSizes.minTouchTarget, minHeight = SfSizes.minTouchTarget)
+                .fillMaxSize(SfSizes.playButton / SfSizes.playRing)
+                .graphicsLayer {
+                    // st-breathe: 1 to 1.035 and back.
+                    val s = press * lerp(1f, BREATHE_SCALE, breathe.value)
+                    scaleX = s
+                    scaleY = s
+                }
+                .dropShadow(CircleShape) {
+                    // st-breathe's shadow, 0 6 18 at 0.28 to 0 10 28 at 0.42; playing, 0 14 34 at 0.45.
+                    // shortcut: the shadow keeps its board size when the button shrinks; scale it if compact layouts look heavy.
+                    val b = breathe.value
+                    fun shadow(paused: Float, breathing: Float, playing: Float) = lerp(lerp(paused, breathing, b), playing, shown)
+                    radius = shadow(18f, 28f, 34f).dp.toPx()
+                    offset = Offset(0f, shadow(6f, 10f, 14f).dp.toPx())
+                    color = colors.tertiaryContainer
+                    alpha = if (enabled) shadow(0.28f, 0.42f, 0.45f) else 0f
+                },
             enabled = enabled,
             shape = CircleShape,
             color = if (enabled) colors.tertiaryContainer else colors.outline,
@@ -86,7 +121,7 @@ public fun SfPlayButton(
 private fun PlayIcon(icon: SfIcon, description: String?, visible: () -> Float, turn: () -> Float) = SfIconImage(
     icon,
     contentDescription = description,
-    modifier = Modifier.size(SfSizes.playIcon).graphicsLayer {
+    modifier = Modifier.fillMaxSize(SfSizes.playIcon / SfSizes.playButton).graphicsLayer {
         alpha = visible()
         val s = lerp(1f, 0.4f, turn())
         scaleX = s

@@ -72,6 +72,10 @@ public final class com/senalflow/ui/SfIconKt {
 	public static final fun SfIconImage-ww6aTOc (Lcom/senalflow/ui/SfIcon;Ljava/lang/String;Landroidx/compose/ui/Modifier;JLandroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/senalflow/ui/SfLevelBarsKt {
+	public static final fun SfLevelBars (ZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class com/senalflow/ui/SfLinkIllustrationKt {
 	public static final field SF_LINK_MAX_TABLETS I
 	public static final fun SfLinkIllustration (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/util/Set;Landroidx/compose/runtime/Composer;II)V
@@ -85,6 +89,10 @@ public final class com/senalflow/ui/SfListItemKt {
 	public static final fun SfListItem (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lcom/senalflow/ui/SfIcon;ZLandroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/senalflow/ui/SfMediaTileKt {
+	public static final fun SfMediaTile (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class com/senalflow/ui/SfMotionSupportKt {
 	public static final fun SfPlayOnce (Ljava/lang/Object;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
 	public static final fun sfEnter (Landroidx/compose/ui/Modifier;ILcom/senalflow/ui/SfEnter;)Landroidx/compose/ui/Modifier;
@@ -92,7 +100,7 @@ public final class com/senalflow/ui/SfMotionSupportKt {
 }
 
 public final class com/senalflow/ui/SfPlayButtonKt {
-	public static final fun SfPlayButton (ZLkotlin/jvm/functions/Function0;Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
+	public static final fun SfPlayButton (ZLkotlin/jvm/functions/Function0;Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLjava/lang/Float;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfScanFrameKt {
