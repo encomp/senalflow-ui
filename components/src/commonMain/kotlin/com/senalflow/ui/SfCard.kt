@@ -16,18 +16,24 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import com.senalflow.ui.tokens.SfSpacing
 
+/** [Warning] is the amber "needs attention" card (RemoteStates board), for trouble that is not an error. */
+public enum class SfCardTone { Default, Warning }
+
 /**
  * A card panel (link card, banner, steps); children are stacked with small gaps. It does not clip, so a burst or a pop
- * inside may draw past its edge, as on the boards.
+ * inside may draw past its edge, as on the boards. [tone] picks its colors; text inside takes the matching color.
  */
 @Composable
 public fun SfCard(
     modifier: Modifier = Modifier,
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,
+    tone: SfCardTone = SfCardTone.Default,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val color = MaterialTheme.colorScheme.surfaceContainer
-    CompositionLocalProvider(LocalContentColor provides contentColorFor(color)) {
+    val warning = LocalSfWarning.current
+    val color = if (tone == SfCardTone.Warning) warning.container else MaterialTheme.colorScheme.surfaceContainer
+    val onColor = if (tone == SfCardTone.Warning) warning.onContainer else contentColorFor(color)
+    CompositionLocalProvider(LocalContentColor provides onColor) {
         Column(
             modifier.semantics { isTraversalGroup = true }.background(color, MaterialTheme.shapes.large).padding(SfSpacing.m),
             verticalArrangement = Arrangement.spacedBy(SfSpacing.s),

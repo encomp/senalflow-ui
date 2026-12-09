@@ -5,9 +5,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
 import com.senalflow.ui.tokens.SfColors
 import com.senalflow.ui.tokens.SfShapes
 import com.senalflow.ui.tokens.SfTypography
+
+/** The theme's needs-attention colors (light or dark), set by [SfTheme]. */
+internal val LocalSfWarning = staticCompositionLocalOf { SfColors.warningLight }
 
 /**
  * Material 3 set up from the Sf tokens. Dark follows the system; dynamic color is never used.
@@ -27,6 +31,10 @@ public fun SfTheme(
         shapes = SfShapes,
         typography = SfTypography,
     ) {
-        CompositionLocalProvider(LocalSfReducedMotion provides reducedMotion, content = content)
+        CompositionLocalProvider(
+            LocalSfReducedMotion provides reducedMotion,
+            LocalSfWarning provides if (darkTheme) SfColors.warningDark else SfColors.warningLight,
+            content = content,
+        )
     }
 }

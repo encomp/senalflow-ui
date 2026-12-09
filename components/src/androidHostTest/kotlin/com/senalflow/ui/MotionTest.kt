@@ -125,6 +125,22 @@ class MotionTest {
         assertFalse("the arc follows progress", quarter.same(at(0, "progress_half")))
     }
 
+    @Test fun crossfade_fades_between_states() {
+        var on by mutableStateOf(false)
+        show { SfCrossfade(on) { Box(Modifier.size(60.dp).background(if (it) Color.Red else Color.Blue)) } }
+        change { on = true }
+        val mid = at(60, "crossfade_60ms")
+        assertFalse("still fading", mid.same(at(1000)))
+    }
+
+    @Test fun crossfade_jumps_under_reduced_motion() {
+        var on by mutableStateOf(false)
+        show(reduced = true) { SfCrossfade(on) { Box(Modifier.size(60.dp).background(if (it) Color.Red else Color.Blue)) } }
+        change { on = true }
+        val next = at(16)
+        assertTrue("reduced motion swaps at once", next.same(at(1000)))
+    }
+
     @Test fun status_dot_pings_when_online() {
         show { SfStatusDot(true, contentDescription = "Online") }
         assertFalse(at(100).same(at(500, "status_ping_600ms")))

@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextOverflow
 import com.senalflow.ui.SfButton
 import com.senalflow.ui.SfButtonVariant
 import com.senalflow.ui.SfCard
@@ -41,6 +42,8 @@ import com.senalflow.ui.SfScanFrame
 import com.senalflow.ui.SfCountdownRing
 import com.senalflow.ui.SfLinkLine
 import com.senalflow.ui.SfPlayButton
+import com.senalflow.ui.SfCardTone
+import com.senalflow.ui.SfCrossfade
 import com.senalflow.ui.SfCheckRow
 import com.senalflow.ui.SfStepRow
 import com.senalflow.ui.SfStepState
@@ -93,6 +96,7 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         SfText("Playing The Sea Explorers")
         SfText("Online", style = SfTextStyle.Label)
         SfText("K7QPM-W3XRA", style = SfTextStyle.Mono)
+        SfText("A very long show title that would wrap onto many lines at a large font size", maxLines = 1, overflow = TextOverflow.Ellipsis)
         Text("SfTextField", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfTextField("K7QPM", {}, "Code from your phone", Modifier.fillMaxWidth())
         SfTextField("K7QPM", {}, "Code from your phone", Modifier.fillMaxWidth(), error = "That code doesn't match.")
@@ -141,6 +145,14 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfSkipButton(SfSkipDirection.Forward, {}, "Forward 10 seconds")
             SfSkipButton(SfSkipDirection.Back, {}, "Back 10 seconds", enabled = false)
         }
+        Text("SfCard warning tone", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        SfCard(Modifier.fillMaxWidth(), tone = SfCardTone.Warning) {
+            SfText("Needs a parent on the tablet.", style = SfTextStyle.Label)
+            SfText("Notification access was turned off, so play and pause won't work.", style = SfTextStyle.Caption)
+        }
+        Text("SfCrossfade", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        var playingNow by remember { mutableStateOf(false) }
+        SfCrossfade(playingNow) { SfButton(if (it) "Playing" else "Paused", { playingNow = !playingNow }, variant = SfButtonVariant.Tonal) }
         Text("SfCheckRow", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         var picked by remember { mutableStateOf(true) }
         SfCard(Modifier.fillMaxWidth()) {

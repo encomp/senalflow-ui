@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -125,6 +126,13 @@ class ScreenshotTest {
     @Test fun sfDialog_content_dark() = capture("sfDialog_content_dark") { SfTheme(true) { OnBackground { ContentDialogSample() } } }
     @Test fun sfDialog_one_button_light() = capture("sfDialog_one_button_light") { SfTheme(false) { OnBackground { OneButtonDialogSample() } } }
     @Test fun sfDialog_one_button_dark() = capture("sfDialog_one_button_dark") { SfTheme(true) { OnBackground { OneButtonDialogSample() } } }
+
+    @Test fun sfText_ellipsis_light() = capture("sfText_ellipsis_light") { SfTheme(false) { OnBackground { EllipsisSample() } } }
+    @Test fun sfText_ellipsis_dark() = capture("sfText_ellipsis_dark") { SfTheme(true) { OnBackground { EllipsisSample() } } }
+    @Test fun sfText_ellipsis_fontScale2() = capture("sfText_ellipsis_fontScale2") { SfTheme(false) { OnBackground { Scaled { EllipsisSample() } } } }
+
+    @Test fun sfCard_warning_light() = capture("sfCard_warning_light") { SfTheme(false) { OnBackground { WarningSample() } } }
+    @Test fun sfCard_warning_dark() = capture("sfCard_warning_dark") { SfTheme(true) { OnBackground { WarningSample() } } }
 
     @Test fun sfSkipButton_light() = capture("sfSkipButton_light") { SfTheme(false) { OnBackground { SkipSample() } } }
     @Test fun sfSkipButton_dark() = capture("sfSkipButton_dark") { SfTheme(true) { OnBackground { SkipSample() } } }
@@ -254,6 +262,18 @@ private fun SmallPlaySample() = Row(horizontalArrangement = Arrangement.spacedBy
 private fun TileSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
     SfMediaTile(badge = "47 min")
     SfMediaTile(badge = null, Modifier.size(64.dp, 36.dp))
+}
+
+@Composable
+private fun EllipsisSample() = Column(Modifier.width(260.dp), verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+    SfText("The Sea Explorers and the Very Long Journey to the Kelp Forest at the Bottom of the Sea", style = SfTextStyle.Title, maxLines = 2, overflow = TextOverflow.Ellipsis)
+    SfText("S2 · E4 Kelp Forest, a long episode name that keeps going", tone = SfTextTone.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+}
+
+@Composable
+private fun WarningSample() = SfCard(Modifier.width(320.dp), tone = SfCardTone.Warning) {
+    SfText("Needs a parent on the tablet.", style = SfTextStyle.Label)
+    SfText("Notification access was turned off, so play and pause won't work.", style = SfTextStyle.Caption)
 }
 
 @Composable

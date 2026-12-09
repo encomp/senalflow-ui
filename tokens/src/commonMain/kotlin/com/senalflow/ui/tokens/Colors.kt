@@ -5,6 +5,9 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
+/** A "needs attention" panel: its fill and the text and icons on it. Material's ColorScheme has no slot for it. */
+public class SfWarningColors(public val container: Color, public val onContainer: Color)
+
 /**
  * The Coastal palette: teal leads, coral means play.
  *
@@ -15,6 +18,12 @@ import androidx.compose.ui.graphics.Color
 public object SfColors {
     private val play = Color(0xFFC24E36) // board, both themes
     private val white = Color(0xFFFFFFFF)
+
+    /** RemoteStates board's needs-attention band (light). */
+    public val warningLight: SfWarningColors = SfWarningColors(container = Color(0xFFFFF1DC), onContainer = Color(0xFF5C3A00))
+
+    /** Not on a board: the light band's amber turned around, deep fill and pale text, as Material's dark tones do. */
+    public val warningDark: SfWarningColors = SfWarningColors(container = Color(0xFF5C3A00), onContainer = Color(0xFFFFDDB3))
 
     /** Placeholder art for a show with no picture (the boards' media tile), teal to coral at 135 degrees; both themes. */
     public val placeholderArt: List<Color> = listOf(Color(0xFF00696B), Color(0xFF4FB3B4), Color(0xFFE0644A))
