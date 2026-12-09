@@ -16,6 +16,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import com.senalflow.ui.tokens.SfColors
 import com.senalflow.ui.tokens.SfSizes
 
@@ -52,6 +53,7 @@ public fun SfMediaTile(badge: String?, modifier: Modifier = Modifier) {
                 color = SfColors.onArtBadge,
                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis, // large font settings: "47 m…" rather than a clipped badge
             )
         }
     }

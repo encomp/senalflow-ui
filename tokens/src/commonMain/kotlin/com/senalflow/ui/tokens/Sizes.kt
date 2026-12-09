@@ -59,6 +59,14 @@ public object SfSizes {
     public val linkIllustration: Dp = 84.dp
     public val linkIllustrationTall: Dp = 124.dp
 
+    /** StartTitle board: a "Play on" row and its check box. */
+    public val checkRowMinHeight: Dp = 64.dp
+    public val checkBox: Dp = 26.dp
+
+    /** TabletAccess board: the numbered circle of a step, and the check inside it once done. */
+    public val stepBadge: Dp = 36.dp
+    public val stepCheck: Dp = 20.dp
+
     /** Items entering rise this far (st-rise). */
     public val enterRise: Dp = 14.dp
 

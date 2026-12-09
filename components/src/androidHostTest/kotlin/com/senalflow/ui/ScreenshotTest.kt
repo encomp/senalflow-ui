@@ -105,6 +105,27 @@ class ScreenshotTest {
     @Test fun sfMediaTile_badge_light() = capture("sfMediaTile_badge_light") { SfTheme(false) { OnBackground { TileSample() } } }
     @Test fun sfMediaTile_badge_dark() = capture("sfMediaTile_badge_dark") { SfTheme(true) { OnBackground { TileSample() } } }
 
+    @Test fun sfMediaTile_fontScale2() = capture("sfMediaTile_fontScale2") { SfTheme(false) { OnBackground { Scaled { TileSample() } } } }
+
+    @Test fun sfCheckRow_checked_light() = capture("sfCheckRow_checked_light") { SfTheme(false) { OnBackground { CheckSample(checked = true) } } }
+    @Test fun sfCheckRow_checked_dark() = capture("sfCheckRow_checked_dark") { SfTheme(true) { OnBackground { CheckSample(checked = true) } } }
+    @Test fun sfCheckRow_unchecked_light() = capture("sfCheckRow_unchecked_light") { SfTheme(false) { OnBackground { CheckSample(checked = false) } } }
+    @Test fun sfCheckRow_unchecked_dark() = capture("sfCheckRow_unchecked_dark") { SfTheme(true) { OnBackground { CheckSample(checked = false) } } }
+    @Test fun sfCheckRow_disabled_light() = capture("sfCheckRow_disabled_light") { SfTheme(false) { OnBackground { CheckSample(checked = false, selectable = false) } } }
+    @Test fun sfCheckRow_disabled_dark() = capture("sfCheckRow_disabled_dark") { SfTheme(true) { OnBackground { CheckSample(checked = false, selectable = false) } } }
+
+    @Test fun sfStepRow_active_light() = capture("sfStepRow_active_light") { SfTheme(false) { OnBackground { StepSample(SfStepState.Active) } } }
+    @Test fun sfStepRow_active_dark() = capture("sfStepRow_active_dark") { SfTheme(true) { OnBackground { StepSample(SfStepState.Active) } } }
+    @Test fun sfStepRow_done_light() = capture("sfStepRow_done_light") { SfTheme(false) { OnBackground { StepSample(SfStepState.Done) } } }
+    @Test fun sfStepRow_done_dark() = capture("sfStepRow_done_dark") { SfTheme(true) { OnBackground { StepSample(SfStepState.Done) } } }
+    @Test fun sfStepRow_waiting_light() = capture("sfStepRow_waiting_light") { SfTheme(false) { OnBackground { StepSample(SfStepState.Waiting) } } }
+    @Test fun sfStepRow_waiting_dark() = capture("sfStepRow_waiting_dark") { SfTheme(true) { OnBackground { StepSample(SfStepState.Waiting) } } }
+
+    @Test fun sfDialog_content_light() = capture("sfDialog_content_light") { SfTheme(false) { OnBackground { ContentDialogSample() } } }
+    @Test fun sfDialog_content_dark() = capture("sfDialog_content_dark") { SfTheme(true) { OnBackground { ContentDialogSample() } } }
+    @Test fun sfDialog_one_button_light() = capture("sfDialog_one_button_light") { SfTheme(false) { OnBackground { OneButtonDialogSample() } } }
+    @Test fun sfDialog_one_button_dark() = capture("sfDialog_one_button_dark") { SfTheme(true) { OnBackground { OneButtonDialogSample() } } }
+
     @Test fun sfSkipButton_light() = capture("sfSkipButton_light") { SfTheme(false) { OnBackground { SkipSample() } } }
     @Test fun sfSkipButton_dark() = capture("sfSkipButton_dark") { SfTheme(true) { OnBackground { SkipSample() } } }
     @Test fun sfSkipButton_fontScale2() = capture("sfSkipButton_fontScale2") { SfTheme(false) { OnBackground { Scaled { SkipSample() } } } }
@@ -174,7 +195,39 @@ private fun ChipSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSp
 
 @Composable
 private fun DialogSample() = Box(Modifier.width(320.dp)) {
-    SfDialogCard("Remove Ethan's tablet?", "It has to be paired again with a new code.", "Remove", {}, "Keep", {}, destructive = true)
+    SfDialogCard("Remove Ethan's tablet?", "Remove", {}, "Keep", {}, destructive = true) {
+        SfText("It has to be paired again with a new code.", tone = SfTextTone.Muted)
+    }
+}
+
+@Composable
+private fun ContentDialogSample() = Box(Modifier.width(320.dp)) {
+    SfDialogCard("Paste a link", "Play", {}, "Cancel", {}, destructive = false) {
+        Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+            SfText("1. Open the show in its app.")
+            SfText("2. Tap Share, then Copy link.")
+            SfText("3. Paste it here.")
+            SfTextField("https://example.com/title/123", {}, "Link")
+        }
+    }
+}
+
+@Composable
+private fun OneButtonDialogSample() = Box(Modifier.width(320.dp)) {
+    SfDialogCard("Can't play this yet", "OK", {}, null, {}, destructive = false) {
+        SfText("This app's links can't be started from here yet.", tone = SfTextTone.Muted)
+    }
+}
+
+@Composable
+private fun CheckSample(checked: Boolean, selectable: Boolean = true) = Box(Modifier.width(320.dp)) {
+    SfCheckRow("Ethan's tablet", checked, if (selectable) ({}) else null, supporting = "Online · app installed")
+}
+
+@Composable
+// On a card, as on the board: the done row's fill is the screen background.
+private fun StepSample(state: SfStepState) = SfCard(Modifier.width(380.dp)) {
+    SfStepRow(2, "Display over other apps", "Lets the phone start a show here", state, doneLabel = "Allowed")
 }
 
 @Composable

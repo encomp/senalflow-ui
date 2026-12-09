@@ -22,6 +22,10 @@ public final class com/senalflow/ui/SfCardKt {
 	public static final fun SfCard (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment$Horizontal;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/senalflow/ui/SfCheckRowKt {
+	public static final fun SfCheckRow (Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class com/senalflow/ui/SfChipKt {
 	public static final fun SfChip (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/Boolean;Landroidx/compose/runtime/Composer;II)V
 }
@@ -36,6 +40,7 @@ public final class com/senalflow/ui/SfCountdownRingKt {
 
 public final class com/senalflow/ui/SfDialogKt {
 	public static final fun SfDialog (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function0;ZLandroidx/compose/runtime/Composer;II)V
+	public static final fun SfDialog (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfDrawnCheckKt {
@@ -129,6 +134,19 @@ public final class com/senalflow/ui/SfSkipDirection : java/lang/Enum {
 
 public final class com/senalflow/ui/SfStatusDotKt {
 	public static final fun SfStatusDot (ZLandroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/senalflow/ui/SfStepRowKt {
+	public static final fun SfStepRow (ILjava/lang/String;Ljava/lang/String;Lcom/senalflow/ui/SfStepState;Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/senalflow/ui/SfStepState : java/lang/Enum {
+	public static final field Active Lcom/senalflow/ui/SfStepState;
+	public static final field Done Lcom/senalflow/ui/SfStepState;
+	public static final field Waiting Lcom/senalflow/ui/SfStepState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/senalflow/ui/SfStepState;
+	public static fun values ()[Lcom/senalflow/ui/SfStepState;
 }
 
 public final class com/senalflow/ui/SfSuccessBurstKt {

@@ -25,7 +25,25 @@ public fun SfDialog(
     destructive: Boolean = false,
 ) {
     Dialog(onDismissRequest = onDismiss) {
-        SfDialogCard(title, text, confirmLabel, onConfirm, dismissLabel, onDismiss, destructive)
+        SfDialogCard(title, confirmLabel, onConfirm, dismissLabel, onDismiss, destructive) { SfText(text, tone = SfTextTone.Muted) }
+    }
+}
+
+/**
+ * A dialog with your own [content] under [title], such as steps and a field, and a confirm button. With [dismissLabel]
+ * there is also a dismiss button; without it the dialog has one button, and a tap outside or back still calls [onDismiss].
+ */
+@Composable
+public fun SfDialog(
+    title: String,
+    onDismiss: () -> Unit,
+    confirmLabel: String,
+    onConfirm: () -> Unit,
+    dismissLabel: String? = null,
+    content: @Composable () -> Unit,
+) {
+    Dialog(onDismissRequest = onDismiss) {
+        SfDialogCard(title, confirmLabel, onConfirm, dismissLabel, onDismiss, destructive = false, content = content)
     }
 }
 
@@ -33,19 +51,19 @@ public fun SfDialog(
 @Composable
 internal fun SfDialogCard(
     title: String,
-    text: String,
     confirmLabel: String,
     onConfirm: () -> Unit,
-    dismissLabel: String,
+    dismissLabel: String?,
     onDismiss: () -> Unit,
     destructive: Boolean,
+    content: @Composable () -> Unit,
 ) {
     Surface(shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainer) {
         Column(Modifier.padding(SfSpacing.l), verticalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
             SfText(title, style = SfTextStyle.Title)
-            SfText(text, tone = SfTextTone.Muted)
+            content()
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(SfSpacing.s, Alignment.End)) {
-                SfButton(dismissLabel, onDismiss, variant = SfButtonVariant.Text)
+                if (dismissLabel != null) SfButton(dismissLabel, onDismiss, variant = SfButtonVariant.Text)
                 SfButton(confirmLabel, onConfirm, variant = if (destructive) SfButtonVariant.Danger else SfButtonVariant.Filled)
             }
         }

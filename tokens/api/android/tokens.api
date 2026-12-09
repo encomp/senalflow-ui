@@ -42,6 +42,8 @@ public final class com/senalflow/ui/tokens/SfSizes {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/senalflow/ui/tokens/SfSizes;
 	public final fun getBorder-D9Ej5fM ()F
+	public final fun getCheckBox-D9Ej5fM ()F
+	public final fun getCheckRowMinHeight-D9Ej5fM ()F
 	public final fun getCodeField-D9Ej5fM ()F
 	public final fun getCountdownRing-D9Ej5fM ()F
 	public final fun getCountdownStroke-D9Ej5fM ()F
@@ -72,6 +74,8 @@ public final class com/senalflow/ui/tokens/SfSizes {
 	public final fun getSkipButton-D9Ej5fM ()F
 	public final fun getSkipIcon-D9Ej5fM ()F
 	public final fun getStatusDot-D9Ej5fM ()F
+	public final fun getStepBadge-D9Ej5fM ()F
+	public final fun getStepCheck-D9Ej5fM ()F
 	public final fun getSuccessBadge-D9Ej5fM ()F
 }
 

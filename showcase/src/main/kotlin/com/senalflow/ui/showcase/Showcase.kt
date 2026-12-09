@@ -41,6 +41,9 @@ import com.senalflow.ui.SfScanFrame
 import com.senalflow.ui.SfCountdownRing
 import com.senalflow.ui.SfLinkLine
 import com.senalflow.ui.SfPlayButton
+import com.senalflow.ui.SfCheckRow
+import com.senalflow.ui.SfStepRow
+import com.senalflow.ui.SfStepState
 import com.senalflow.ui.SfLevelBars
 import com.senalflow.ui.SfMediaTile
 import com.senalflow.ui.SfControlsPlaceholder
@@ -138,6 +141,18 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfSkipButton(SfSkipDirection.Forward, {}, "Forward 10 seconds")
             SfSkipButton(SfSkipDirection.Back, {}, "Back 10 seconds", enabled = false)
         }
+        Text("SfCheckRow", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        var picked by remember { mutableStateOf(true) }
+        SfCard(Modifier.fillMaxWidth()) {
+            SfCheckRow("Ethan's tablet", picked, { picked = it }, supporting = "Online")
+            SfCheckRow("Nate's tablet", false, null, supporting = "Out of range")
+        }
+        Text("SfStepRow", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        SfCard(Modifier.fillMaxWidth()) {
+            SfStepRow(1, "Notification access", "Lets the phone play and pause", SfStepState.Done, "Allowed")
+            SfStepRow(2, "Display over other apps", "Lets the phone start a show here", SfStepState.Active, "Allowed")
+            SfStepRow(3, "One more step", "Waiting for the step before", SfStepState.Waiting, "Allowed")
+        }
         Text("SfControlsPlaceholder", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfControlsPlaceholder()
         Text("Motion: SfLinkLine, SfCountdownRing, SfScanFrame, SfSuccessBurst", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
@@ -155,6 +170,13 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         SfButton("Show the confirm dialog", { showDialog = true }, variant = SfButtonVariant.Tonal)
         if (showDialog) {
             SfDialog("Remove Ethan's tablet?", "It has to be paired again with a new code.", "Remove", { showDialog = false }, "Keep", { showDialog = false }, destructive = true)
+        }
+        var showContentDialog by remember { mutableStateOf(false) }
+        SfButton("Show a one-button dialog with content", { showContentDialog = true }, variant = SfButtonVariant.Tonal)
+        if (showContentDialog) {
+            SfDialog("Can't play this yet", { showContentDialog = false }, "OK", { showContentDialog = false }) {
+                SfText("This app's links can't be started from here yet.", tone = SfTextTone.Muted)
+            }
         }
     }
 }
