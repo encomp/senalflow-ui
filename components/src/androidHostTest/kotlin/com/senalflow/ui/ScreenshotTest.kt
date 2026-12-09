@@ -95,6 +95,9 @@ class ScreenshotTest {
     @Test fun sfSkipButton_dark() = capture("sfSkipButton_dark") { SfTheme(true) { OnBackground { SkipSample() } } }
     @Test fun sfSkipButton_fontScale2() = capture("sfSkipButton_fontScale2") { SfTheme(false) { OnBackground { Scaled { SkipSample() } } } }
 
+    @Test fun sfControlsPlaceholder_light() = capture("sfControlsPlaceholder_light") { SfTheme(false) { OnBackground { SfControlsPlaceholder() } } }
+    @Test fun sfControlsPlaceholder_dark() = capture("sfControlsPlaceholder_dark") { SfTheme(true) { OnBackground { SfControlsPlaceholder() } } }
+
     @Test fun sfLinkIllustration_light() = capture("sfLinkIllustration_light") { SfTheme(false) { OnBackground { LinkSample() } } }
     @Test fun sfLinkIllustration_dark() = capture("sfLinkIllustration_dark") { SfTheme(true) { OnBackground { LinkSample() } } }
 

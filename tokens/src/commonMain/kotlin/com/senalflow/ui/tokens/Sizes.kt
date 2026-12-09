@@ -34,6 +34,10 @@ public object SfSizes {
     public val skipButton: Dp = 56.dp
     public val skipIcon: Dp = 34.dp
 
+    /** RemoteStates offline frame: the play stand-in between two [skipButton] circles, and the gap between them. */
+    public val placeholderPlay: Dp = 96.dp
+    public val placeholderGap: Dp = 28.dp
+
     /** Link illustration: height with up to two tablets; three need [linkIllustrationTall]. */
     public val linkIllustration: Dp = 84.dp
     public val linkIllustrationTall: Dp = 124.dp

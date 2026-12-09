@@ -41,6 +41,7 @@ import com.senalflow.ui.SfScanFrame
 import com.senalflow.ui.SfCountdownRing
 import com.senalflow.ui.SfLinkLine
 import com.senalflow.ui.SfPlayButton
+import com.senalflow.ui.SfControlsPlaceholder
 import com.senalflow.ui.SfScrollScreen
 import com.senalflow.ui.SfSkipButton
 import com.senalflow.ui.SfSkipDirection
@@ -125,6 +126,8 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfSkipButton(SfSkipDirection.Forward, {}, "Forward 10 seconds")
             SfSkipButton(SfSkipDirection.Back, {}, "Back 10 seconds", enabled = false)
         }
+        Text("SfControlsPlaceholder", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        SfControlsPlaceholder()
         Text("Motion: SfLinkLine, SfCountdownRing, SfScanFrame, SfSuccessBurst", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
             SfLinkLine()
