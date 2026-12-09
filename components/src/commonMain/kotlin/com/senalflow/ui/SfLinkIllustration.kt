@@ -1,5 +1,7 @@
 package com.senalflow.ui
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -15,6 +17,10 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.scale
+import androidx.compose.ui.graphics.drawscope.withTransform
+import com.senalflow.ui.tokens.SfMotion
 import androidx.compose.ui.unit.dp
 import com.senalflow.ui.tokens.SfSizes
 
@@ -25,14 +31,22 @@ public const val SF_LINK_MAX_TABLETS: Int = 3
  * The shared link motif (LinkStates board): the phone on the left, a dotted line to each tablet on the right.
  * [linked] has one entry per drawn tablet, true when it is linked; coral dots sit only on linked lines.
  * An empty list draws one outline tablet with a plus. Decorative: the text beside it says the state.
+ * The dots travel phone to tablet ([SfMotion.linkDot]) while on screen; under reduced motion they sit still on the line.
+ * [linkingIn] are the drawn tablets that just linked: their line draws from the phone, the tablet pops in, then the
+ * dots start. It plays when an index joins the set, so pass it from a real state change, not on every screen visit.
  */
-// shortcut: the coral dots are drawn still, not travelling (SfMotion.linkDot); animate them in tier 1.
 @Composable
-public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifier) {
+public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifier, linkingIn: Set<Int> = emptySet()) {
     val tablets = linked.take(SF_LINK_MAX_TABLETS)
     val colors = MaterialTheme.colorScheme
     val height = if (tablets.size > 2) SfSizes.linkIllustrationTall else SfSizes.linkIllustration
-    Canvas(modifier.fillMaxWidth().height(height)) {
+    val gate = rememberLoopGate()
+    val run = gate.running(tablets.any { it })
+    // One loop per dot, shared by every linked line; at rest the dots sit at a quarter, half and three quarters.
+    val dots = List(DOTS) { rememberLoop(SfMotion.linkDot(it), rest = (it + 1f) / (DOTS + 1), run = run) }
+    val line = rememberOnce(linkingIn, tween(SfMotion.STATE_CHANGE_LONG_MILLIS, easing = SfMotion.easing))
+    val popIn = rememberOnce(linkingIn, tween(SfMotion.POP_MILLIS, easing = LinearEasing), delayMillis = SfMotion.STATE_CHANGE_MILLIS)
+    Canvas(modifier.then(gate.modifier).fillMaxWidth().height(height)) {
         // Board units are dp: the phone is 36x64 at x 4, each tablet 62x38 at the right edge, 42 apart.
         val u = 1.dp.toPx()
         val phoneTop = size.height / 2 - 32 * u
@@ -44,10 +58,17 @@ public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifi
             val top = firstTabletTop + i * 42 * u
             val end = Offset(tabletLeft - 6 * u, top + 19 * u)
             val isLinked = tablets.getOrNull(i) == true
+            val entering = isLinked && i in linkingIn
             val lineColor = if (isLinked || tablets.isEmpty()) colors.outline else colors.surfaceVariant
-            drawLine(lineColor, lineStart, end, 2 * u, StrokeCap.Round, PathEffect.dashPathEffect(floatArrayOf(3 * u, 6 * u)))
-            if (isLinked) {
-                for (f in floatArrayOf(0.25f, 0.5f, 0.75f)) drawCircle(colors.tertiary, 4.5f * u, lineStart + (end - lineStart) * f)
+            val drawnTo = if (entering) lineStart + (end - lineStart) * line.value else end
+            drawLine(lineColor, lineStart, drawnTo, 2 * u, StrokeCap.Round, PathEffect.dashPathEffect(floatArrayOf(3 * u, 6 * u)))
+            if (isLinked && (!entering || popIn.value >= 1f)) {
+                for (dot in dots) {
+                    val p = dot.value
+                    // st-link: fades in over the first 15 %, out over the last 15 %.
+                    val alpha = minOf(1f, p / DOT_FADE, (1 - p) / DOT_FADE).coerceIn(0f, 1f)
+                    drawCircle(colors.tertiary, 4.5f * u, lineStart + (end - lineStart) * p, alpha)
+                }
             }
             if (tablets.isEmpty()) {
                 drawRoundRect(
@@ -57,7 +78,15 @@ public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifi
                 val c = Offset(tabletLeft + 31 * u, top + 19 * u)
                 drawLine(colors.onSurfaceVariant, c - Offset(0f, 7 * u), c + Offset(0f, 7 * u), 2 * u, StrokeCap.Round)
                 drawLine(colors.onSurfaceVariant, c - Offset(7 * u, 0f), c + Offset(7 * u, 0f), 2 * u, StrokeCap.Round)
-            } else {
+            } else withTransform({
+                if (entering) {
+                    val pop = pop(popIn.value)
+                    val pivot = Offset(tabletLeft + 31 * u, top + 19 * u)
+                    rotate(pop.rotation, pivot)
+                    scale(pop.scale, pop.scale, pivot)
+                }
+            }) {
+                if (entering && popIn.value == 0f) return@withTransform
                 device(
                     Offset(tabletLeft, top), Size(62 * u, 38 * u), 6 * u,
                     if (isLinked) colors.primary else colors.outline, colors.surfaceContainer,
@@ -75,6 +104,9 @@ public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifi
         drawRoundRect(colors.primaryContainer, Offset(11 * u, phoneTop + 20 * u), Size(22 * u, 22 * u), CornerRadius(3 * u))
     }
 }
+
+private const val DOTS = 3
+private const val DOT_FADE = 0.15f
 
 private fun DrawScope.device(topLeft: Offset, size: Size, radius: Float, stroke: Color, fill: Color) {
     drawRoundRect(fill, topLeft, size, CornerRadius(radius))

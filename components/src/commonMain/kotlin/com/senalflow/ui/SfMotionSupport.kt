@@ -1,0 +1,193 @@
+package com.senalflow.ui
+
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.InfiniteRepeatableSpec
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.TargetBasedAnimation
+import androidx.compose.animation.core.VectorConverter
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.material3.MotionScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
+import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
+import androidx.compose.ui.layout.Measurable
+import androidx.compose.ui.layout.MeasureResult
+import androidx.compose.ui.layout.MeasureScope
+import androidx.compose.ui.layout.onVisibilityChanged
+import androidx.compose.ui.node.CompositionLocalConsumerModifierNode
+import androidx.compose.ui.node.LayoutModifierNode
+import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.currentValueOf
+import androidx.compose.ui.unit.Constraints
+import com.senalflow.ui.tokens.SfMotion
+import com.senalflow.ui.tokens.SfSizes
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+/** True when motion is reduced: loops stop and state changes jump. Set once, by [SfTheme]. */
+internal val LocalSfReducedMotion = staticCompositionLocalOf { false }
+
+/**
+ * The system's "remove animations" setting: Android reports it as animator duration scale 0, read live from the
+ * composition's MotionDurationScale. shortcut: iOS has no MotionDurationScale here, so its Reduce Motion is not read;
+ * read UIAccessibilityIsReduceMotionEnabled when the iOS app ships.
+ */
+@Composable
+internal fun systemReducedMotion(): Boolean =
+    rememberCoroutineScope().coroutineContext[MotionDurationScale]?.scaleFactor == 0f
+
+/** Every one-shot spec is a jump. */
+internal object InstantMotionScheme : MotionScheme {
+    override fun <T> defaultSpatialSpec(): FiniteAnimationSpec<T> = snap()
+    override fun <T> fastSpatialSpec(): FiniteAnimationSpec<T> = snap()
+    override fun <T> slowSpatialSpec(): FiniteAnimationSpec<T> = snap()
+    override fun <T> defaultEffectsSpec(): FiniteAnimationSpec<T> = snap()
+    override fun <T> fastEffectsSpec(): FiniteAnimationSpec<T> = snap()
+    override fun <T> slowEffectsSpec(): FiniteAnimationSpec<T> = snap()
+}
+
+/** Whether a looping component is on screen; loops run only then (no work off screen). */
+internal class LoopGate {
+    var onScreen by mutableStateOf(false)
+    val modifier: Modifier = Modifier.onVisibilityChanged(minFractionVisible = MIN_VISIBLE) { onScreen = it }
+}
+
+@Composable
+internal fun rememberLoopGate(): LoopGate = remember { LoopGate() }
+
+/** [active] (the component wants its loop), on screen, and motion not reduced. */
+@Composable
+internal fun LoopGate.running(active: Boolean): Boolean = active && onScreen && !LocalSfReducedMotion.current
+
+/**
+ * A looping value from 0 to 1 that runs only while [run], else sits at [rest]. Read it in draw or graphicsLayer only,
+ * so a frame redraws the component and recomposes nothing.
+ */
+@Composable
+internal fun rememberLoop(spec: InfiniteRepeatableSpec<Float>, rest: Float, run: Boolean): State<Float> {
+    val value = remember { mutableFloatStateOf(rest) }
+    val latest by rememberUpdatedState(spec)
+    LaunchedEffect(run) {
+        value.floatValue = rest
+        if (!run) return@LaunchedEffect
+        // Infinite-animation frames: a test that waits for idle cancels these (the value stays at rest) instead of hanging.
+        val loop = TargetBasedAnimation(latest, Float.VectorConverter, 0f, 1f)
+        val start = withInfiniteAnimationFrameNanos { it }
+        try {
+            while (true) withInfiniteAnimationFrameNanos { now -> value.floatValue = loop.getValueFromNanos(now - start) }
+        } finally {
+            value.floatValue = rest
+        }
+    }
+    return value
+}
+
+/**
+ * A one-shot value from 0 to 1 played once when first composed, or again whenever [key] changes; under reduced
+ * motion it is 1 at once. [delayMillis] waits first.
+ */
+@Composable
+internal fun rememberOnce(key: Any?, spec: AnimationSpec<Float>, delayMillis: Int = 0): State<Float> {
+    val reduced = LocalSfReducedMotion.current
+    val value = remember(key) { Animatable(if (reduced) 1f else 0f) }
+    LaunchedEffect(value) {
+        if (value.value < 1f) {
+            delay(delayMillis.toLong())
+            value.animateTo(1f, spec)
+        }
+    }
+    return value.asState()
+}
+
+/** How an item comes in: [Rise] fades in while rising (st-rise), [Fade] only fades (st-fade), [Pop] scales up with a little turn (st-pop). */
+public enum class SfEnter { Rise, Fade, Pop }
+
+/**
+ * Plays an entry motion once when this item is first shown, [order] staggering a list (Main board rows).
+ * Under reduced motion the item just appears. Animates in the placement layer, so it never recomposes.
+ */
+public fun Modifier.sfEnter(order: Int = 0, kind: SfEnter = SfEnter.Rise): Modifier = this then SfEnterElement(order, kind)
+
+private data class SfEnterElement(val order: Int, val kind: SfEnter) : ModifierNodeElement<SfEnterNode>() {
+    override fun create() = SfEnterNode(order, kind)
+    override fun update(node: SfEnterNode) {
+        node.order = order
+        node.kind = kind
+    }
+}
+
+private class SfEnterNode(var order: Int, var kind: SfEnter) : Modifier.Node(), LayoutModifierNode, CompositionLocalConsumerModifierNode {
+    private val progress = Animatable(1f)
+
+    override fun onAttach() {
+        if (currentValueOf(LocalSfReducedMotion)) return
+        val millis = when (kind) {
+            SfEnter.Rise -> SfMotion.STATE_CHANGE_LONG_MILLIS
+            SfEnter.Fade -> SfMotion.STATE_CHANGE_MILLIS
+            SfEnter.Pop -> SfMotion.POP_MILLIS
+        }
+        coroutineScope.launch {
+            progress.snapTo(0f)
+            delay((order * SfMotion.ENTER_STAGGER_MILLIS).toLong())
+            progress.animateTo(1f, tween(millis, easing = if (kind == SfEnter.Pop) LinearEasing else SfMotion.easing))
+        }
+    }
+
+    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
+        val placeable = measurable.measure(constraints)
+        val rise = SfSizes.enterRise.toPx()
+        return layout(placeable.width, placeable.height) {
+            placeable.placeWithLayer(0, 0) {
+                val p = progress.value
+                when (kind) {
+                    SfEnter.Rise -> {
+                        alpha = p
+                        translationY = (1 - p) * rise
+                    }
+                    SfEnter.Fade -> alpha = p
+                    SfEnter.Pop -> {
+                        val pop = pop(p)
+                        alpha = pop.alpha
+                        scaleX = pop.scale
+                        scaleY = pop.scale
+                        rotationZ = pop.rotation
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** st-pop at linear time [t] in 0..1: scale 0.55 to 1.08 at 60 % then 1, a -12 degree turn gone by 60 %, fading in. */
+internal class PopFrame(val scale: Float, val rotation: Float, val alpha: Float)
+
+internal fun pop(t: Float): PopFrame {
+    val e = SfMotion.easing
+    return if (t < POP_PEAK) {
+        val f = e.transform(t / POP_PEAK)
+        PopFrame(lerp(0.55f, 1.08f, f), lerp(-12f, 0f, f), e.transform(t))
+    } else {
+        PopFrame(lerp(1.08f, 1f, e.transform((t - POP_PEAK) / (1 - POP_PEAK))), 0f, e.transform(t))
+    }
+}
+
+internal fun lerp(a: Float, b: Float, f: Float) = a + (b - a) * f
+
+private const val POP_PEAK = 0.6f
+
+// Any visible part counts as on screen.
+private const val MIN_VISIBLE = 0.01f

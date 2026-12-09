@@ -14,16 +14,30 @@ final object com.senalflow.ui.tokens/SfColors { // com.senalflow.ui.tokens/SfCol
 }
 
 final object com.senalflow.ui.tokens/SfMotion { // com.senalflow.ui.tokens/SfMotion|null[0]
+    final const val ENTER_STAGGER_MILLIS // com.senalflow.ui.tokens/SfMotion.ENTER_STAGGER_MILLIS|{}ENTER_STAGGER_MILLIS[0]
+        final fun <get-ENTER_STAGGER_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.ENTER_STAGGER_MILLIS.<get-ENTER_STAGGER_MILLIS>|<get-ENTER_STAGGER_MILLIS>(){}[0]
+    final const val HALO_MILLIS // com.senalflow.ui.tokens/SfMotion.HALO_MILLIS|{}HALO_MILLIS[0]
+        final fun <get-HALO_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.HALO_MILLIS.<get-HALO_MILLIS>|<get-HALO_MILLIS>(){}[0]
+    final const val HALO_SPACING_MILLIS // com.senalflow.ui.tokens/SfMotion.HALO_SPACING_MILLIS|{}HALO_SPACING_MILLIS[0]
+        final fun <get-HALO_SPACING_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.HALO_SPACING_MILLIS.<get-HALO_SPACING_MILLIS>|<get-HALO_SPACING_MILLIS>(){}[0]
     final const val LINK_DOT_MILLIS // com.senalflow.ui.tokens/SfMotion.LINK_DOT_MILLIS|{}LINK_DOT_MILLIS[0]
         final fun <get-LINK_DOT_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.LINK_DOT_MILLIS.<get-LINK_DOT_MILLIS>|<get-LINK_DOT_MILLIS>(){}[0]
     final const val LINK_DOT_SPACING_MILLIS // com.senalflow.ui.tokens/SfMotion.LINK_DOT_SPACING_MILLIS|{}LINK_DOT_SPACING_MILLIS[0]
         final fun <get-LINK_DOT_SPACING_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.LINK_DOT_SPACING_MILLIS.<get-LINK_DOT_SPACING_MILLIS>|<get-LINK_DOT_SPACING_MILLIS>(){}[0]
+    final const val POP_MILLIS // com.senalflow.ui.tokens/SfMotion.POP_MILLIS|{}POP_MILLIS[0]
+        final fun <get-POP_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.POP_MILLIS.<get-POP_MILLIS>|<get-POP_MILLIS>(){}[0]
     final const val PRESS_MILLIS // com.senalflow.ui.tokens/SfMotion.PRESS_MILLIS|{}PRESS_MILLIS[0]
         final fun <get-PRESS_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.PRESS_MILLIS.<get-PRESS_MILLIS>|<get-PRESS_MILLIS>(){}[0]
+    final const val SHAKE_MILLIS // com.senalflow.ui.tokens/SfMotion.SHAKE_MILLIS|{}SHAKE_MILLIS[0]
+        final fun <get-SHAKE_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.SHAKE_MILLIS.<get-SHAKE_MILLIS>|<get-SHAKE_MILLIS>(){}[0]
     final const val STATE_CHANGE_LONG_MILLIS // com.senalflow.ui.tokens/SfMotion.STATE_CHANGE_LONG_MILLIS|{}STATE_CHANGE_LONG_MILLIS[0]
         final fun <get-STATE_CHANGE_LONG_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.STATE_CHANGE_LONG_MILLIS.<get-STATE_CHANGE_LONG_MILLIS>|<get-STATE_CHANGE_LONG_MILLIS>(){}[0]
     final const val STATE_CHANGE_MILLIS // com.senalflow.ui.tokens/SfMotion.STATE_CHANGE_MILLIS|{}STATE_CHANGE_MILLIS[0]
         final fun <get-STATE_CHANGE_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.STATE_CHANGE_MILLIS.<get-STATE_CHANGE_MILLIS>|<get-STATE_CHANGE_MILLIS>(){}[0]
+    final const val SUCCESS_HOLD_MILLIS // com.senalflow.ui.tokens/SfMotion.SUCCESS_HOLD_MILLIS|{}SUCCESS_HOLD_MILLIS[0]
+        final fun <get-SUCCESS_HOLD_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.SUCCESS_HOLD_MILLIS.<get-SUCCESS_HOLD_MILLIS>|<get-SUCCESS_HOLD_MILLIS>(){}[0]
+    final const val SUCCESS_MILLIS // com.senalflow.ui.tokens/SfMotion.SUCCESS_MILLIS|{}SUCCESS_MILLIS[0]
+        final fun <get-SUCCESS_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.SUCCESS_MILLIS.<get-SUCCESS_MILLIS>|<get-SUCCESS_MILLIS>(){}[0]
 
     final val breathe // com.senalflow.ui.tokens/SfMotion.breathe|{}breathe[0]
         final fun <get-breathe>(): androidx.compose.animation.core/InfiniteRepeatableSpec<kotlin/Float> // com.senalflow.ui.tokens/SfMotion.breathe.<get-breathe>|<get-breathe>(){}[0]
@@ -33,7 +47,10 @@ final object com.senalflow.ui.tokens/SfMotion { // com.senalflow.ui.tokens/SfMot
         final fun <get-ping>(): androidx.compose.animation.core/InfiniteRepeatableSpec<kotlin/Float> // com.senalflow.ui.tokens/SfMotion.ping.<get-ping>|<get-ping>(){}[0]
     final val progressEasing // com.senalflow.ui.tokens/SfMotion.progressEasing|{}progressEasing[0]
         final fun <get-progressEasing>(): androidx.compose.animation.core/Easing // com.senalflow.ui.tokens/SfMotion.progressEasing.<get-progressEasing>|<get-progressEasing>(){}[0]
+    final val scan // com.senalflow.ui.tokens/SfMotion.scan|{}scan[0]
+        final fun <get-scan>(): androidx.compose.animation.core/InfiniteRepeatableSpec<kotlin/Float> // com.senalflow.ui.tokens/SfMotion.scan.<get-scan>|<get-scan>(){}[0]
 
+    final fun halo(kotlin/Int): androidx.compose.animation.core/InfiniteRepeatableSpec<kotlin/Float> // com.senalflow.ui.tokens/SfMotion.halo|halo(kotlin.Int){}[0]
     final fun linkDot(kotlin/Int): androidx.compose.animation.core/InfiniteRepeatableSpec<kotlin/Float> // com.senalflow.ui.tokens/SfMotion.linkDot|linkDot(kotlin.Int){}[0]
 }
 
@@ -42,6 +59,12 @@ final object com.senalflow.ui.tokens/SfSizes { // com.senalflow.ui.tokens/SfSize
         final fun <get-border>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.border.<get-border>|<get-border>(){}[0]
     final val codeField // com.senalflow.ui.tokens/SfSizes.codeField|{}codeField[0]
         final fun <get-codeField>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.codeField.<get-codeField>|<get-codeField>(){}[0]
+    final val countdownRing // com.senalflow.ui.tokens/SfSizes.countdownRing|{}countdownRing[0]
+        final fun <get-countdownRing>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.countdownRing.<get-countdownRing>|<get-countdownRing>(){}[0]
+    final val countdownStroke // com.senalflow.ui.tokens/SfSizes.countdownStroke|{}countdownStroke[0]
+        final fun <get-countdownStroke>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.countdownStroke.<get-countdownStroke>|<get-countdownStroke>(){}[0]
+    final val enterRise // com.senalflow.ui.tokens/SfSizes.enterRise|{}enterRise[0]
+        final fun <get-enterRise>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.enterRise.<get-enterRise>|<get-enterRise>(){}[0]
     final val icon // com.senalflow.ui.tokens/SfSizes.icon|{}icon[0]
         final fun <get-icon>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.icon.<get-icon>|<get-icon>(){}[0]
     final val iconTile // com.senalflow.ui.tokens/SfSizes.iconTile|{}iconTile[0]
@@ -68,6 +91,8 @@ final object com.senalflow.ui.tokens/SfSizes { // com.senalflow.ui.tokens/SfSize
         final fun <get-readableWidth>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.readableWidth.<get-readableWidth>|<get-readableWidth>(){}[0]
     final val statusDot // com.senalflow.ui.tokens/SfSizes.statusDot|{}statusDot[0]
         final fun <get-statusDot>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.statusDot.<get-statusDot>|<get-statusDot>(){}[0]
+    final val successBadge // com.senalflow.ui.tokens/SfSizes.successBadge|{}successBadge[0]
+        final fun <get-successBadge>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.successBadge.<get-successBadge>|<get-successBadge>(){}[0]
 }
 
 final object com.senalflow.ui.tokens/SfSpacing { // com.senalflow.ui.tokens/SfSpacing|null[0]

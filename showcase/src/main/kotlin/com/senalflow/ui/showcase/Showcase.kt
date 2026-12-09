@@ -36,6 +36,10 @@ import com.senalflow.ui.SfDialog
 import com.senalflow.ui.SfIcon
 import com.senalflow.ui.SfIconButton
 import com.senalflow.ui.SfLinkIllustration
+import com.senalflow.ui.SfSuccessBurst
+import com.senalflow.ui.SfScanFrame
+import com.senalflow.ui.SfCountdownRing
+import com.senalflow.ui.SfLinkLine
 import com.senalflow.ui.SfPlayButton
 import com.senalflow.ui.SfScrollScreen
 import com.senalflow.ui.SfTextTone
@@ -113,6 +117,13 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         }
         Text("SfPlayButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfPlayButton(playing = false, onClick = {}, contentDescription = "Play")
+        Text("Motion: SfLinkLine, SfCountdownRing, SfScanFrame, SfSuccessBurst", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+            SfLinkLine()
+            SfCountdownRing(0.9f)
+            SfScanFrame { Box(Modifier.size(64.dp).background(colors.onBackground)) }
+            Box(Modifier.padding(SfSpacing.l)) { SfSuccessBurst() }
+        }
         Text("SfScrollScreen", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfScrollScreen(Modifier.height(260.dp), bottom = { SfButton("Pair a tablet", {}, Modifier.fillMaxWidth()) }) {
             repeat(4) { SfListItem("Tablet ${it + 1}", supporting = "Online") }

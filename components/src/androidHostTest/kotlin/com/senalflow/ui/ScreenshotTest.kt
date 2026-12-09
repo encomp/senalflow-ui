@@ -97,8 +97,12 @@ class ScreenshotTest {
     @Test fun sfScrollScreen_light() = capture("sfScrollScreen_light") { SfTheme(false) { ScrollSample() } }
     @Test fun sfScrollScreen_dark() = capture("sfScrollScreen_dark") { SfTheme(true) { ScrollSample() } }
 
+    @Test fun sfMotionParts_light() = capture("sfMotionParts_light") { SfTheme(false) { OnBackground { MotionPartsSample() } } }
+    @Test fun sfMotionParts_dark() = capture("sfMotionParts_dark") { SfTheme(true) { OnBackground { MotionPartsSample() } } }
+
+    // Still frames, so motion is reduced: a running loop would keep Robolectric's looper busy for ever. MotionTest captures motion.
     private fun capture(name: String, content: @Composable () -> Unit) =
-        captureRoboImage("screenshots/$name.png", content = content)
+        captureRoboImage("screenshots/$name.png") { SfTheme(reducedMotion = true, content = content) }
 }
 
 // Tests may use Material directly; this only paints the theme background behind the component.
@@ -197,4 +201,12 @@ private fun ScrollSample() = SfScrollScreen(
 private fun MonoFieldSample() = Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
     SfTextField("K7QPM-W3XRA-5TBCE-H4N2Z-Q", {}, "Code from your phone", mono = true)
     SfTextField("", {}, "Code from your phone", mono = true, placeholder = "XXXXX-XXXXX-XXXXX-XXXXX-X")
+}
+
+@Composable
+private fun MotionPartsSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.m), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+    SfLinkLine()
+    SfCountdownRing(0.75f)
+    SfScanFrame { Box(Modifier.size(48.dp)) }
+    Box(Modifier.padding(SfSpacing.s)) { SfSuccessBurst() }
 }

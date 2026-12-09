@@ -34,6 +34,16 @@ public object SfSizes {
     public val linkIllustration: Dp = 84.dp
     public val linkIllustrationTall: Dp = 124.dp
 
+    /** Items entering rise this far (st-rise). */
+    public val enterRise: Dp = 14.dp
+
+    /** The success badge (AgentSetup board); its ring and confetti draw outside it. */
+    public val successBadge: Dp = 88.dp
+
+    /** The pairing countdown ring (Pair board). */
+    public val countdownRing: Dp = 20.dp
+    public val countdownStroke: Dp = 2.5.dp
+
     /** Widest a phone-style column grows on Medium and Expanded windows (Material's Medium breakpoint). */
     public val readableWidth: Dp = 600.dp
 

@@ -9,14 +9,23 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.senalflow.ui.tokens.SfMotion
 import com.senalflow.ui.tokens.SfSizes
 
-/** Online is a filled primary dot; offline is a hollow muted ring (Main board). [contentDescription] is read by TalkBack. */
+/**
+ * Online is a filled primary dot with a ping ring going out from it ([SfMotion.ping], drawn outside the dot's bounds);
+ * offline is a hollow muted ring (Main board). [contentDescription] is read by TalkBack.
+ */
 @Composable
 public fun SfStatusDot(online: Boolean, modifier: Modifier = Modifier, contentDescription: String) {
     val colors = MaterialTheme.colorScheme
-    Canvas(modifier.size(SfSizes.statusDot).semantics { this.contentDescription = contentDescription }) {
+    val gate = rememberLoopGate()
+    val ping = rememberLoop(SfMotion.ping, rest = 1f, run = gate.running(online))
+    Canvas(modifier.then(gate.modifier).size(SfSizes.statusDot).semantics { this.contentDescription = contentDescription }) {
         if (online) {
+            // st-ping: scale 1 to 2.8 while fading 0.55 to 0; at rest (1) it is gone.
+            val p = ping.value
+            drawCircle(colors.primary, radius = size.minDimension / 2 * lerp(1f, 2.8f, p), alpha = lerp(0.55f, 0f, p))
             drawCircle(colors.primary)
         } else {
             val stroke = 2.dp.toPx()

@@ -38,6 +38,34 @@ public object SfMotion {
     public val breathe: InfiniteRepeatableSpec<Float> =
         infiniteRepeatable(tween(1400, easing = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)), RepeatMode.Reverse)
 
+    public const val HALO_MILLIS: Int = 2400
+    public const val HALO_SPACING_MILLIS: Int = 1200
+
+    /** A halo ring leaving the play button while playing (scale 1 to 1.4, fading 0.6 to 0); two rings, [HALO_SPACING_MILLIS] apart. */
+    public fun halo(index: Int): InfiniteRepeatableSpec<Float> = infiniteRepeatable(
+        animation = tween(HALO_MILLIS, easing = easing),
+        initialStartOffset = StartOffset(index * HALO_SPACING_MILLIS),
+    )
+
+    /** The scan line over the pairing QR: top to bottom and back in 2.8 s, CSS ease-in-out. */
+    public val scan: InfiniteRepeatableSpec<Float> =
+        infiniteRepeatable(tween(1400, easing = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)), RepeatMode.Reverse)
+
+    /** A wrong entry shakes sideways once. */
+    public const val SHAKE_MILLIS: Int = 420
+
+    /** Something new popping in (st-pop): scale 0.55 to 1.08 to 1 with a small turn. */
+    public const val POP_MILLIS: Int = 420
+
+    /** Items entering one after another (Main board rows) start this far apart. */
+    public const val ENTER_STAGGER_MILLIS: Int = 80
+
+    /** The whole success burst (AgentSetup board): ring, pop, check and confetti. */
+    public const val SUCCESS_MILLIS: Int = 1220
+
+    /** How long a success screen stays before the app moves on by itself. */
+    public const val SUCCESS_HOLD_MILLIS: Int = 2500
+
     /** Playback progress moves linearly with time. */
     public val progressEasing: Easing = LinearEasing
 }

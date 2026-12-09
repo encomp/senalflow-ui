@@ -6,7 +6,15 @@ import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.animation.core.keyframes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.graphicsLayer
+import com.senalflow.ui.tokens.SfMotion
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -16,6 +24,7 @@ import com.senalflow.ui.tokens.SfSizes
 /**
  * Outlined text field; a non-null [error] turns it red and shows the message under it.
  * [mono] is for typing a code: JetBrains Mono, a taller field, capitals and no autocorrect.
+ * A new [error] shakes its message once (AgentSetup board st-shake); one already there when first shown does not.
  */
 @Composable
 public fun SfTextField(
@@ -29,6 +38,7 @@ public fun SfTextField(
     placeholder: String? = null,
 ) {
     val textStyle = if (mono) SfCodeFieldStyle else LocalTextStyle.current
+    val shake = rememberShake(error)
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
@@ -37,7 +47,7 @@ public fun SfTextField(
         label = { Text(label) },
         placeholder = placeholder?.let { { Text(it, style = textStyle) } },
         isError = error != null,
-        supportingText = error?.let { { Text(it) } },
+        supportingText = error?.let { { Text(it, Modifier.graphicsLayer { translationX = shake.value * density }) } },
         singleLine = singleLine,
         keyboardOptions = if (mono) {
             KeyboardOptions(KeyboardCapitalization.Characters, autoCorrectEnabled = false, keyboardType = KeyboardType.Ascii)
@@ -47,3 +57,28 @@ public fun SfTextField(
         shape = MaterialTheme.shapes.medium,
     )
 }
+
+/** st-shake in dp, played whenever [error] changes to a message after the first composition. */
+@Composable
+private fun rememberShake(error: String?): Animatable<Float, AnimationVector1D> {
+    val offset = remember { Animatable(0f) }
+    val reduced = LocalSfReducedMotion.current
+    val first = remember { mutableStateOf(true) }
+    LaunchedEffect(error) {
+        if (first.value) {
+            first.value = false
+            return@LaunchedEffect
+        }
+        if (error == null || reduced) return@LaunchedEffect
+        offset.snapTo(0f)
+        offset.animateTo(0f, keyframes {
+            durationMillis = SfMotion.SHAKE_MILLIS
+            0f at 0 using SfMotion.easing
+            SHAKE.forEachIndexed { i, dp -> dp at SfMotion.SHAKE_MILLIS * (i + 1) / (SHAKE.size + 1) using SfMotion.easing }
+        })
+    }
+    return offset
+}
+
+// The board's keyframes at 20, 40, 60 and 80 %.
+private val SHAKE = floatArrayOf(-8f, 7f, -4f, 2f)
