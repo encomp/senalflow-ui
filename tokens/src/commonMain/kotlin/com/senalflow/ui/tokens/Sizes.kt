@@ -67,6 +67,20 @@ public object SfSizes {
     public val stepBadge: Dp = 36.dp
     public val stepCheck: Dp = 20.dp
 
+    /** Tablet badge on a title tile (Main board). */
+    public val tabletBadge: Dp = 24.dp
+
+    /** Title tile: the Shows grid's minimum column width, the color band's height and the card's corner. */
+    public val titleTileMin: Dp = 160.dp
+    public val titleTileBand: Dp = 84.dp
+    public val titleTileCorner: Dp = 18.dp
+
+    /** Title tile's ring when selected (ShowsWide board). */
+    public val titleTileRing: Dp = 3.dp
+
+    /** Gap between the tablet badges on a title tile. */
+    public val titleTileBadgeGap: Dp = 6.dp
+
     /** Items entering rise this far (st-rise). */
     public val enterRise: Dp = 14.dp
 

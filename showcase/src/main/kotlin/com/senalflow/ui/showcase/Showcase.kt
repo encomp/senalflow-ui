@@ -56,6 +56,10 @@ import com.senalflow.ui.SfSkipDirection
 import com.senalflow.ui.SfTextTone
 import com.senalflow.ui.SfListItem
 import com.senalflow.ui.SfStatusDot
+import com.senalflow.ui.SfTabletBadge
+import com.senalflow.ui.SfBadgeKind
+import com.senalflow.ui.SfTitleTile
+import com.senalflow.ui.SfIconImage
 import com.senalflow.ui.SfText
 import com.senalflow.ui.SfTextField
 import com.senalflow.ui.SfTextStyle
@@ -138,6 +142,26 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfLevelBars(active = false)
             SfMediaTile(badge = "47 min")
             SfMediaTile(badge = null)
+        }
+        Text("SfTabletBadge and SfTitleTile", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+            SfTabletBadge("E", SfBadgeKind.CanPlay, "Ethan: can play")
+            SfTabletBadge("N", SfBadgeKind.Missing, "Nate: Netflix isn't on this tablet")
+            SfTabletBadge("M", SfBadgeKind.Unknown, "Mia: not checked yet")
+            SfIconImage(SfIcon.Shows, null)
+            SfIconImage(SfIcon.More, null)
+        }
+        var tilePicked by remember { mutableStateOf(false) }
+        Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+            for (i in 0..1) SfTitleTile("Moon Bakery", "Netflix", i, { tilePicked = !tilePicked }, Modifier.weight(1f), selected = tilePicked && i == 0) {
+                SfTabletBadge("E", SfBadgeKind.CanPlay, "Ethan: can play")
+                SfTabletBadge("N", SfBadgeKind.Missing, "Nate: Netflix isn't on this tablet")
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+            for (i in 2..4) SfTitleTile("Title $i", "Disney+", i, {}, Modifier.weight(1f)) {
+                SfTabletBadge("M", SfBadgeKind.Unknown, "Mia: not checked yet")
+            }
         }
         Text("SfSkipButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {

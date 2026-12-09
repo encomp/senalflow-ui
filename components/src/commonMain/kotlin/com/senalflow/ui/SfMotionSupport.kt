@@ -129,8 +129,8 @@ internal fun rememberOnce(key: Any?, spec: AnimationSpec<Float>, delayMillis: In
 public fun sfProgressSpec(durationMillis: Int): AnimationSpec<Float> =
     if (LocalSfReducedMotion.current) snap() else tween(durationMillis, easing = SfMotion.progressEasing)
 
-/** How an item comes in: [Rise] fades in while rising (st-rise), [Fade] only fades (st-fade), [Pop] scales up with a little turn (st-pop). */
-public enum class SfEnter { Rise, Fade, Pop }
+/** How an item comes in: [Rise] fades in while rising (st-rise), [Fade] only fades (st-fade), [Pop] scales up with a little turn (st-pop), [Morph] grows from 0.42 while fading in (st-grow). */
+public enum class SfEnter { Rise, Fade, Pop, Morph }
 
 /**
  * Plays an entry motion once when this item is first shown, [order] staggering a list (Main board: order 0 at once,
@@ -154,14 +154,15 @@ private class SfEnterNode(var order: Int, var kind: SfEnter) : Modifier.Node(), 
         // Hidden from the very first frame, before the launched animation gets to run.
         progress = Animatable(0f)
         val millis = when (kind) {
-            SfEnter.Rise -> SfMotion.STATE_CHANGE_LONG_MILLIS
+            SfEnter.Rise -> SfMotion.ARRIVE_MILLIS
             SfEnter.Fade -> SfMotion.STATE_CHANGE_MILLIS
             SfEnter.Pop -> SfMotion.POP_MILLIS
+            SfEnter.Morph -> SfMotion.MORPH_MILLIS
         }
         val wait = if (order == 0) 0 else SfMotion.ENTER_FIRST_MILLIS + (order - 1) * SfMotion.ENTER_STAGGER_MILLIS
         coroutineScope.launch {
             delay(wait.toLong())
-            progress.animateTo(1f, tween(millis, easing = if (kind == SfEnter.Pop) LinearEasing else SfMotion.easing))
+            progress.animateTo(1f, tween(millis, easing = if (kind == SfEnter.Pop || kind == SfEnter.Morph) LinearEasing else SfMotion.easing))
         }
     }
 
@@ -186,6 +187,12 @@ private class SfEnterNode(var order: Int, var kind: SfEnter) : Modifier.Node(), 
                         scaleY = pop.scale
                         rotationZ = pop.rotation
                     }
+                    SfEnter.Morph -> {
+                        val m = morph(p)
+                        alpha = m.alpha
+                        scaleX = m.scale
+                        scaleY = m.scale
+                    }
                 }
             }
         }
@@ -203,6 +210,14 @@ internal fun pop(t: Float): PopFrame {
     } else {
         PopFrame(lerp(1.08f, 1f, e.transform((t - POP_PEAK) / (1 - POP_PEAK))), 0f, e.transform(t))
     }
+}
+
+/** st-grow at linear time [t] in 0..1: scale 0.42 to 1 and alpha 0 to 1, both with the board easing. */
+internal class MorphFrame(val scale: Float, val alpha: Float)
+
+internal fun morph(t: Float): MorphFrame {
+    val f = SfMotion.easing.transform(t)
+    return MorphFrame(lerp(0.42f, 1f, f), f)
 }
 
 internal fun lerp(a: Float, b: Float, f: Float) = a + (b - a) * f

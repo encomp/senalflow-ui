@@ -23,6 +23,12 @@ public object SfMotion {
     public const val STATE_CHANGE_MILLIS: Int = 300
     public const val STATE_CHANGE_LONG_MILLIS: Int = 500
 
+    /** Items arriving on a screen rise and fade in over this long (spec 7). */
+    public const val ARRIVE_MILLIS: Int = 360
+
+    /** The success change of a central object (st-grow): grows from 0.42 to full while fading in. */
+    public const val MORPH_MILLIS: Int = 700
+
     public const val LINK_DOT_MILLIS: Int = 1800
     public const val LINK_DOT_SPACING_MILLIS: Int = 600
 

@@ -244,6 +244,26 @@ class MotionTest {
         assertFalse("then it rises in", empty.same(at(600)))
     }
 
+    @Test fun rise_uses_arrive_millis() {
+        show { Box(Modifier.size(60.dp)) { Box(Modifier.size(60.dp).sfEnter().background(Color.Red)) } }
+        val early = at(300)
+        val end = at(60) // 360 ms
+        assertFalse("not in before 300 ms", early.same(end))
+        assertTrue("fully in at 360 ms", end.same(at(200)))
+    }
+
+    @Test fun morph_uses_morph_millis() {
+        val first = morph(0f)
+        assertTrue("scale 0.42 at 0 ms", first.scale == 0.42f && first.alpha == 0f)
+        val last = morph(1f)
+        assertTrue("1 at 700 ms", last.scale == 1f && last.alpha == 1f)
+        show { Box(Modifier.size(60.dp)) { Box(Modifier.size(60.dp).sfEnter(kind = SfEnter.Morph).background(Color.Red)) } }
+        val mid = at(350)
+        val end = at(350) // 700 ms
+        assertFalse("still growing at 350 ms", mid.same(end))
+        assertTrue("settled at 700 ms", end.same(at(200)))
+    }
+
     @Test fun rows_enter_at_the_board_times() {
         show {
             Box(Modifier.size(60.dp)) { Box(Modifier.size(60.dp).sfEnter(order = 2).background(Color.Red)) }

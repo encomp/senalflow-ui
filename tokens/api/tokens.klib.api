@@ -6,6 +6,15 @@
 // - Show declarations: true
 
 // Library unique name: <com.senalflow.ui:tokens>
+final class com.senalflow.ui.tokens/SfTileColors { // com.senalflow.ui.tokens/SfTileColors|null[0]
+    constructor <init>(androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/Color) // com.senalflow.ui.tokens/SfTileColors.<init>|<init>(androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Color){}[0]
+
+    final val container // com.senalflow.ui.tokens/SfTileColors.container|{}container[0]
+        final fun <get-container>(): androidx.compose.ui.graphics/Color // com.senalflow.ui.tokens/SfTileColors.container.<get-container>|<get-container>(){}[0]
+    final val onContainer // com.senalflow.ui.tokens/SfTileColors.onContainer|{}onContainer[0]
+        final fun <get-onContainer>(): androidx.compose.ui.graphics/Color // com.senalflow.ui.tokens/SfTileColors.onContainer.<get-onContainer>|<get-onContainer>(){}[0]
+}
+
 final class com.senalflow.ui.tokens/SfWarningColors { // com.senalflow.ui.tokens/SfWarningColors|null[0]
     constructor <init>(androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/Color) // com.senalflow.ui.tokens/SfWarningColors.<init>|<init>(androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Color){}[0]
 
@@ -28,6 +37,8 @@ final object com.senalflow.ui.tokens/SfColors { // com.senalflow.ui.tokens/SfCol
         final fun <get-placeholderArt>(): kotlin.collections/List<androidx.compose.ui.graphics/Color> // com.senalflow.ui.tokens/SfColors.placeholderArt.<get-placeholderArt>|<get-placeholderArt>(){}[0]
     final val placeholderArtStops // com.senalflow.ui.tokens/SfColors.placeholderArtStops|{}placeholderArtStops[0]
         final fun <get-placeholderArtStops>(): kotlin.collections/List<kotlin/Float> // com.senalflow.ui.tokens/SfColors.placeholderArtStops.<get-placeholderArtStops>|<get-placeholderArtStops>(){}[0]
+    final val titleTiles // com.senalflow.ui.tokens/SfColors.titleTiles|{}titleTiles[0]
+        final fun <get-titleTiles>(): kotlin.collections/List<com.senalflow.ui.tokens/SfTileColors> // com.senalflow.ui.tokens/SfColors.titleTiles.<get-titleTiles>|<get-titleTiles>(){}[0]
     final val warningDark // com.senalflow.ui.tokens/SfColors.warningDark|{}warningDark[0]
         final fun <get-warningDark>(): com.senalflow.ui.tokens/SfWarningColors // com.senalflow.ui.tokens/SfColors.warningDark.<get-warningDark>|<get-warningDark>(){}[0]
     final val warningLight // com.senalflow.ui.tokens/SfColors.warningLight|{}warningLight[0]
@@ -35,6 +46,8 @@ final object com.senalflow.ui.tokens/SfColors { // com.senalflow.ui.tokens/SfCol
 }
 
 final object com.senalflow.ui.tokens/SfMotion { // com.senalflow.ui.tokens/SfMotion|null[0]
+    final const val ARRIVE_MILLIS // com.senalflow.ui.tokens/SfMotion.ARRIVE_MILLIS|{}ARRIVE_MILLIS[0]
+        final fun <get-ARRIVE_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.ARRIVE_MILLIS.<get-ARRIVE_MILLIS>|<get-ARRIVE_MILLIS>(){}[0]
     final const val CHECK_DRAW_DELAY_MILLIS // com.senalflow.ui.tokens/SfMotion.CHECK_DRAW_DELAY_MILLIS|{}CHECK_DRAW_DELAY_MILLIS[0]
         final fun <get-CHECK_DRAW_DELAY_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.CHECK_DRAW_DELAY_MILLIS.<get-CHECK_DRAW_DELAY_MILLIS>|<get-CHECK_DRAW_DELAY_MILLIS>(){}[0]
     final const val CHECK_DRAW_MILLIS // com.senalflow.ui.tokens/SfMotion.CHECK_DRAW_MILLIS|{}CHECK_DRAW_MILLIS[0]
@@ -53,6 +66,8 @@ final object com.senalflow.ui.tokens/SfMotion { // com.senalflow.ui.tokens/SfMot
         final fun <get-LINK_DOT_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.LINK_DOT_MILLIS.<get-LINK_DOT_MILLIS>|<get-LINK_DOT_MILLIS>(){}[0]
     final const val LINK_DOT_SPACING_MILLIS // com.senalflow.ui.tokens/SfMotion.LINK_DOT_SPACING_MILLIS|{}LINK_DOT_SPACING_MILLIS[0]
         final fun <get-LINK_DOT_SPACING_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.LINK_DOT_SPACING_MILLIS.<get-LINK_DOT_SPACING_MILLIS>|<get-LINK_DOT_SPACING_MILLIS>(){}[0]
+    final const val MORPH_MILLIS // com.senalflow.ui.tokens/SfMotion.MORPH_MILLIS|{}MORPH_MILLIS[0]
+        final fun <get-MORPH_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.MORPH_MILLIS.<get-MORPH_MILLIS>|<get-MORPH_MILLIS>(){}[0]
     final const val POP_MILLIS // com.senalflow.ui.tokens/SfMotion.POP_MILLIS|{}POP_MILLIS[0]
         final fun <get-POP_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.POP_MILLIS.<get-POP_MILLIS>|<get-POP_MILLIS>(){}[0]
     final const val PRESS_MILLIS // com.senalflow.ui.tokens/SfMotion.PRESS_MILLIS|{}PRESS_MILLIS[0]
@@ -157,6 +172,18 @@ final object com.senalflow.ui.tokens/SfSizes { // com.senalflow.ui.tokens/SfSize
         final fun <get-stepCheck>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.stepCheck.<get-stepCheck>|<get-stepCheck>(){}[0]
     final val successBadge // com.senalflow.ui.tokens/SfSizes.successBadge|{}successBadge[0]
         final fun <get-successBadge>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.successBadge.<get-successBadge>|<get-successBadge>(){}[0]
+    final val tabletBadge // com.senalflow.ui.tokens/SfSizes.tabletBadge|{}tabletBadge[0]
+        final fun <get-tabletBadge>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.tabletBadge.<get-tabletBadge>|<get-tabletBadge>(){}[0]
+    final val titleTileBadgeGap // com.senalflow.ui.tokens/SfSizes.titleTileBadgeGap|{}titleTileBadgeGap[0]
+        final fun <get-titleTileBadgeGap>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.titleTileBadgeGap.<get-titleTileBadgeGap>|<get-titleTileBadgeGap>(){}[0]
+    final val titleTileBand // com.senalflow.ui.tokens/SfSizes.titleTileBand|{}titleTileBand[0]
+        final fun <get-titleTileBand>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.titleTileBand.<get-titleTileBand>|<get-titleTileBand>(){}[0]
+    final val titleTileCorner // com.senalflow.ui.tokens/SfSizes.titleTileCorner|{}titleTileCorner[0]
+        final fun <get-titleTileCorner>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.titleTileCorner.<get-titleTileCorner>|<get-titleTileCorner>(){}[0]
+    final val titleTileMin // com.senalflow.ui.tokens/SfSizes.titleTileMin|{}titleTileMin[0]
+        final fun <get-titleTileMin>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.titleTileMin.<get-titleTileMin>|<get-titleTileMin>(){}[0]
+    final val titleTileRing // com.senalflow.ui.tokens/SfSizes.titleTileRing|{}titleTileRing[0]
+        final fun <get-titleTileRing>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.titleTileRing.<get-titleTileRing>|<get-titleTileRing>(){}[0]
 }
 
 final object com.senalflow.ui.tokens/SfSpacing { // com.senalflow.ui.tokens/SfSpacing|null[0]
@@ -189,6 +216,7 @@ final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfColors$stableprop //
 final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop|#static{}com_senalflow_ui_tokens_SfMotion$stableprop[0]
 final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSizes$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSizes$stableprop|#static{}com_senalflow_ui_tokens_SfSizes$stableprop[0]
 final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop|#static{}com_senalflow_ui_tokens_SfSpacing$stableprop[0]
+final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfTileColors$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfTileColors$stableprop|#static{}com_senalflow_ui_tokens_SfTileColors$stableprop[0]
 final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfWarningColors$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfWarningColors$stableprop|#static{}com_senalflow_ui_tokens_SfWarningColors$stableprop[0]
 
 final fun com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_array$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_array$stableprop_getter|com_senalflow_ui_tokens_resources_Res_array$stableprop_getter(){}[0]
@@ -200,4 +228,5 @@ final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfColors$stableprop_ge
 final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop_getter|com_senalflow_ui_tokens_SfMotion$stableprop_getter(){}[0]
 final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSizes$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSizes$stableprop_getter|com_senalflow_ui_tokens_SfSizes$stableprop_getter(){}[0]
 final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop_getter|com_senalflow_ui_tokens_SfSpacing$stableprop_getter(){}[0]
+final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfTileColors$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfTileColors$stableprop_getter|com_senalflow_ui_tokens_SfTileColors$stableprop_getter(){}[0]
 final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfWarningColors$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfWarningColors$stableprop_getter|com_senalflow_ui_tokens_SfWarningColors$stableprop_getter(){}[0]

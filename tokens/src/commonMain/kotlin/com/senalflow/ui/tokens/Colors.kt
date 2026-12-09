@@ -8,6 +8,9 @@ import androidx.compose.ui.graphics.Color
 /** A "needs attention" panel: its fill and the text and icons on it. Material's ColorScheme has no slot for it. */
 public class SfWarningColors(public val container: Color, public val onContainer: Color)
 
+/** A title tile's band color and the title text on it. */
+public class SfTileColors(public val container: Color, public val onContainer: Color)
+
 /**
  * The Coastal palette: teal leads, coral means play.
  *
@@ -34,6 +37,16 @@ public object SfColors {
     /** A badge over art, such as a running time: white text on dark ink at 45 %; both themes. */
     public val artBadge: Color = Color(0x730E1F1F)
     public val onArtBadge: Color = white
+
+    /** Title tile bands (Main board): six pairs, the same in both themes; a title picks one by index modulo six. */
+    public val titleTiles: List<SfTileColors> = listOf(
+        SfTileColors(Color(0xFF00696B), white),
+        SfTileColors(play, white),
+        SfTileColors(Color(0xFF004F50), white),
+        SfTileColors(Color(0xFF9ED8D8), Color(0xFF0E1F1F)),
+        SfTileColors(Color(0xFFF2B8A8), Color(0xFF0E1F1F)),
+        SfTileColors(Color(0xFF2E5E5F), white),
+    )
 
     public val light: ColorScheme = lightColorScheme(
         primary = Color(0xFF00696B), // board

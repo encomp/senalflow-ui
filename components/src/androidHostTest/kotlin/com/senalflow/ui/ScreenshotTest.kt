@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -134,6 +135,17 @@ class ScreenshotTest {
     @Test fun sfCard_warning_light() = capture("sfCard_warning_light") { SfTheme(false) { OnBackground { WarningSample() } } }
     @Test fun sfCard_warning_dark() = capture("sfCard_warning_dark") { SfTheme(true) { OnBackground { WarningSample() } } }
 
+    @Test fun sfTabletBadge_kinds_light() = capture("sfTabletBadge_kinds_light") { SfTheme(false) { OnBackground { BadgeSample() } } }
+    @Test fun sfTabletBadge_kinds_dark() = capture("sfTabletBadge_kinds_dark") { SfTheme(true) { OnBackground { BadgeSample() } } }
+    @Test fun sfTitleTile_light() = capture("sfTitleTile_light") { SfTheme(false) { OnBackground { TitleTileSample() } } }
+    @Test fun sfTitleTile_dark() = capture("sfTitleTile_dark") { SfTheme(true) { OnBackground { TitleTileSample() } } }
+    @Test fun sfTitleTile_long_title_light() = capture("sfTitleTile_long_title_light") { SfTheme(false) { OnBackground { LongTitleTileSample() } } }
+    @Test fun sfTitleTile_long_title_dark() = capture("sfTitleTile_long_title_dark") { SfTheme(true) { OnBackground { LongTitleTileSample() } } }
+    @Test fun sfTitleTile_selected_light() = capture("sfTitleTile_selected_light") { SfTheme(false) { OnBackground { SelectedTitleTileSample() } } }
+    @Test fun sfTitleTile_selected_dark() = capture("sfTitleTile_selected_dark") { SfTheme(true) { OnBackground { SelectedTitleTileSample() } } }
+    @Test fun sfTitleTile_all_colors_light() = capture("sfTitleTile_all_colors_light") { SfTheme(false) { OnBackground { AllColorsTileSample() } } }
+    @Test fun sfTitleTile_all_colors_dark() = capture("sfTitleTile_all_colors_dark") { SfTheme(true) { OnBackground { AllColorsTileSample() } } }
+
     @Test fun sfSkipButton_light() = capture("sfSkipButton_light") { SfTheme(false) { OnBackground { SkipSample() } } }
     @Test fun sfSkipButton_dark() = capture("sfSkipButton_dark") { SfTheme(true) { OnBackground { SkipSample() } } }
     @Test fun sfSkipButton_fontScale2() = capture("sfSkipButton_fontScale2") { SfTheme(false) { OnBackground { Scaled { SkipSample() } } } }
@@ -182,9 +194,12 @@ private fun ButtonSample() = Column(verticalArrangement = Arrangement.spacedBy(S
 }
 
 @Composable
-private fun IconSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
-    SfIconButton(SfIcon.Settings, "Tablet settings", {})
-    SfIcon.entries.forEach { SfIconImage(it, null) }
+private fun IconSample() = Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+        SfIconButton(SfIcon.Settings, "Tablet settings", {})
+        SfIcon.entries.take(5).forEach { SfIconImage(it, null) }
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) { SfIcon.entries.drop(5).forEach { SfIconImage(it, null) } }
 }
 
 @Composable
@@ -328,4 +343,44 @@ private fun MotionPartsSample() = Row(horizontalArrangement = Arrangement.spaced
     SfCountdownRing(0.75f)
     SfScanFrame { Box(Modifier.size(48.dp)) }
     Box(Modifier.padding(SfSpacing.s)) { SfSuccessBurst() }
+}
+
+@Composable
+private fun BadgeSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+    SfTabletBadge("E", SfBadgeKind.CanPlay, "Ethan: can play")
+    SfTabletBadge("N", SfBadgeKind.Missing, "Nate: Netflix isn't on this tablet")
+    SfTabletBadge("M", SfBadgeKind.Unknown, "Mia: not checked yet")
+}
+
+@Composable
+private fun TileBadges(): @Composable RowScope.() -> Unit = {
+    SfTabletBadge("E", SfBadgeKind.CanPlay, "Ethan: can play")
+    SfTabletBadge("N", SfBadgeKind.Missing, "Nate: Netflix isn't on this tablet")
+    SfTabletBadge("M", SfBadgeKind.Unknown, "Mia: not checked yet")
+}
+
+@Composable
+private fun TitleTileSample() = SfTitleTile("Moon Bakery", "Netflix", 0, {}, Modifier.width(170.dp), badges = TileBadges())
+
+@Composable
+private fun LongTitleTileSample() =
+    SfTitleTile("The Very Long Adventures of Moon Bakery and the Kelp Forest Explorers at the Bottom of the Sea", "Netflix", 1, {}, Modifier.width(170.dp), badges = TileBadges())
+
+@Composable
+private fun SelectedTitleTileSample() = Box(Modifier.padding(SfSpacing.xs)) {
+    SfTitleTile("Moon Bakery", "Netflix", 0, {}, Modifier.width(170.dp), selected = true, badges = TileBadges())
+}
+
+@Composable
+private fun AllColorsTileSample() = Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+    repeat(2) { r ->
+        Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+            repeat(3) { c ->
+                SfTitleTile("Title ${r * 3 + c}", "Netflix", r * 3 + c, {}, Modifier.width(88.dp)) {
+                    SfTabletBadge("E", SfBadgeKind.CanPlay, "Ethan: can play")
+                    SfTabletBadge("N", SfBadgeKind.Missing, "Nate: Netflix isn't on this tablet")
+                }
+            }
+        }
+    }
 }

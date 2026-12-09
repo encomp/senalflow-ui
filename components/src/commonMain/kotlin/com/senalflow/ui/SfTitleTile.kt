@@ -1,0 +1,103 @@
+package com.senalflow.ui
+
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
+import com.senalflow.ui.tokens.SfColors
+import com.senalflow.ui.tokens.SfMotion
+import com.senalflow.ui.tokens.SfSizes
+import com.senalflow.ui.tokens.SfSpacing
+
+/**
+ * A show's tile (Main board): a card with a color band carrying the [title] (two lines at most), then [supporting]
+ * (the service) and a row of [badges] (see [SfTabletBadge]). [colorIndex] picks one of the six band colors, wrapping.
+ * A press shrinks it to 0.96. [selected] draws the primary ring of the wide layout. The whole tile is one button
+ * for TalkBack: title, supporting text, then each badge's description.
+ */
+@Composable
+public fun SfTitleTile(
+    title: String,
+    supporting: String,
+    colorIndex: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    selected: Boolean = false,
+    badges: @Composable RowScope.() -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    val tile = SfColors.titleTiles[colorIndex.mod(SfColors.titleTiles.size)]
+    val shape = RoundedCornerShape(SfSizes.titleTileCorner)
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val spec = if (LocalSfReducedMotion.current) snap() else tween<Float>(SfMotion.PRESS_MILLIS, easing = SfMotion.easing)
+    val press by animateFloatAsState(if (pressed) 1f else 0f, spec, label = "press")
+    Surface(
+        onClick = onClick,
+        modifier = modifier
+            .graphicsLayer {
+                val s = lerp(1f, PRESSED_SCALE, press)
+                scaleX = s
+                scaleY = s
+            }
+            .semantics(mergeDescendants = true) { role = Role.Button },
+        shape = shape,
+        color = colors.surfaceContainer,
+        border = if (selected) BorderStroke(SfSizes.titleTileRing, colors.primary) else null, // drawn over the band
+        interactionSource = interaction,
+    ) {
+        Column {
+            Box(
+                Modifier.fillMaxWidth().height(SfSizes.titleTileBand).background(tile.container).padding(SfSpacing.s + SfSpacing.xs),
+                contentAlignment = Alignment.BottomStart,
+            ) {
+                Text(
+                    title,
+                    color = tile.onContainer,
+                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp, fontWeight = FontWeight.ExtraBold),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Column(Modifier.padding(SfSpacing.s + SfSpacing.xs), verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+                Text(
+                    supporting,
+                    color = colors.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(SfSizes.titleTileBadgeGap), verticalAlignment = Alignment.CenterVertically, content = badges)
+            }
+        }
+    }
+}
+
+private const val PRESSED_SCALE = 0.96f

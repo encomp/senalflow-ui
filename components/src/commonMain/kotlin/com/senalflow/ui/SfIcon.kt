@@ -17,7 +17,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** The few icons the apps use, drawn from the boards' 24-unit SVGs. */
-public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check }
+public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More }
 
 /** An icon in the current content color, or [tint]. Decorative when [contentDescription] is null. */
 @Composable
@@ -34,6 +34,8 @@ internal val SfIcon.vector: ImageVector
         SfIcon.Play -> play
         SfIcon.Pause -> pause
         SfIcon.Check -> check
+        SfIcon.Shows -> shows
+        SfIcon.More -> more
     }
 
 private fun icon(name: String, stroke: Float? = 2f, block: PathBuilder.() -> Unit): ImageVector =
@@ -59,6 +61,22 @@ private val tablet = icon("Tablet", 1.8f) {
     arcTo(2f, 2f, 0f, false, true, 19f, 19f); horizontalLineTo(5f); arcTo(2f, 2f, 0f, false, true, 3f, 17f)
     verticalLineTo(7f); arcTo(2f, 2f, 0f, false, true, 5f, 5f); close()
     moveTo(10f, 9f); lineTo(15f, 12f); lineTo(10f, 15f); close()
+}
+
+// Board nav: four rounded squares.
+private val shows = icon("Shows", 1.8f) {
+    for (x in listOf(3f, 13f)) for (y in listOf(3f, 13f)) {
+        moveTo(x + 2f, y); horizontalLineTo(x + 6f); arcTo(2f, 2f, 0f, false, true, x + 8f, y + 2f); verticalLineTo(y + 6f)
+        arcTo(2f, 2f, 0f, false, true, x + 6f, y + 8f); horizontalLineTo(x + 2f); arcTo(2f, 2f, 0f, false, true, x, y + 6f)
+        verticalLineTo(y + 2f); arcTo(2f, 2f, 0f, false, true, x + 2f, y); close()
+    }
+}
+
+// Three vertical dots.
+private val more = icon("More", null) {
+    circle(12f, 5f, 1.8f)
+    circle(12f, 12f, 1.8f)
+    circle(12f, 19f, 1.8f)
 }
 
 // A ring with eight teeth around a hub.
