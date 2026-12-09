@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -59,6 +60,9 @@ import com.senalflow.ui.SfStatusDot
 import com.senalflow.ui.SfTabletBadge
 import com.senalflow.ui.SfBadgeKind
 import com.senalflow.ui.SfTitleTile
+import com.senalflow.ui.SfEmptyTile
+import com.senalflow.ui.SfNavBar
+import com.senalflow.ui.SfNavItem
 import com.senalflow.ui.SfIconImage
 import com.senalflow.ui.SfText
 import com.senalflow.ui.SfTextField
@@ -163,6 +167,12 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
                 SfTabletBadge("M", SfBadgeKind.Unknown, "Mia: not checked yet")
             }
         }
+        Text("SfEmptyTile and SfNavBar", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        SfEmptyTile(Modifier.width(180.dp))
+        var tab by remember { mutableStateOf(1) }
+        val tabs = listOf(SfNavItem("Tablets", SfIcon.Tablet), SfNavItem("Shows", SfIcon.Shows))
+        SfNavBar(tabs, tab, { tab = it }, rail = false)
+        SfNavBar(tabs, tab, { tab = it }, rail = true, modifier = Modifier.height(160.dp))
         Text("SfSkipButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
             SfSkipButton(SfSkipDirection.Back, {}, "Back 10 seconds")

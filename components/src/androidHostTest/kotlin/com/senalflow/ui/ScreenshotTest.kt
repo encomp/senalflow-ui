@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.ui.unit.dp
@@ -146,6 +147,13 @@ class ScreenshotTest {
     @Test fun sfTitleTile_all_colors_light() = capture("sfTitleTile_all_colors_light") { SfTheme(false) { OnBackground { AllColorsTileSample() } } }
     @Test fun sfTitleTile_all_colors_dark() = capture("sfTitleTile_all_colors_dark") { SfTheme(true) { OnBackground { AllColorsTileSample() } } }
 
+    @Test fun sfEmptyTile_light() = capture("sfEmptyTile_light") { SfTheme(false) { OnBackground { Box(Modifier.width(180.dp)) { SfEmptyTile() } } } }
+    @Test fun sfEmptyTile_dark() = capture("sfEmptyTile_dark") { SfTheme(true) { OnBackground { Box(Modifier.width(180.dp)) { SfEmptyTile() } } } }
+    @Test fun sfNavBar_bar_light() = capture("sfNavBar_bar_light") { SfTheme(false) { OnBackground { Box(Modifier.width(360.dp)) { NavSample(rail = false) } } } }
+    @Test fun sfNavBar_bar_dark() = capture("sfNavBar_bar_dark") { SfTheme(true) { OnBackground { Box(Modifier.width(360.dp)) { NavSample(rail = false) } } } }
+    @Test fun sfNavBar_rail_light() = capture("sfNavBar_rail_light") { SfTheme(false) { OnBackground { Box(Modifier.height(240.dp)) { NavSample(rail = true) } } } }
+    @Test fun sfNavBar_rail_dark() = capture("sfNavBar_rail_dark") { SfTheme(true) { OnBackground { Box(Modifier.height(240.dp)) { NavSample(rail = true) } } } }
+
     @Test fun sfSkipButton_light() = capture("sfSkipButton_light") { SfTheme(false) { OnBackground { SkipSample() } } }
     @Test fun sfSkipButton_dark() = capture("sfSkipButton_dark") { SfTheme(true) { OnBackground { SkipSample() } } }
     @Test fun sfSkipButton_fontScale2() = capture("sfSkipButton_fontScale2") { SfTheme(false) { OnBackground { Scaled { SkipSample() } } } }
@@ -172,6 +180,10 @@ private fun OnBackground(content: @Composable () -> Unit) =
     Surface(color = MaterialTheme.colorScheme.background) {
         Box(Modifier.padding(SfSpacing.m)) { content() }
     }
+
+@Composable
+private fun NavSample(rail: Boolean) =
+    SfNavBar(listOf(SfNavItem("Tablets", SfIcon.Tablet), SfNavItem("Shows", SfIcon.Shows)), selected = 1, onSelect = {}, rail = rail)
 
 @Composable
 private fun TextSample() = Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {

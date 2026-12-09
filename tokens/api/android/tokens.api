@@ -52,6 +52,8 @@ public final class com/senalflow/ui/tokens/SfSizes {
 	public final fun getCodeField-D9Ej5fM ()F
 	public final fun getCountdownRing-D9Ej5fM ()F
 	public final fun getCountdownStroke-D9Ej5fM ()F
+	public final fun getEmptyTileDash-D9Ej5fM ()F
+	public final fun getEmptyTileHeight-D9Ej5fM ()F
 	public final fun getEnterRise-D9Ej5fM ()F
 	public final fun getIcon-D9Ej5fM ()F
 	public final fun getIconTile-D9Ej5fM ()F
@@ -66,6 +68,10 @@ public final class com/senalflow/ui/tokens/SfSizes {
 	public final fun getMediaTileInset-D9Ej5fM ()F
 	public final fun getMediaTileWidth-D9Ej5fM ()F
 	public final fun getMinTouchTarget-D9Ej5fM ()F
+	public final fun getNavItemMinHeight-D9Ej5fM ()F
+	public final fun getNavPillHeight-D9Ej5fM ()F
+	public final fun getNavPillWidth-D9Ej5fM ()F
+	public final fun getNavRailWidth-D9Ej5fM ()F
 	public final fun getPinnedBottomMinHeight-D9Ej5fM ()F
 	public final fun getPlaceholderGap-D9Ej5fM ()F
 	public final fun getPlaceholderPlay-D9Ej5fM ()F

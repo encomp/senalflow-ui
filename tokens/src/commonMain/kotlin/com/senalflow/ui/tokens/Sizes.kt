@@ -81,6 +81,16 @@ public object SfSizes {
     /** Gap between the tablet badges on a title tile. */
     public val titleTileBadgeGap: Dp = 6.dp
 
+    /** The empty tile (ShowsEmpty board): its height, and the dash length of its border. */
+    public val emptyTileHeight: Dp = 148.dp
+    public val emptyTileDash: Dp = 6.dp
+
+    /** Navigation bar and rail: an item's minimum height, the pill behind the selected icon, and the rail's width. */
+    public val navItemMinHeight: Dp = 64.dp
+    public val navPillWidth: Dp = 56.dp
+    public val navPillHeight: Dp = 30.dp
+    public val navRailWidth: Dp = 96.dp
+
     /** Items entering rise this far (st-rise). */
     public val enterRise: Dp = 14.dp
 

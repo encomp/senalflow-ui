@@ -93,6 +93,35 @@ class MotionTest {
         assertFalse("button grew", rest.same(peak))
     }
 
+    @Test
+    @Config(qualifiers = "w411dp-h800dp-xxhdpi")
+    fun empty_tile_breathes_only_when_motion_allowed() {
+        var reduced by mutableStateOf(true)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            SfTheme(darkTheme = false, reducedMotion = reduced) {
+                Surface(Modifier.testTag(TAG), color = MaterialTheme.colorScheme.background) {
+                    Column(Modifier.padding(SfSpacing.l), verticalArrangement = Arrangement.spacedBy(SfSpacing.l)) {
+                        Box(Modifier.testTag("breathing").padding(SfSpacing.m).width(180.dp)) { SfEmptyTile() }
+                        Box(Modifier.testTag("outline").padding(SfSpacing.m).width(180.dp)) { SfEmptyTile(breathing = false) }
+                    }
+                }
+            }
+        }
+        compose.mainClock.advanceTimeByFrame()
+        fun frame(tag: String) = compose.onNodeWithTag(tag).captureToImage()
+        val still = frame("breathing")
+        compose.mainClock.advanceTimeBy(1400)
+        assertTrue("still under reduced motion", still.same(frame("breathing")))
+        change { reduced = false }
+        val start = frame("breathing")
+        val outline = frame("outline")
+        compose.mainClock.advanceTimeBy(1400)
+        compose.onNodeWithTag(TAG).captureRoboImage("screenshots/motion_empty_tile_breathe_1400ms.png")
+        assertFalse("swells with motion on", start.same(frame("breathing")))
+        assertTrue("breathing = false stays still", outline.same(frame("outline")))
+    }
+
     @Test fun play_button_halo_while_playing() {
         show { SfPlayButton(playing = true, onClick = {}, contentDescription = "Pause") }
         val a = at(600, "play_halo_600ms")
