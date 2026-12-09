@@ -15,6 +15,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.SnapSpec
+import androidx.compose.animation.core.TweenSpec
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -332,6 +335,23 @@ class MotionTest {
         show(reduced = true) { Box(Modifier.width(320.dp)) { SfListItem("Ethan's tablet", supporting = line) } }
         change { line = "Playing Bluey" }
         assertTrue("swapped by the next frame", at(16).same(at(1_000)))
+    }
+
+    private fun progressSpec(reduced: Boolean): AnimationSpec<Float> {
+        var spec: AnimationSpec<Float>? = null
+        compose.setContent { SfTheme(darkTheme = false, reducedMotion = reduced) { spec = sfProgressSpec(1_000) } }
+        compose.waitForIdle()
+        return spec!!
+    }
+
+    // Showtrip's Remote ring (final review m5): a linear fill between ticks, a jump under reduced motion.
+    @Test fun progress_is_linear_or_a_jump_under_reduced_motion() {
+        val spec = progressSpec(reduced = false)
+        assertTrue(spec is TweenSpec<Float> && spec.durationMillis == 1_000 && spec.easing == com.senalflow.ui.tokens.SfMotion.progressEasing)
+    }
+
+    @Test fun progress_jumps_under_reduced_motion() {
+        assertTrue(progressSpec(reduced = true) is SnapSpec<Float>)
     }
 }
 

@@ -120,6 +120,7 @@ public final class com/senalflow/ui/SfMotionSupportKt {
 	public static final fun SfPlayOnce (Ljava/lang/Object;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
 	public static final fun sfEnter (Landroidx/compose/ui/Modifier;ILcom/senalflow/ui/SfEnter;)Landroidx/compose/ui/Modifier;
 	public static synthetic fun sfEnter$default (Landroidx/compose/ui/Modifier;ILcom/senalflow/ui/SfEnter;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static final fun sfProgressSpec (ILandroidx/compose/runtime/Composer;I)Landroidx/compose/animation/core/AnimationSpec;
 }
 
 public final class com/senalflow/ui/SfPlayButtonKt {

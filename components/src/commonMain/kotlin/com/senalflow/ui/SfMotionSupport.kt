@@ -124,6 +124,11 @@ internal fun rememberOnce(key: Any?, spec: AnimationSpec<Float>, delayMillis: In
     return value.asState()
 }
 
+/** A progress fill over [durationMillis] with [SfMotion.progressEasing], such as a ring between ticks; a jump under reduced motion. */
+@Composable
+public fun sfProgressSpec(durationMillis: Int): AnimationSpec<Float> =
+    if (LocalSfReducedMotion.current) snap() else tween(durationMillis, easing = SfMotion.progressEasing)
+
 /** How an item comes in: [Rise] fades in while rising (st-rise), [Fade] only fades (st-fade), [Pop] scales up with a little turn (st-pop). */
 public enum class SfEnter { Rise, Fade, Pop }
 
