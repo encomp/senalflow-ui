@@ -48,9 +48,9 @@ public fun SfTabletBadge(letter: String, kind: SfBadgeKind, contentDescription: 
         modifier.size(SfSizes.tabletBadge).then(ring).semantics { this.contentDescription = contentDescription },
         contentAlignment = Alignment.Center,
     ) {
-        // 11 dp of text whatever the font scale, so the letter always fits the 24 dp circle.
+        // Letter in dp whatever the font scale, so the letter always fits the 24 dp circle.
         val base = MaterialTheme.typography.labelSmall
-        val (letterSize, lineHeight) = with(LocalDensity.current) { 11.dp.toSp() to base.lineHeight.value.dp.toSp() }
+        val (letterSize, lineHeight) = with(LocalDensity.current) { SfSizes.tabletBadgeLetter.toSp() to base.lineHeight.value.dp.toSp() }
         Text(
             letter,
             color = if (kind == SfBadgeKind.CanPlay) colors.primary else colors.onSurfaceVariant,

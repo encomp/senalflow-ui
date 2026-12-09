@@ -11,9 +11,18 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.onNodeWithTag
+import com.senalflow.ui.tokens.SfSizes
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.TextLayoutResult
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -44,15 +53,44 @@ class SfTitleTileSemanticsTest {
         assertTrue(descriptions.toString(), descriptions.any { it == "Ethan: can play" } && descriptions.any { it.startsWith("Nate:") })
     }
 
-    @Test fun badge_stays_round_at_font200() {
-        compose.setContent {
-            val d = LocalDensity.current
-            CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = 2f)) {
-                SfTheme(darkTheme = false) { SfTabletBadge("E", SfBadgeKind.CanPlay, "Ethan: can play") }
+    @Test fun badges_stay_round_and_inside_tile_at_font200_narrowest() = badgesFit(SfSizes.titleTileMin)
+
+    @Test fun badges_stay_round_and_inside_tile_at_font200_wide() = badgesFit(200.dp)
+
+    private fun badgesFit(width: androidx.compose.ui.unit.Dp) {
+        run {
+            compose.setContent {
+                val d = LocalDensity.current
+                CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = 2f)) {
+                    SfTheme(darkTheme = false) {
+                        SfTitleTile("Moon Bakery", "Netflix", 0, {}, Modifier.width(width).testTag("tile")) {
+                            SfTabletBadge("E", SfBadgeKind.CanPlay, "Ethan: can play")
+                            SfTabletBadge("N", SfBadgeKind.Missing, "Nate: Netflix isn't on this tablet")
+                            SfTabletBadge("M", SfBadgeKind.Unknown, "Mia: not checked yet")
+                        }
+                    }
+                }
+            }
+            val letters = mapOf("Ethan" to "E", "Nate" to "N", "Mia" to "M")
+            val tile = compose.onNodeWithTag("tile").fetchSemanticsNode().boundsInRoot
+            for (d in listOf("Ethan", "Nate", "Mia")) {
+                val b = compose.onNode(SemanticsMatcher("badge $d") { n ->
+                    n.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty().any { it.startsWith(d) }
+                }, useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+                assertEquals("$d round at $width", b.width, b.height, 0.5f)
+                assertEquals("$d size at $width", compose.density.run { 24.dp.toPx() } , b.width, 0.5f)
+                val letterNode = compose.onNode(hasText(letters.getValue(d)) and hasAnyAncestor(SemanticsMatcher("badge $d") { n ->
+                    n.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty().any { it.startsWith(d) }
+                }), useUnmergedTree = true).fetchSemanticsNode()
+                val results = mutableListOf<TextLayoutResult>()
+                letterNode.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(results)
+                // Robolectric's text metrics are fake, so check the resolved style: the glyph line must fit the circle.
+                val input = results.single().layoutInput
+                val scale = input.density.fontScale * input.density.density
+                val line = input.style.lineHeight.value * scale
+                assertTrue("$d letter line $line px taller than circle ${b.height} at $width", line <= b.height + 0.5f)
+                assertTrue("$d inside tile at $width: $b vs $tile", b.left >= tile.left && b.right <= tile.right && b.bottom <= tile.bottom && b.top >= tile.top)
             }
         }
-        val size = compose.onNodeWithContentDescription("Ethan: can play").fetchSemanticsNode().size
-        assertEquals(size.width, size.height)
-        assertEquals(compose.density.run { 24.dp.roundToPx() }, size.width)
     }
 }

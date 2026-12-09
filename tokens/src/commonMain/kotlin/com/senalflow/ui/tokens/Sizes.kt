@@ -70,6 +70,9 @@ public object SfSizes {
     /** Tablet badge on a title tile (Main board). */
     public val tabletBadge: Dp = 24.dp
 
+    /** The tablet badge's letter, in dp so it does not grow with the font scale. */
+    public val tabletBadgeLetter: Dp = 11.dp
+
     /** Title tile: the Shows grid's minimum column width, the color band's height and the card's corner. */
     public val titleTileMin: Dp = 160.dp
     public val titleTileBand: Dp = 84.dp

@@ -190,6 +190,8 @@ final object com.senalflow.ui.tokens/SfSizes { // com.senalflow.ui.tokens/SfSize
         final fun <get-successBadge>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.successBadge.<get-successBadge>|<get-successBadge>(){}[0]
     final val tabletBadge // com.senalflow.ui.tokens/SfSizes.tabletBadge|{}tabletBadge[0]
         final fun <get-tabletBadge>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.tabletBadge.<get-tabletBadge>|<get-tabletBadge>(){}[0]
+    final val tabletBadgeLetter // com.senalflow.ui.tokens/SfSizes.tabletBadgeLetter|{}tabletBadgeLetter[0]
+        final fun <get-tabletBadgeLetter>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.tabletBadgeLetter.<get-tabletBadgeLetter>|<get-tabletBadgeLetter>(){}[0]
     final val titleTileBadgeGap // com.senalflow.ui.tokens/SfSizes.titleTileBadgeGap|{}titleTileBadgeGap[0]
         final fun <get-titleTileBadgeGap>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.titleTileBadgeGap.<get-titleTileBadgeGap>|<get-titleTileBadgeGap>(){}[0]
     final val titleTileBand // com.senalflow.ui.tokens/SfSizes.titleTileBand|{}titleTileBand[0]
