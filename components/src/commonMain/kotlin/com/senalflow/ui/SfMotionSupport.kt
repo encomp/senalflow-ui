@@ -26,6 +26,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
@@ -58,6 +59,7 @@ internal val LocalSfPlayed = staticCompositionLocalOf { false }
 /**
  * One-shot motion inside (entry, pop, success burst, a link drawing in) plays once per [key]. After a configuration
  * change or a restored state it shows its end state instead of playing again; loops keep running.
+ * Limit: anything attached inside it after its first frame gets no entry motion, so do not wrap a list that grows.
  */
 @Composable
 public fun SfPlayOnce(key: Any?, content: @Composable () -> Unit) {
@@ -170,6 +172,8 @@ private class SfEnterNode(var order: Int, var kind: SfEnter) : Modifier.Node(), 
         val rise = SfSizes.enterRise.toPx()
         return layout(placeable.width, placeable.height) {
             placeable.placeWithLayer(0, 0) {
+                // Fade without an offscreen buffer, which would clip children that draw past their bounds (the burst).
+                compositingStrategy = CompositingStrategy.ModulateAlpha
                 val p = progress.value
                 when (kind) {
                     SfEnter.Rise -> {

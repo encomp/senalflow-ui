@@ -214,8 +214,16 @@ class MotionTest {
     }
 
     @Test fun burst_draws_past_its_card() {
-        show { Box(Modifier.padding(80.dp, 110.dp)) { SfCard { SfSuccessBurst() } } }
-        at(500, "success_in_card_500ms")
+        // Inside a rising sfEnter too, as on the tablet: its fading layer must not clip what draws past the card.
+        show { Box(Modifier.padding(80.dp, 110.dp)) { SfCard(Modifier.testTag("card").sfEnter()) { SfSuccessBurst() } } }
+        val frame = at(300, "success_in_card_300ms").toPixelMap()
+        val root = compose.onNodeWithTag(TAG).fetchSemanticsNode().boundsInRoot
+        val card = compose.onNodeWithTag("card").fetchSemanticsNode().boundsInRoot
+        val background = frame[0, 0]
+        val above = (card.left - root.left).toInt() until (card.right - root.left).toInt()
+        val band = ((card.top - root.top).toInt() - 40).coerceAtLeast(0) until (card.top - root.top).toInt() - 2
+        assertTrue("ring or confetti above the card", above.any { x -> band.any { y -> frame[x, y] != background } })
+        at(200, "success_in_card_500ms")
     }
 
     @Test fun played_motion_shows_its_end_after_recreation() {
