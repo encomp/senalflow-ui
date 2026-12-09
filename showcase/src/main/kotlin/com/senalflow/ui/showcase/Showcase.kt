@@ -59,6 +59,7 @@ import com.senalflow.ui.SfListItem
 import com.senalflow.ui.SfStatusDot
 import com.senalflow.ui.SfTabletBadge
 import com.senalflow.ui.SfBadgeKind
+import com.senalflow.ui.SfTitleBand
 import com.senalflow.ui.SfTitleTile
 import com.senalflow.ui.SfEmptyTile
 import com.senalflow.ui.SfNavBar
@@ -167,6 +168,8 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
                 SfTabletBadge("M", SfBadgeKind.Unknown, "Mia: not checked yet")
             }
         }
+        Text("SfTitleBand", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        SfTitleBand(3) { SfText("Moon Bakery", style = SfTextStyle.Title) }
         Text("SfEmptyTile and SfNavBar", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfEmptyTile(Modifier.width(180.dp))
         var tab by remember { mutableStateOf(1) }

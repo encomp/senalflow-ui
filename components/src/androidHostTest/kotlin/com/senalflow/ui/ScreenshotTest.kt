@@ -148,6 +148,9 @@ class ScreenshotTest {
     @Test fun sfTitleTile_all_colors_light() = capture("sfTitleTile_all_colors_light") { SfTheme(false) { OnBackground { AllColorsTileSample() } } }
     @Test fun sfTitleTile_all_colors_dark() = capture("sfTitleTile_all_colors_dark") { SfTheme(true) { OnBackground { AllColorsTileSample() } } }
 
+    @Test fun sfTitleBand_light() = capture("sfTitleBand_light") { SfTheme(false) { OnBackground { TitleBandSample() } } }
+    @Test fun sfTitleBand_dark() = capture("sfTitleBand_dark") { SfTheme(true) { OnBackground { TitleBandSample() } } }
+
     @Test fun sfEmptyTile_light() = capture("sfEmptyTile_light") { SfTheme(false) { OnBackground { Box(Modifier.width(180.dp)) { SfEmptyTile() } } } }
     @Test fun sfEmptyTile_dark() = capture("sfEmptyTile_dark") { SfTheme(true) { OnBackground { Box(Modifier.width(180.dp)) { SfEmptyTile() } } } }
     @Test fun sfNavBar_bar_light() = capture("sfNavBar_bar_light") { SfTheme(false) { OnBackground { Box(Modifier.width(360.dp)) { NavSample(rail = false) } } } }
@@ -370,6 +373,11 @@ private fun TileBadges(): @Composable RowScope.() -> Unit = {
     SfTabletBadge("E", SfBadgeKind.CanPlay, "Ethan: can play")
     SfTabletBadge("N", SfBadgeKind.Missing, "Nate: Netflix isn't on this tablet")
     SfTabletBadge("M", SfBadgeKind.Unknown, "Mia: not checked yet")
+}
+
+@Composable
+private fun TitleBandSample() = Box(Modifier.width(260.dp)) {
+    SfTitleBand(0) { SfText("Moon Bakery", style = SfTextStyle.Title) }
 }
 
 @Composable

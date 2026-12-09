@@ -4,22 +4,24 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -74,10 +76,7 @@ public fun SfTitleTile(
         interactionSource = interaction,
     ) {
         Column {
-            Box(
-                Modifier.fillMaxWidth().heightIn(min = SfSizes.titleTileBand).background(tile.container).padding(SfSpacing.s + SfSpacing.xs),
-                contentAlignment = Alignment.BottomStart,
-            ) {
+            SfTitleBand(colorIndex) {
                 Text(
                     title,
                     color = tile.onContainer,
@@ -101,3 +100,20 @@ public fun SfTitleTile(
 }
 
 private const val PRESSED_SCALE = 0.96f
+
+/**
+ * The colored band of [SfTitleTile], for screens that draw the same band (the Show detail header). Fills with
+ * the [colorIndex] pair (wrapping over the six) and sets that pair's text color as the content color, so [SfText]
+ * and [SfIcon] inside draw in it. At least the tile band's height; it grows with font size. [content] sits at the bottom.
+ */
+@Composable
+public fun SfTitleBand(colorIndex: Int, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    val tile = SfColors.titleTiles[colorIndex.mod(SfColors.titleTiles.size)]
+    CompositionLocalProvider(LocalContentColor provides tile.onContainer) {
+        Column(
+            modifier.fillMaxWidth().heightIn(min = SfSizes.titleTileBand).background(tile.container).padding(SfSpacing.s + SfSpacing.xs),
+            verticalArrangement = Arrangement.Bottom,
+            content = content,
+        )
+    }
+}

@@ -238,6 +238,7 @@ public final class com/senalflow/ui/SfThemeKt {
 }
 
 public final class com/senalflow/ui/SfTitleTileKt {
+	public static final fun SfTitleBand (ILandroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 	public static final fun SfTitleTile (Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
