@@ -298,6 +298,41 @@ class MotionTest {
         show { SfPlayOnce(Unit) { Box(Modifier.padding(80.dp, 110.dp)) { SfSuccessBurst() } } }
         assertFalse(at(150).same(at(2000)))
     }
+
+    /** TabletAccess: the step before draws its check first, then this one is outlined as the active step. */
+    @Test fun step_turns_active_once_the_check_has_drawn() {
+        var state by mutableStateOf(SfStepState.Waiting)
+        // As TabletAccess calls it: inside SfPlayOnce(state), which turns played one frame after the change.
+        show { Box(Modifier.width(400.dp)) { SfPlayOnce(state) { SfStepRow(2, "Display over other apps", "Lets the phone start a show here", state, "Allowed") } } }
+        val waiting = at(0)
+        change { state = SfStepState.Active }
+        assertTrue("still waiting while the check draws", waiting.same(at(400)))
+        assertFalse("active after the check", waiting.same(at(200, "step_active_600ms")))
+    }
+
+    @Test fun step_turns_active_at_once_under_reduced_motion() {
+        var state by mutableStateOf(SfStepState.Waiting)
+        show(reduced = true) { Box(Modifier.width(400.dp)) { SfStepRow(2, "Display over other apps", "Lets the phone start a show here", state, "Allowed") } }
+        val waiting = at(0)
+        change { state = SfStepState.Active }
+        assertFalse(waiting.same(at(0)))
+    }
+
+    /** Devices board: only the supporting line crosses over; the headline stays put. */
+    @Test fun list_item_supporting_line_crossfades() {
+        var line by mutableStateOf<String?>("Online")
+        show { Box(Modifier.width(320.dp)) { SfListItem("Ethan's tablet", supporting = line) } }
+        change { line = "Playing Bluey" }
+        val mid = at(32, "list_item_crossfade_48ms")
+        assertFalse("still fading", mid.same(at(1_000)))
+    }
+
+    @Test fun list_item_supporting_line_swaps_at_once_under_reduced_motion() {
+        var line by mutableStateOf<String?>("Online")
+        show(reduced = true) { Box(Modifier.width(320.dp)) { SfListItem("Ethan's tablet", supporting = line) } }
+        change { line = "Playing Bluey" }
+        assertTrue("swapped by the next frame", at(16).same(at(1_000)))
+    }
 }
 
 private const val TAG = "motion"

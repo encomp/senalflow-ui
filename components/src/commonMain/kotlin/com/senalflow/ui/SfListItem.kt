@@ -20,7 +20,7 @@ import com.senalflow.ui.tokens.SfSpacing
 
 /**
  * A card row: optional [leading] icon on a tile (teal when [leadingActive], grey otherwise), headline,
- * optional supporting line, optional trailing content. Tappable when [onClick] is set.
+ * optional supporting line (crossfading when it changes), optional trailing content. Tappable when [onClick] is set.
  */
 @Composable
 public fun SfListItem(
@@ -49,12 +49,9 @@ public fun SfListItem(
             }
             Column(Modifier.weight(1f)) {
                 Text(headline, style = MaterialTheme.typography.titleMedium)
-                if (supporting != null) {
-                    Text(
-                        supporting,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                // A changed line crosses over; the headline stays put.
+                SfCrossfade(supporting) { line ->
+                    if (line != null) Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             trailing?.invoke()

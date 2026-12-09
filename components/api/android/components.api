@@ -1,3 +1,9 @@
+public final class com/senalflow/ui/ComposableSingletons$SfListItemKt {
+	public static final field INSTANCE Lcom/senalflow/ui/ComposableSingletons$SfListItemKt;
+	public fun <init> ()V
+	public final fun getLambda$938462837$com_senalflow_ui_components ()Lkotlin/jvm/functions/Function3;
+}
+
 public final class com/senalflow/ui/ComposableSingletons$SfScrollScreenKt {
 	public static final field INSTANCE Lcom/senalflow/ui/ComposableSingletons$SfScrollScreenKt;
 	public fun <init> ()V
