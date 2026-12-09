@@ -9,6 +9,11 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -37,5 +42,17 @@ class SfTitleTileSemanticsTest {
         assertTrue(text, "Moon Bakery" in text && "Netflix" in text)
         val descriptions = node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
         assertTrue(descriptions.toString(), descriptions.any { it == "Ethan: can play" } && descriptions.any { it.startsWith("Nate:") })
+    }
+
+    @Test fun badge_stays_round_at_font200() {
+        compose.setContent {
+            val d = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = 2f)) {
+                SfTheme(darkTheme = false) { SfTabletBadge("E", SfBadgeKind.CanPlay, "Ethan: can play") }
+            }
+        }
+        val size = compose.onNodeWithContentDescription("Ethan: can play").fetchSemanticsNode().size
+        assertEquals(size.width, size.height)
+        assertEquals(compose.density.run { 24.dp.roundToPx() }, size.width)
     }
 }

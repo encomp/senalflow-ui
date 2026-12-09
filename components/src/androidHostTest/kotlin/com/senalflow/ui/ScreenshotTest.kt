@@ -139,6 +139,7 @@ class ScreenshotTest {
     @Test fun sfTabletBadge_kinds_light() = capture("sfTabletBadge_kinds_light") { SfTheme(false) { OnBackground { BadgeSample() } } }
     @Test fun sfTabletBadge_kinds_dark() = capture("sfTabletBadge_kinds_dark") { SfTheme(true) { OnBackground { BadgeSample() } } }
     @Test fun sfTitleTile_light() = capture("sfTitleTile_light") { SfTheme(false) { OnBackground { TitleTileSample() } } }
+    @Test fun sfTitleTile_font200_light() = capture("sfTitleTile_font200_light") { SfTheme(false) { OnBackground { Scaled { TitleTileSample() } } } }
     @Test fun sfTitleTile_dark() = capture("sfTitleTile_dark") { SfTheme(true) { OnBackground { TitleTileSample() } } }
     @Test fun sfTitleTile_long_title_light() = capture("sfTitleTile_long_title_light") { SfTheme(false) { OnBackground { LongTitleTileSample() } } }
     @Test fun sfTitleTile_long_title_dark() = capture("sfTitleTile_long_title_dark") { SfTheme(true) { OnBackground { LongTitleTileSample() } } }
