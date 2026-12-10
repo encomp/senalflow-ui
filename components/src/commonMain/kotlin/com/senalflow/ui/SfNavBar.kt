@@ -3,7 +3,16 @@ package com.senalflow.ui
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -44,8 +53,11 @@ import com.senalflow.ui.tokens.SfSpacing
 public val SfNavBarRailInsets: WindowInsets
     @Composable get() = WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Start)
 
-/** One destination of an [SfNavBar]: its [label] and [icon]. */
-public class SfNavItem(public val label: String, public val icon: SfIcon)
+/**
+ * One destination of an [SfNavBar]: its [label] and [icon]. A [badge] count draws a pill at the icon's top end ("99+"
+ * above 99) and the tab reads "label, count"; when the count rises, the icon and pill bump.
+ */
+public class SfNavItem(public val label: String, public val icon: SfIcon, public val badge: Int? = null)
 
 /**
  * The main navigation (Main and ShowsWide boards): a bottom bar when [rail] is false, a 96 dp column at the start
@@ -96,6 +108,7 @@ private fun NavItem(item: SfNavItem, selected: Boolean, onClick: () -> Unit, mod
         modifier
             .heightIn(min = SfSizes.navItemMinHeight)
             .selectable(selected, onClick = onClick, role = Role.Tab)
+            .semantics { if (item.badge != null) contentDescription = "${item.label}, ${badgeText(item.badge)}" }
             .padding(top = SfSizes.navItemTopPad),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(SfSpacing.xs),
@@ -106,11 +119,39 @@ private fun NavItem(item: SfNavItem, selected: Boolean, onClick: () -> Unit, mod
                 drawRoundRect(colors.primaryContainer, cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2), alpha = pill)
             },
             contentAlignment = Alignment.Center,
-        ) { SfIconImage(item.icon, null, Modifier.size(SfSizes.icon), tint) }
+        ) {
+            // A count that rose since the last composition; falling or first showing does not bump.
+            val last = remember { intArrayOf(item.badge ?: 0) }
+            val rose = (item.badge ?: 0) > last[0]
+            SideEffect { last[0] = item.badge ?: 0 }
+            Box(Modifier.size(SfSizes.icon).sfBump(item.badge, rose)) {
+                SfIconImage(item.icon, null, Modifier.size(SfSizes.icon), tint)
+                if (item.badge != null) NavBadge(item.badge, Modifier.align(Alignment.TopEnd).offset(SfSizes.navBadgeOutX, -SfSizes.navBadgeOutY))
+            }
+        }
         Text(
             item.label,
+            Modifier.clearBadgeSemantics(item.badge != null),
             color = tint,
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium),
         )
     }
+}
+
+// The tab's description carries the label and the count, so neither is read a second time.
+private fun Modifier.clearBadgeSemantics(has: Boolean) = if (has) clearAndSetSemantics {} else this
+
+private fun badgeText(count: Int) = if (count > 99) "99+" else count.toString()
+
+@Composable
+private fun NavBadge(count: Int, modifier: Modifier) {
+    val colors = MaterialTheme.colorScheme
+    Box(
+        modifier
+            .defaultMinSize(SfSizes.navBadgeMin, SfSizes.navBadgeMin)
+            .background(colors.primary, CircleShape)
+            .padding(horizontal = SfSpacing.xs)
+            .clearAndSetSemantics {},
+        contentAlignment = Alignment.Center,
+    ) { Text(badgeText(count), color = colors.onPrimary, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold)) }
 }

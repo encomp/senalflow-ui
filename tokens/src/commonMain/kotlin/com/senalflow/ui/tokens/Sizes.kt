@@ -101,6 +101,18 @@ public object SfSizes {
     /** Items entering rise this far (st-rise). */
     public val enterRise: Dp = 14.dp
 
+    /** Things dropping in start this far above (st-drop). */
+    public val dropOffset: Dp = 36.dp
+
+    /** The bottom sheet (AddToTrip board): its top corners and its widest. */
+    public val sheetCorner: Dp = 28.dp
+    public val sheetMaxWidth: Dp = 640.dp
+
+    /** A count on a nav item: its smallest size, and how far it sits out from the icon's top end corner. */
+    public val navBadgeMin: Dp = 16.dp
+    public val navBadgeOutX: Dp = 12.dp
+    public val navBadgeOutY: Dp = 8.dp
+
     /** The success badge (AgentSetup board); its ring and confetti draw outside it. */
     public val successBadge: Dp = 88.dp
 

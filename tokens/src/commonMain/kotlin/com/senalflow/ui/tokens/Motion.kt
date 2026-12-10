@@ -9,6 +9,7 @@ import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.StartOffset
 import androidx.compose.animation.core.StartOffsetType
 import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.tween
 
 /**
@@ -78,6 +79,27 @@ public object SfMotion {
 
     /** Something new popping in (st-pop): scale 0.55 to 1.08 to 1 with a small turn. */
     public const val POP_MILLIS: Int = 420
+
+    /** A bottom sheet rises over this long (spec 7: 400 ms). */
+    public const val SHEET_MILLIS: Int = 400
+
+    /** Something dropping in from above (st-drop) takes this long. */
+    public const val DROP_MILLIS: Int = 480
+
+    /**
+     * The download hint's arrow (J22): rests, then moves down by 1 (a multiple of 4 dp) in 300 ms, up past rest by 0.25
+     * in 300 ms and back, so nothing moves faster than 300 ms.
+     */
+    public val bob: InfiniteRepeatableSpec<Float> = infiniteRepeatable(
+        keyframes {
+            durationMillis = 3000
+            0f at 0
+            0f at 2100
+            1f at 2400
+            -0.25f at 2700
+            0f at 3000
+        },
+    )
 
     /** Items entering one after another (Main board rows) start this far apart, the first after [ENTER_FIRST_MILLIS]. */
     public const val ENTER_STAGGER_MILLIS: Int = 80

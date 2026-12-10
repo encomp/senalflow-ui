@@ -7,6 +7,7 @@ import androidx.compose.animation.core.InfiniteRepeatableSpec
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.TargetBasedAnimation
 import androidx.compose.animation.core.VectorConverter
+import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.material3.MotionScheme
@@ -34,6 +35,7 @@ import androidx.compose.ui.node.LayoutModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.node.currentValueOf
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.dp
 import com.senalflow.ui.tokens.SfMotion
 import com.senalflow.ui.tokens.SfSizes
 import kotlinx.coroutines.delay
@@ -129,8 +131,12 @@ internal fun rememberOnce(key: Any?, spec: AnimationSpec<Float>, delayMillis: In
 public fun sfProgressSpec(durationMillis: Int): AnimationSpec<Float> =
     if (LocalSfReducedMotion.current) snap() else tween(durationMillis, easing = SfMotion.progressEasing)
 
-/** How an item comes in: [Rise] fades in while rising (st-rise), [Fade] only fades (st-fade), [Pop] scales up with a little turn (st-pop), [Morph] grows from 0.42 while fading in (st-grow). */
-public enum class SfEnter { Rise, Fade, Pop, Morph }
+/**
+ * How an item comes in: [Rise] fades in while rising (st-rise), [Fade] only fades (st-fade), [Pop] scales up with a
+ * little turn (st-pop), [Morph] grows from 0.42 while fading in (st-grow), [Sheet] rises from its own height, opaque
+ * ([SfMotion.SHEET_MILLIS]), [Drop] falls in from 36 dp above while fading in (st-drop, [SfMotion.DROP_MILLIS]).
+ */
+public enum class SfEnter { Rise, Fade, Pop, Morph, Sheet, Drop }
 
 /**
  * Plays an entry motion once when this item is first shown, [order] staggering a list (Main board: order 0 at once,
@@ -158,6 +164,8 @@ private class SfEnterNode(var order: Int, var kind: SfEnter) : Modifier.Node(), 
             SfEnter.Fade -> SfMotion.STATE_CHANGE_MILLIS
             SfEnter.Pop -> SfMotion.POP_MILLIS
             SfEnter.Morph -> SfMotion.MORPH_MILLIS
+            SfEnter.Sheet -> SfMotion.SHEET_MILLIS
+            SfEnter.Drop -> SfMotion.DROP_MILLIS
         }
         val wait = if (order == 0) 0 else SfMotion.ENTER_FIRST_MILLIS + (order - 1) * SfMotion.ENTER_STAGGER_MILLIS
         coroutineScope.launch {
@@ -186,6 +194,12 @@ private class SfEnterNode(var order: Int, var kind: SfEnter) : Modifier.Node(), 
                         scaleX = pop.scale
                         scaleY = pop.scale
                         rotationZ = pop.rotation
+                    }
+                    SfEnter.Sheet -> translationY = (1 - p) * placeable.height
+                    SfEnter.Drop -> {
+                        val d = drop(p)
+                        alpha = d.alpha
+                        translationY = d.offsetDp.dp.toPx()
                     }
                     SfEnter.Morph -> {
                         val m = morph(p)
@@ -218,6 +232,54 @@ internal class MorphFrame(val scale: Float, val alpha: Float)
 internal fun morph(t: Float): MorphFrame {
     val f = SfMotion.easing.transform(t)
     return MorphFrame(lerp(0.42f, 1f, f), f)
+}
+
+/** st-drop at eased progress [p] in 0..1: [offsetDp] from -36 to 0 while the alpha goes 0 to 1. */
+internal class DropFrame(val offsetDp: Float, val alpha: Float)
+
+internal fun drop(p: Float) = DropFrame(-SfSizes.dropOffset.value * (1 - p), p)
+
+/**
+ * A bump (st-bump): scale 1 to 1.3 at half of [SfMotion.POP_MILLIS] and back to 1, each time [trigger] changes after the
+ * first composition and [enabled] is true. Nothing under reduced motion. The scale is applied in the placement layer,
+ * so a frame recomposes nothing.
+ */
+public fun Modifier.sfBump(trigger: Any?, enabled: Boolean): Modifier = this then SfBumpElement(trigger, enabled)
+
+private data class SfBumpElement(val trigger: Any?, val enabled: Boolean) : ModifierNodeElement<SfBumpNode>() {
+    override fun create() = SfBumpNode(trigger, enabled)
+    override fun update(node: SfBumpNode) {
+        val changed = node.trigger != trigger
+        node.trigger = trigger
+        node.enabled = enabled
+        if (changed && enabled) node.bump()
+    }
+}
+
+private class SfBumpNode(var trigger: Any?, var enabled: Boolean) : Modifier.Node(), LayoutModifierNode, CompositionLocalConsumerModifierNode {
+    private val scale = Animatable(1f)
+
+    fun bump() {
+        if (currentValueOf(LocalSfReducedMotion)) return
+        coroutineScope.launch {
+            scale.snapTo(1f)
+            scale.animateTo(1f, keyframes {
+                durationMillis = SfMotion.POP_MILLIS
+                1.3f at SfMotion.POP_MILLIS / 2 using SfMotion.easing
+                1f at SfMotion.POP_MILLIS using SfMotion.easing
+            })
+        }
+    }
+
+    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
+        val placeable = measurable.measure(constraints)
+        return layout(placeable.width, placeable.height) {
+            placeable.placeWithLayer(0, 0) {
+                scaleX = scale.value
+                scaleY = scale.value
+            }
+        }
+    }
 }
 
 internal fun lerp(a: Float, b: Float, f: Float) = a + (b - a) * f

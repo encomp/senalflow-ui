@@ -17,7 +17,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** The few icons the apps use, drawn from the boards' 24-unit SVGs. */
-public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More }
+public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More, Trip, Download }
 
 /** An icon in the current content color, or [tint]. Decorative when [contentDescription] is null. */
 @Composable
@@ -36,6 +36,8 @@ internal val SfIcon.vector: ImageVector
         SfIcon.Check -> check
         SfIcon.Shows -> shows
         SfIcon.More -> more
+        SfIcon.Trip -> trip
+        SfIcon.Download -> download
     }
 
 private fun icon(name: String, stroke: Float? = 2f, block: PathBuilder.() -> Unit): ImageVector =
@@ -70,6 +72,22 @@ private val shows = icon("Shows", 1.8f) {
         arcTo(2f, 2f, 0f, false, true, x + 6f, y + 8f); horizontalLineTo(x + 2f); arcTo(2f, 2f, 0f, false, true, x, y + 6f)
         verticalLineTo(y + 2f); arcTo(2f, 2f, 0f, false, true, x + 2f, y); close()
     }
+}
+
+// Board nav: a curved route between two dots, and an arrow dropping onto it.
+private val trip = icon("Trip", 1.8f) {
+    moveTo(4f, 19f); curveToRelative(4f, -1f, 4f, -7f, 8f, -7f); reflectiveCurveToRelative(4f, 6f, 8f, 5f)
+    circle(4f, 19f, 1.6f)
+    circle(20f, 17f, 1.6f)
+    moveTo(12f, 3f); verticalLineToRelative(5f)
+    moveTo(9.5f, 5.5f); lineTo(12f, 8f); lineToRelative(2.5f, -2.5f)
+}
+
+// Board hint: an arrow into a tray.
+private val download = icon("Download") {
+    moveTo(12f, 4f); verticalLineToRelative(11f)
+    moveTo(7f, 10f); lineToRelative(5f, 5f); lineToRelative(5f, -5f)
+    moveTo(5f, 20f); horizontalLineToRelative(14f)
 }
 
 // Three vertical dots.

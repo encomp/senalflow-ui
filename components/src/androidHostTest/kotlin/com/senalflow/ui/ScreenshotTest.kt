@@ -1,5 +1,6 @@
 package com.senalflow.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -174,6 +175,15 @@ class ScreenshotTest {
     @Test fun sfMotionParts_light() = capture("sfMotionParts_light") { SfTheme(false) { OnBackground { MotionPartsSample() } } }
     @Test fun sfMotionParts_dark() = capture("sfMotionParts_dark") { SfTheme(true) { OnBackground { MotionPartsSample() } } }
 
+    @Test fun sfSheet_light() = capture("sfSheet_light") { SfTheme(false) { SheetSample() } }
+    @Test fun sfSheet_dark() = capture("sfSheet_dark") { SfTheme(true) { SheetSample() } }
+
+    @Test fun sfNavBar_badge_light() = capture("sfNavBar_badge_light") { SfTheme(false) { OnBackground { Box(Modifier.width(360.dp)) { BadgeNavSample() } } } }
+    @Test fun sfNavBar_badge_dark() = capture("sfNavBar_badge_dark") { SfTheme(true) { OnBackground { Box(Modifier.width(360.dp)) { BadgeNavSample() } } } }
+
+    @Test fun sfIcons_trip_download_light() = capture("sfIcons_trip_download_light") { SfTheme(false) { OnBackground { TripIconSample() } } }
+    @Test fun sfIcons_trip_download_dark() = capture("sfIcons_trip_download_dark") { SfTheme(true) { OnBackground { TripIconSample() } } }
+
     // Still frames, so motion is reduced: a running loop would keep Robolectric's looper busy for ever. MotionTest captures motion.
     private fun capture(name: String, content: @Composable () -> Unit) = captureStill("screenshots/$name.png", content)
 }
@@ -188,6 +198,29 @@ private fun OnBackground(content: @Composable () -> Unit) =
 @Composable
 private fun NavSample(rail: Boolean) =
     SfNavBar(listOf(SfNavItem("Tablets", SfIcon.Tablet), SfNavItem("Shows", SfIcon.Shows)), selected = 1, onSelect = {}, rail = rail)
+
+@Composable
+private fun BadgeNavSample() =
+    SfNavBar(listOf(SfNavItem("Tablets", SfIcon.Tablet), SfNavItem("Shows", SfIcon.Shows), SfNavItem("Trip", SfIcon.Trip, badge = 3)), selected = 1, onSelect = {}, rail = false)
+
+@Composable
+private fun TripIconSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+    SfIconImage(SfIcon.Trip, null, Modifier.size(48.dp))
+    SfIconImage(SfIcon.Download, null, Modifier.size(48.dp))
+    SfIconImage(SfIcon.Trip, null)
+    SfIconImage(SfIcon.Download, null)
+}
+
+@Composable
+private fun SheetSample() = Box(Modifier.size(360.dp, 420.dp).background(MaterialTheme.colorScheme.background)) {
+    SfText("Behind the sheet", Modifier.padding(SfSpacing.m))
+    SfSheet(onDismiss = {}) {
+        SfText("Add to this trip", style = SfTextStyle.Title)
+        SfCheckRow("Ethan's tablet", true, {}, supporting = "Netflix installed")
+        SfCheckRow("Nate's tablet", true, {}, supporting = "Netflix installed")
+        SfButton("Add 2 tablets", {}, Modifier.fillMaxWidth())
+    }
+}
 
 @Composable
 private fun TextSample() = Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {

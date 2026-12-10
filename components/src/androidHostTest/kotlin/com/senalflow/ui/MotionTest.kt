@@ -17,7 +17,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.SnapSpec
+import androidx.compose.animation.core.TargetBasedAnimation
 import androidx.compose.animation.core.TweenSpec
+import androidx.compose.animation.core.VectorConverter
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -31,6 +33,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.senalflow.ui.tokens.SfMotion
 import com.senalflow.ui.tokens.SfSpacing
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -384,6 +387,106 @@ class MotionTest {
         show(reduced = true) { Box(Modifier.width(320.dp)) { SfListItem("Ethan's tablet", supporting = line) } }
         change { line = "Playing Bluey" }
         assertTrue("swapped by the next frame", at(16).same(at(1_000)))
+    }
+
+    private fun redTop(img: ImageBitmap): Int {
+        val m = img.toPixelMap()
+        for (y in 0 until img.height) for (x in 0 until img.width) if (m[x, y] == Color.Red) return y
+        return -1
+    }
+
+    private fun redCount(img: ImageBitmap): Int {
+        val m = img.toPixelMap()
+        var n = 0
+        for (y in 0 until img.height) for (x in 0 until img.width) if (m[x, y] == Color.Red) n++
+        return n
+    }
+
+    private fun entering(kind: SfEnter) =
+        show { Box(Modifier.size(200.dp)) { Box(Modifier.size(60.dp).sfEnter(kind = kind).background(Color.Red)) } }
+
+    @Test fun sheet_rises_over_sheet_millis() {
+        entering(SfEnter.Sheet)
+        val top = 32 * 3 // SfSpacing.xl at xxhdpi; the red square rests here
+        assertTrue("full height down at 0 ms", redTop(at(0)) in (top + 60 * 3 - 2)..(top + 60 * 3 + 2))
+        val early = at(360)
+        val end = at(40) // 400 ms
+        assertFalse("not settled at 360 ms", early.same(end))
+        assertTrue("at rest at 400 ms", redTop(end) == top && end.same(at(300)))
+        assertTrue("opaque all the way", redCount(end) == 180 * 180)
+    }
+
+    @Test fun drop_falls_over_drop_millis() {
+        val first = drop(0f)
+        assertTrue("-36 dp and no alpha at 0 ms", first.offsetDp == -36f && first.alpha == 0f)
+        val last = drop(1f)
+        assertTrue("0 and 1 at 480 ms", last.offsetDp == 0f && last.alpha == 1f)
+        entering(SfEnter.Drop)
+        val mid = at(240)
+        val end = at(240) // 480 ms
+        assertFalse("still falling at 240 ms", mid.same(end))
+        assertTrue("settled at 480 ms", end.same(at(300)) && redCount(end) == 180 * 180)
+    }
+
+    @Test fun bob_moves_no_faster_than_300ms() {
+        val bob = TargetBasedAnimation(SfMotion.bob, Float.VectorConverter, 0f, 1f)
+        val v = (0..3000 step 50).associateWith { bob.getValueFromNanos(it * 1_000_000L) }
+        assertTrue("rest before 2100 ms", v.filterKeys { it <= 2100 }.values.all { it == 0f })
+        val atOne = v.filterValues { it == 1f }.keys.min()
+        val atDip = v.filterValues { it == -0.25f }.keys.min()
+        assertTrue("rest to 1 spans 300 ms", atOne - v.filterKeys { it < atOne }.filterValues { it == 0f }.keys.max() >= 300)
+        assertTrue("1 to -0.25 spans 300 ms", atDip - atOne >= 300)
+        assertTrue("back to rest in 300 ms", 3000 - atDip >= 300 && v.getValue(3000) == 0f)
+    }
+
+    private var rise by mutableStateOf(1)
+
+    private fun bumping(enabled: Boolean = true, reduced: Boolean = false) {
+        rise = 1
+        show(reduced) { Box(Modifier.size(100.dp)) { Box(Modifier.size(60.dp).sfBump(rise, enabled).background(Color.Red)) } }
+    }
+
+    @Test fun bump_peaks_at_half_pop() {
+        bumping()
+        val rest = redCount(at(0))
+        change { rise = 2 } // advances one 16 ms frame
+        at(176) // 192 ms in
+        // The animation starts a frame after the change; the peak is within a couple of frames of 210 ms.
+        val peak = (0..3).maxOf { redCount(at(16)) }
+        assertTrue("1.3 at about 210 ms: $peak of $rest", peak.toFloat() / rest in 1.66f..1.72f)
+        assertTrue("1 at 420 ms", redCount(at(210)) == rest)
+    }
+
+
+    private var badgeState by mutableStateOf<Int?>(3)
+
+    private fun navWithBadge(start: Int, reduced: Boolean = false) {
+        badgeState = start
+        show(reduced) { Box(Modifier.width(360.dp)) { SfNavBar(listOf(SfNavItem("Shows", SfIcon.Shows), SfNavItem("Trip", SfIcon.Trip, badgeState)), 0, {}, rail = false) } }
+    }
+
+    @Test fun nav_badge_bumps_only_when_rising() {
+        navWithBadge(3)
+        assertTrue("no bump on first composition", at(16).same(at(600)))
+        change { badgeState = 4 }
+        val rising = at(210)
+        assertFalse("3 to 4 bumps", rising.same(at(400)))
+        change { badgeState = 2 }
+        val falling = at(16)
+        assertTrue("4 to 2 does not", falling.same(at(600)))
+    }
+
+    @Test fun no_bump_under_reduced_motion() {
+        bumping(reduced = true)
+        val rest = redCount(at(0))
+        change { rise = 2 }
+        assertTrue(redCount(at(210)) == rest)
+    }
+
+    @Test fun nav_badge_does_not_bump_under_reduced_motion() {
+        navWithBadge(3, reduced = true)
+        change { badgeState = 4 }
+        assertTrue("jumps, no bump", at(16).same(at(210)))
     }
 
     private fun progressSpec(reduced: Boolean): AnimationSpec<Float> {

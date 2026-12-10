@@ -52,6 +52,7 @@ import com.senalflow.ui.SfLevelBars
 import com.senalflow.ui.SfMediaTile
 import com.senalflow.ui.SfControlsPlaceholder
 import com.senalflow.ui.SfScrollScreen
+import com.senalflow.ui.SfSheet
 import com.senalflow.ui.SfSkipButton
 import com.senalflow.ui.SfSkipDirection
 import com.senalflow.ui.SfTextTone
@@ -176,6 +177,15 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         val tabs = listOf(SfNavItem("Tablets", SfIcon.Tablet), SfNavItem("Shows", SfIcon.Shows))
         SfNavBar(tabs, tab, { tab = it }, rail = false)
         SfNavBar(tabs, tab, { tab = it }, rail = true, modifier = Modifier.height(160.dp))
+        Text("SfNavItem badge, SfIcon.Trip and SfIcon.Download", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        var trips by remember { mutableStateOf(3) }
+        SfNavBar(listOf(SfNavItem("Tablets", SfIcon.Tablet), SfNavItem("Shows", SfIcon.Shows), SfNavItem("Trip", SfIcon.Trip, trips)), tab, { tab = it }, rail = false)
+        Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s), verticalAlignment = Alignment.CenterVertically) {
+            SfButton("Add one", { trips++ }, variant = SfButtonVariant.Tonal)
+            SfButton("Remove one", { trips = (trips - 1).coerceAtLeast(0) }, variant = SfButtonVariant.Tonal)
+            SfIconImage(SfIcon.Trip, null)
+            SfIconImage(SfIcon.Download, null)
+        }
         Text("SfSkipButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
             SfSkipButton(SfSkipDirection.Back, {}, "Back 10 seconds")
@@ -214,6 +224,21 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         Text("SfScrollScreen", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfScrollScreen(Modifier.height(260.dp), bottom = { SfButton("Pair a tablet", {}, Modifier.fillMaxWidth()) }) {
             repeat(4) { SfListItem("Tablet ${it + 1}", supporting = "Online") }
+        }
+        Text("SfSheet", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        var showSheet by remember { mutableStateOf(false) }
+        SfButton("Show the sheet", { showSheet = true }, variant = SfButtonVariant.Tonal)
+        if (showSheet) {
+            // A real screen draws the sheet over its whole content; here a box stands in for the screen.
+            Box(Modifier.fillMaxWidth().height(380.dp).background(colors.surfaceContainerHighest)) {
+                SfText("Tap outside the card to close", Modifier.padding(SfSpacing.m))
+                SfSheet({ showSheet = false }) {
+                    SfText("Add to this trip", style = SfTextStyle.Title)
+                    SfCheckRow("Ethan's tablet", true, {}, supporting = "Netflix installed")
+                    SfCheckRow("Nate's tablet", true, {}, supporting = "Netflix installed")
+                    SfButton("Add 2 tablets", { showSheet = false }, Modifier.fillMaxWidth())
+                }
+            }
         }
         Text("SfDialog", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfButton("Show the confirm dialog", { showDialog = true }, variant = SfButtonVariant.Tonal)

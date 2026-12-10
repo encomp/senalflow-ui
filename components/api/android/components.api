@@ -79,10 +79,12 @@ public final class com/senalflow/ui/SfEmptyTileKt {
 }
 
 public final class com/senalflow/ui/SfEnter : java/lang/Enum {
+	public static final field Drop Lcom/senalflow/ui/SfEnter;
 	public static final field Fade Lcom/senalflow/ui/SfEnter;
 	public static final field Morph Lcom/senalflow/ui/SfEnter;
 	public static final field Pop Lcom/senalflow/ui/SfEnter;
 	public static final field Rise Lcom/senalflow/ui/SfEnter;
+	public static final field Sheet Lcom/senalflow/ui/SfEnter;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lcom/senalflow/ui/SfEnter;
 	public static fun values ()[Lcom/senalflow/ui/SfEnter;
@@ -92,12 +94,14 @@ public final class com/senalflow/ui/SfIcon : java/lang/Enum {
 	public static final field Add Lcom/senalflow/ui/SfIcon;
 	public static final field Back Lcom/senalflow/ui/SfIcon;
 	public static final field Check Lcom/senalflow/ui/SfIcon;
+	public static final field Download Lcom/senalflow/ui/SfIcon;
 	public static final field More Lcom/senalflow/ui/SfIcon;
 	public static final field Pause Lcom/senalflow/ui/SfIcon;
 	public static final field Play Lcom/senalflow/ui/SfIcon;
 	public static final field Settings Lcom/senalflow/ui/SfIcon;
 	public static final field Shows Lcom/senalflow/ui/SfIcon;
 	public static final field Tablet Lcom/senalflow/ui/SfIcon;
+	public static final field Trip Lcom/senalflow/ui/SfIcon;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lcom/senalflow/ui/SfIcon;
 	public static fun values ()[Lcom/senalflow/ui/SfIcon;
@@ -134,6 +138,7 @@ public final class com/senalflow/ui/SfMediaTileKt {
 
 public final class com/senalflow/ui/SfMotionSupportKt {
 	public static final fun SfPlayOnce (Ljava/lang/Object;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+	public static final fun sfBump (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Z)Landroidx/compose/ui/Modifier;
 	public static final fun sfEnter (Landroidx/compose/ui/Modifier;ILcom/senalflow/ui/SfEnter;)Landroidx/compose/ui/Modifier;
 	public static synthetic fun sfEnter$default (Landroidx/compose/ui/Modifier;ILcom/senalflow/ui/SfEnter;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 	public static final fun sfProgressSpec (ILandroidx/compose/runtime/Composer;I)Landroidx/compose/animation/core/AnimationSpec;
@@ -146,7 +151,9 @@ public final class com/senalflow/ui/SfNavBarKt {
 
 public final class com/senalflow/ui/SfNavItem {
 	public static final field $stable I
-	public fun <init> (Ljava/lang/String;Lcom/senalflow/ui/SfIcon;)V
+	public fun <init> (Ljava/lang/String;Lcom/senalflow/ui/SfIcon;Ljava/lang/Integer;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/senalflow/ui/SfIcon;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getBadge ()Ljava/lang/Integer;
 	public final fun getIcon ()Lcom/senalflow/ui/SfIcon;
 	public final fun getLabel ()Ljava/lang/String;
 }
@@ -165,6 +172,10 @@ public final class com/senalflow/ui/SfScreenKt {
 
 public final class com/senalflow/ui/SfScrollScreenKt {
 	public static final fun SfScrollScreen (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/senalflow/ui/SfSheetKt {
+	public static final fun SfSheet (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfSkipButtonKt {

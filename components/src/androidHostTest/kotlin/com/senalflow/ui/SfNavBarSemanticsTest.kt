@@ -43,4 +43,16 @@ class SfNavBarSemanticsTest {
             assertEquals(2, groups.single().children.count { it.config.getOrNull(SemanticsProperties.Role) == Role.Tab })
         }
     }
+
+    @Test fun badge_is_read_with_label() {
+        compose.setContent {
+            SfTheme(darkTheme = false) {
+                SfNavBar(listOf(SfNavItem("Shows", SfIcon.Shows), SfNavItem("Trip", SfIcon.Trip, badge = 3), SfNavItem("Big", SfIcon.Trip, badge = 120)), 0, {}, rail = false)
+            }
+        }
+        val tabs = compose.onAllNodes(SemanticsMatcher("is a tab") { it.config.getOrNull(SemanticsProperties.Role) == Role.Tab }).fetchSemanticsNodes()
+        assertEquals(listOf(null, listOf("Trip, 3"), listOf("Big, 99+")), tabs.map { it.config.getOrNull(SemanticsProperties.ContentDescription) })
+        // The badge digits are not a second thing to read.
+        assertEquals(listOf(listOf("Shows"), listOf(), listOf()), tabs.map { it.config.getOrNull(SemanticsProperties.Text)?.map { t -> t.text } ?: listOf() })
+    }
 }
