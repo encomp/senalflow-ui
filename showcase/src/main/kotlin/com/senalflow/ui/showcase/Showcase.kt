@@ -116,6 +116,7 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         Text("SfListItem and SfStatusDot", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfListItem("Ethan's tablet", supporting = "Playing The Sea Explorers", trailing = { SfStatusDot(true, contentDescription = "Online") }, onClick = {})
         SfListItem("Nate's tablet", supporting = "Seen 2 min ago", trailing = { SfStatusDot(false, contentDescription = "Offline") })
+        SfListItem("Still dot (live = false)", supporting = "Online, one loop per screen", trailing = { SfStatusDot(true, contentDescription = "Online", live = false) })
         SfListItem("Mia's tablet", supporting = "Online", leading = SfIcon.Tablet, onClick = {})
         Text("SfButton variants and SfIconButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfButton("Pair a tablet", {}, icon = SfIcon.Add)

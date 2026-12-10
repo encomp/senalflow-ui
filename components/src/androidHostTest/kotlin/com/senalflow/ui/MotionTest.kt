@@ -207,6 +207,45 @@ class MotionTest {
         at(1000, "link_in_1500ms")
     }
 
+    @Test fun status_dot_still_when_not_live() {
+        show { SfStatusDot(true, contentDescription = "Online", live = false) }
+        assertTrue(at(100).same(at(2200)))
+    }
+
+    @Test fun link_dots_still_when_not_moving() {
+        show { Box(Modifier.width(340.dp)) { SfLinkIllustration(listOf(true, false), moving = false) } }
+        assertTrue(at(300).same(at(600)))
+    }
+
+    @Test fun scan_line_off_when_not_scanning() {
+        show { SfScanFrame(scanning = false) { Box(Modifier.width(120.dp).padding(60.dp)) } }
+        assertTrue(at(200).same(at(1000)))
+    }
+
+    @Test fun text_field_no_shake_when_off() {
+        var error by mutableStateOf<String?>(null)
+        show { SfTextField("K7QPM", {}, "Code from your phone", error = error, shake = false) }
+        change { error = "That code doesn't match." }
+        val xs = listOf(80L, 100L, 100L, 100L).map { inkLeftOfLastLine(at(it)) }
+        assertTrue("error text stays at x=${xs[0]}: $xs", xs.all { it == xs[0] })
+    }
+
+    @Test fun success_burst_has_no_confetti() {
+        show { Box(Modifier.padding(80.dp, 110.dp).testTag("b")) { SfSuccessBurst() } }
+        val frame = at(600).toPixelMap()
+        val root = compose.onNodeWithTag(TAG).fetchSemanticsNode().boundsInRoot
+        val b = compose.onNodeWithTag("b").fetchSemanticsNode().boundsInRoot
+        val c = androidx.compose.ui.geometry.Offset((b.center.x - root.left), (b.center.y - root.top))
+        // The ring at 600 ms is at most 2.8x the badge radius (+ its stroke); anything farther out would be confetti.
+        val limit = b.width / 2 * 2.8f + 6
+        val bg = frame[0, 0]
+        var far = 0
+        for (x in 0 until frame.width) for (y in 0 until frame.height) {
+            if (frame[x, y] != bg && kotlin.math.hypot(x - c.x, y - c.y) > limit) far++
+        }
+        assertTrue("nothing outside the ring ($far px)", far == 0)
+    }
+
     @Test fun success_burst_plays_once() {
         show { Box(Modifier.padding(80.dp, 110.dp)) { SfSuccessBurst() } }
         val a = at(150, "success_150ms")
@@ -326,7 +365,7 @@ class MotionTest {
         val background = frame[0, 0]
         val above = (card.left - root.left).toInt() until (card.right - root.left).toInt()
         val band = ((card.top - root.top).toInt() - 40).coerceAtLeast(0) until (card.top - root.top).toInt() - 2
-        assertTrue("ring or confetti above the card", above.any { x -> band.any { y -> frame[x, y] != background } })
+        assertTrue("ring above the card", above.any { x -> band.any { y -> frame[x, y] != background } })
         at(200, "success_in_card_500ms")
     }
 
@@ -388,6 +427,14 @@ class MotionTest {
         show(reduced = true) { Box(Modifier.width(320.dp)) { SfListItem("Ethan's tablet", supporting = line) } }
         change { line = "Playing Bluey" }
         assertTrue("swapped by the next frame", at(16).same(at(1_000)))
+    }
+
+    /** Leftmost ink x within the last text line of the image (the error message under the field). */
+    private fun inkLeftOfLastLine(img: ImageBitmap): Int {
+        val m = img.toPixelMap()
+        val bg = m[0, 0]
+        val bottom = (img.height - 1 downTo 0).first { y -> (0 until img.width).any { m[it, y] != bg } }
+        return (0 until img.width).first { x -> (bottom - 30..bottom).any { y -> m[x, y] != bg } }
     }
 
     private fun redTop(img: ImageBitmap): Int {

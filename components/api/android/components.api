@@ -127,7 +127,7 @@ public final class com/senalflow/ui/SfLevelBarsKt {
 
 public final class com/senalflow/ui/SfLinkIllustrationKt {
 	public static final field SF_LINK_MAX_TABLETS I
-	public static final fun SfLinkIllustration (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/util/Set;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SfLinkIllustration (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/util/Set;ZLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfLinkLineKt {
@@ -173,7 +173,7 @@ public final class com/senalflow/ui/SfRouteLineKt {
 }
 
 public final class com/senalflow/ui/SfScanFrameKt {
-	public static final fun SfScanFrame (Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SfScanFrame (Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfScreenKt {
@@ -201,7 +201,7 @@ public final class com/senalflow/ui/SfSkipDirection : java/lang/Enum {
 }
 
 public final class com/senalflow/ui/SfStatusDotKt {
-	public static final fun SfStatusDot (ZLandroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SfStatusDot (ZLandroidx/compose/ui/Modifier;Ljava/lang/String;ZLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfStepRowKt {
@@ -226,7 +226,7 @@ public final class com/senalflow/ui/SfTabletBadgeKt {
 }
 
 public final class com/senalflow/ui/SfTextFieldKt {
-	public static final fun SfTextField (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZZLjava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SfTextField (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZZLjava/lang/String;ZLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfTextKt {

@@ -33,15 +33,15 @@ public const val SF_LINK_MAX_TABLETS: Int = 3
  * An empty list draws one outline tablet with a plus. Decorative: the text beside it says the state.
  * The dots travel phone to tablet ([SfMotion.linkDot]) while on screen; under reduced motion they sit still on the line.
  * [linkingIn] are the drawn tablets that just linked: their line draws from the phone, the tablet pops in, then the
- * dots start. It plays when an index joins the set, so pass it from a real state change, not on every screen visit.
+ * dots start. With [moving] false the dots rest at their quarter positions. It plays when an index joins the set, so pass it from a real state change, not on every screen visit.
  */
 @Composable
-public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifier, linkingIn: Set<Int> = emptySet()) {
+public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifier, linkingIn: Set<Int> = emptySet(), moving: Boolean = true) {
     val tablets = linked.take(SF_LINK_MAX_TABLETS)
     val colors = MaterialTheme.colorScheme
     val height = if (tablets.size > 2) SfSizes.linkIllustrationTall else SfSizes.linkIllustration
     val gate = rememberLoopGate()
-    val run = gate.running(tablets.any { it })
+    val run = gate.running(moving && tablets.any { it })
     // One loop per dot, shared by every linked line; at rest the dots sit at a quarter, half and three quarters.
     val dots = List(DOTS) { rememberLoop(SfMotion.linkDot(it), rest = (it + 1f) / (DOTS + 1), run = run) }
     val line = rememberOnce(linkingIn, tween(SfMotion.STATE_CHANGE_LONG_MILLIS, easing = SfMotion.easing))

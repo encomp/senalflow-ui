@@ -24,7 +24,7 @@ import com.senalflow.ui.tokens.SfSizes
 /**
  * Outlined text field; a non-null [error] turns it red and shows the message under it.
  * [mono] is for typing a code: JetBrains Mono, a taller field, capitals and no autocorrect.
- * A new [error] shakes its message once (AgentSetup board st-shake); one already there when first shown does not.
+ * A new [error] shakes its message once (AgentSetup board st-shake); one already there when first shown does not, and with [shake] false none does.
  */
 @Composable
 public fun SfTextField(
@@ -36,9 +36,10 @@ public fun SfTextField(
     singleLine: Boolean = true,
     mono: Boolean = false,
     placeholder: String? = null,
+    shake: Boolean = true,
 ) {
     val textStyle = if (mono) SfCodeFieldStyle else LocalTextStyle.current
-    val shake = rememberShake(error)
+    val shakeOffset = rememberShake(error, shake)
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
@@ -47,7 +48,7 @@ public fun SfTextField(
         label = { Text(label) },
         placeholder = placeholder?.let { { Text(it, style = textStyle) } },
         isError = error != null,
-        supportingText = error?.let { { Text(it, Modifier.graphicsLayer { translationX = shake.value * density }) } },
+        supportingText = error?.let { { Text(it, Modifier.graphicsLayer { translationX = shakeOffset.value * density }) } },
         singleLine = singleLine,
         keyboardOptions = if (mono) {
             KeyboardOptions(KeyboardCapitalization.Characters, autoCorrectEnabled = false, keyboardType = KeyboardType.Ascii)
@@ -60,7 +61,7 @@ public fun SfTextField(
 
 /** st-shake in dp, played whenever [error] changes to a message after the first composition. */
 @Composable
-private fun rememberShake(error: String?): Animatable<Float, AnimationVector1D> {
+private fun rememberShake(error: String?, enabled: Boolean): Animatable<Float, AnimationVector1D> {
     val offset = remember { Animatable(0f) }
     val reduced = LocalSfReducedMotion.current
     val first = remember { mutableStateOf(true) }
@@ -69,7 +70,7 @@ private fun rememberShake(error: String?): Animatable<Float, AnimationVector1D> 
             first.value = false
             return@LaunchedEffect
         }
-        if (error == null || reduced) return@LaunchedEffect
+        if (error == null || reduced || !enabled) return@LaunchedEffect
         offset.snapTo(0f)
         offset.animateTo(0f, keyframes {
             durationMillis = SfMotion.SHAKE_MILLIS

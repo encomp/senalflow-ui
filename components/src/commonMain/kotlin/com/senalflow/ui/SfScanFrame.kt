@@ -16,13 +16,13 @@ import com.senalflow.ui.tokens.SfSpacing
 
 /**
  * A frame for something to scan, such as a QR (Pair board): a coral scan line glides down over [content] and back
- * ([SfMotion.scan]) while it is on screen. Under reduced motion there is no line.
+ * ([SfMotion.scan]) while it is on screen and [scanning]. Under reduced motion there is no line.
  */
 @Composable
-public fun SfScanFrame(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+public fun SfScanFrame(modifier: Modifier = Modifier, scanning: Boolean = true, content: @Composable () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val gate = rememberLoopGate()
-    val run = gate.running(true)
+    val run = gate.running(scanning)
     val scan = rememberLoop(SfMotion.scan, rest = 0f, run = run)
     Box(
         modifier.then(gate.modifier).clip(MaterialTheme.shapes.small).drawWithContent {

@@ -14,13 +14,13 @@ import com.senalflow.ui.tokens.SfSizes
 
 /**
  * Online is a filled primary dot with a ping ring going out from it ([SfMotion.ping], drawn outside the dot's bounds);
- * offline is a hollow muted ring (Main board). [contentDescription] is read by TalkBack.
+ * it pings only while [live] (a still teal dot otherwise, so a screen keeps one loop); offline is a hollow muted ring (Main board). [contentDescription] is read by TalkBack.
  */
 @Composable
-public fun SfStatusDot(online: Boolean, modifier: Modifier = Modifier, contentDescription: String) {
+public fun SfStatusDot(online: Boolean, modifier: Modifier = Modifier, contentDescription: String, live: Boolean = online) {
     val colors = MaterialTheme.colorScheme
     val gate = rememberLoopGate()
-    val ping = rememberLoop(SfMotion.ping, rest = 1f, run = gate.running(online))
+    val ping = rememberLoop(SfMotion.ping, rest = 1f, run = gate.running(online && live))
     Canvas(modifier.then(gate.modifier).size(SfSizes.statusDot).semantics { this.contentDescription = contentDescription }) {
         if (online) {
             // st-ping: scale 1 to 2.8 while fading 0.55 to 0; at rest (1) it is gone.
