@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -35,6 +37,13 @@ import com.senalflow.ui.tokens.SfMotion
 import com.senalflow.ui.tokens.SfSizes
 import com.senalflow.ui.tokens.SfSpacing
 
+/**
+ * What the rail pads at the start edge: the system bars and a display cutout (a landscape phone gets the rail, and its
+ * cutout may sit on that side). Content beside the rail consumes these, so SfScreen does not pad them again.
+ */
+public val SfNavBarRailInsets: WindowInsets
+    @Composable get() = WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Start)
+
 /** One destination of an [SfNavBar]: its [label] and [icon]. */
 public class SfNavItem(public val label: String, public val icon: SfIcon)
 
@@ -42,8 +51,9 @@ public class SfNavItem(public val label: String, public val icon: SfIcon)
  * The main navigation (Main and ShowsWide boards): a bottom bar when [rail] is false, a 96 dp column at the start
  * edge when true. [selected] is the index of the current item; its icon sits on a pill that crossfades in and its
  * label turns bold. Each item is a tab in one selectable group for TalkBack ("tab 1 of 2").
- * The bar pads only the system insets on the sides it touches (navigation bar at the bottom; the rail also pads the
- * start edge and the top and bottom), so the caller must not pad those again.
+ * The bar pads only the system insets on the sides it touches (navigation bar at the bottom; the rail pads the system
+ * bars and any display cutout at the start edge and the top and bottom), so the caller must not pad those again: beside
+ * the rail, consume [SfNavBarRailInsets].
  */
 @Composable
 public fun SfNavBar(items: List<SfNavItem>, selected: Int, onSelect: (Int) -> Unit, rail: Boolean, modifier: Modifier = Modifier) {
@@ -52,9 +62,10 @@ public fun SfNavBar(items: List<SfNavItem>, selected: Int, onSelect: (Int) -> Un
         if (rail) {
             Column(
                 Modifier
-                    .width(SfSizes.navRailWidth)
                     .fillMaxHeight()
-                    .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Start + WindowInsetsSides.Vertical))
+                    // Outside the width, so the items keep their 96 dp beside a bar or cutout.
+                    .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Start + WindowInsetsSides.Vertical))
+                    .width(SfSizes.navRailWidth)
                     .padding(top = SfSpacing.l)
                     .selectableGroup(),
                 horizontalAlignment = Alignment.CenterHorizontally,

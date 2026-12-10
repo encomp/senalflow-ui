@@ -141,6 +141,7 @@ public final class com/senalflow/ui/SfMotionSupportKt {
 
 public final class com/senalflow/ui/SfNavBarKt {
 	public static final fun SfNavBar (Ljava/util/List;ILkotlin/jvm/functions/Function1;ZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun getSfNavBarRailInsets (Landroidx/compose/runtime/Composer;I)Landroidx/compose/foundation/layout/WindowInsets;
 }
 
 public final class com/senalflow/ui/SfNavItem {

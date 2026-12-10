@@ -148,6 +148,8 @@ final class com.senalflow.ui/SfNavItem { // com.senalflow.ui/SfNavItem|null[0]
 final const val com.senalflow.ui/SF_LINK_MAX_TABLETS // com.senalflow.ui/SF_LINK_MAX_TABLETS|{}SF_LINK_MAX_TABLETS[0]
     final fun <get-SF_LINK_MAX_TABLETS>(): kotlin/Int // com.senalflow.ui/SF_LINK_MAX_TABLETS.<get-SF_LINK_MAX_TABLETS>|<get-SF_LINK_MAX_TABLETS>(){}[0]
 
+final val com.senalflow.ui/SfNavBarRailInsets // com.senalflow.ui/SfNavBarRailInsets|{}SfNavBarRailInsets[0]
+    final fun <get-SfNavBarRailInsets>(androidx.compose.runtime/Composer?, kotlin/Int): androidx.compose.foundation.layout/WindowInsets // com.senalflow.ui/SfNavBarRailInsets.<get-SfNavBarRailInsets>|<get-SfNavBarRailInsets>(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final val com.senalflow.ui/com_senalflow_ui_SfNavItem$stableprop // com.senalflow.ui/com_senalflow_ui_SfNavItem$stableprop|#static{}com_senalflow_ui_SfNavItem$stableprop[0]
 
 final fun (androidx.compose.ui/Modifier).com.senalflow.ui/sfEnter(kotlin/Int = ..., com.senalflow.ui/SfEnter = ...): androidx.compose.ui/Modifier // com.senalflow.ui/sfEnter|sfEnter@androidx.compose.ui.Modifier(kotlin.Int;com.senalflow.ui.SfEnter){}[0]
