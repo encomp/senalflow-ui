@@ -125,4 +125,21 @@ public object SfSizes {
 
     /** Below this window height a pinned bottom area would leave too little room to scroll. */
     public val pinnedBottomMinHeight: Dp = 440.dp
+
+    /** The sync line (Together board): its dots, their surface ring, the track, and the card's corner. */
+    public val syncDot: Dp = 30.dp
+    public val syncDotRing: Dp = 3.dp
+    public val syncTrack: Dp = 4.dp
+    public val syncCorner: Dp = 18.dp
+
+    /** The sync line card's padding: top, sides and bottom. */
+    public val syncPadTop: Dp = 22.dp
+    public val syncPadSide: Dp = 26.dp
+    public val syncPadBottom: Dp = 14.dp
+
+    /** How far a dropped dot moves down off the sync line. */
+    public val syncDrop: Dp = 20.dp
+
+    /** A sync dot's letter, in dp so it does not grow with the font scale. */
+    public val syncDotLetter: Dp = 13.dp
 }

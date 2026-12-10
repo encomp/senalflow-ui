@@ -944,6 +944,114 @@ class MotionTest {
     @Test fun progress_jumps_under_reduced_motion() {
         assertTrue(progressSpec(reduced = true) is SnapSpec<Float>)
     }
+
+    private var syncDots by mutableStateOf(listOf<SfSyncDot>())
+    private var syncPulse by mutableStateOf(0)
+
+    private fun together(vararg at: Float) = at.mapIndexed { i, p -> SfSyncDot("$i", "ABC"[i].toString(), p, SfSyncDotState.Together) }
+
+    private fun sync(dots: List<SfSyncDot>, reduced: Boolean = false) {
+        syncDots = dots
+        syncPulse = 0
+        show(reduced) { Box(Modifier.width(300.dp)) { SfSyncLine(syncDots, listOf("Start", "End"), syncPulse, "state") } }
+    }
+
+    /** Mean row of the pixels of exactly [color], or NaN if none. */
+    private fun meanRow(img: ImageBitmap, color: Color): Float {
+        val m = img.toPixelMap()
+        var sum = 0L
+        var n = 0
+        for (y in 0 until img.height) for (x in 0 until img.width) if (m[x, y] == color) { sum += y; n++ }
+        return if (n == 0) Float.NaN else sum.toFloat() / n
+    }
+
+    /** Exact primary pixels in each third of the width: one dot each when the dots sit at 0.1, 0.5 and 0.9. */
+    private fun primaryThirds(img: ImageBitmap): List<Int> {
+        val m = img.toPixelMap()
+        val counts = IntArray(3)
+        for (y in 0 until img.height) for (x in 0 until img.width) if (m[x, y] == Color(0xFF00696B)) counts[x * 3 / img.width]++
+        return counts.toList()
+    }
+
+    @Test fun sync_dots_slide_over_morph_millis() {
+        sync(together(0.18f, 0.86f))
+        at(600)
+        change { syncDots = together(0.54f, 0.86f) } // 16 ms
+        val mid = at(584) // 600 ms
+        val end = at(116) // 716 ms
+        assertFalse("not there at 600 ms", mid.same(end))
+        assertTrue("there at 700 ms", end.same(at(1000)))
+    }
+
+    @Test fun sync_dot_drops_off_line() {
+        sync(together(0.2f, 0.5f, 0.8f))
+        at(600)
+        change { syncDots = together(0.2f, 0.5f) + SfSyncDot("2", "C", 0.8f, SfSyncDotState.Dropped) }
+        val dropped = at(500, "sync_dropped_500ms")
+        val amber = meanRow(dropped, Color(0xFFFFF1DC))
+        val line = meanRow(dropped, Color(0xFF00696B))
+        // 20 dp at 3 px a dp.
+        assertTrue("amber fill 20 dp below the line: $amber vs $line", (amber - line - 60f).let { it > -3f && it < 3f })
+        assertTrue("settled", dropped.same(at(1000)))
+    }
+
+    @Test fun unison_bump_once() {
+        sync(together(0.1f, 0.5f, 0.9f))
+        val rest = primaryThirds(at(600))
+        change { syncPulse = 1 } // 16 ms
+        at(160) // 176 ms
+        val frames = (0..4).map { primaryThirds(at(16)) }
+        val peak = frames.indices.maxBy { frames[it][0] }
+        for (dot in 0..2) {
+            assertEquals("dot $dot peaks in the same frame", peak, frames.indices.maxBy { frames[it][dot] })
+            val ratio = frames[peak][dot].toFloat() / rest[dot]
+            assertTrue("dot $dot at about 1.3: $ratio", ratio in 1.55f..1.8f)
+        }
+        val end = at(420)
+        assertEquals("1 at 420 ms", rest, primaryThirds(end))
+        assertTrue("still for 3 s", end.same(at(3000)))
+    }
+
+    @Test fun waiting_dots_breathe_only_while_waiting() {
+        sync(listOf(SfSyncDot("a", "A", 0.2f, SfSyncDotState.Waiting), SfSyncDot("b", "B", 0.6f, SfSyncDotState.Waiting)))
+        assertFalse("breathing", at(16).same(at(1400)))
+        change { syncDots = together(0.2f, 0.6f) }
+        at(600)
+        assertTrue("still once together", at(16).same(at(1400)))
+    }
+
+    @Test fun no_motion_reduced() {
+        sync(listOf(SfSyncDot("0", "A", 0.18f, SfSyncDotState.Waiting), SfSyncDot("1", "B", 0.86f, SfSyncDotState.Waiting)), reduced = true)
+        assertTrue("no breathe", at(16).same(at(1400)))
+        change { syncDots = together(0.54f, 0.86f) }
+        val moved = at(16)
+        assertTrue("jumped, no slide", moved.same(at(1000)))
+        change { syncPulse = 1 }
+        assertTrue("no bump", moved.same(at(210)))
+        change { syncDots = together(0.54f) + SfSyncDot("1", "B", 0.86f, SfSyncDotState.Dropped) }
+        val dropped = at(16)
+        assertTrue("dropped at once", dropped.same(at(1000)))
+    }
+
+    private var count by mutableStateOf<Int?>(3)
+
+    @Test fun count_pops_on_change() {
+        count = 3
+        show { SfPlayButton(playing = false, onClick = {}, contentDescription = "Pause all", count = count, still = true) }
+        val three = at(600)
+        change { count = 2 }
+        val mid = at(200)
+        val two = at(400)
+        assertFalse("2 is not 3", three.same(two))
+        assertFalse("popping at 200 ms", mid.same(two))
+        assertTrue("settled", two.same(at(1000)))
+    }
+
+    @Test fun still_play_button_has_no_halo() {
+        show { SfPlayButton(playing = true, onClick = {}, contentDescription = "Pause all", still = true) }
+        val first = at(600)
+        assertTrue("no halo", first.same(at(1200)) && first.same(at(1200)))
+    }
 }
 
 private const val TAG = "motion"

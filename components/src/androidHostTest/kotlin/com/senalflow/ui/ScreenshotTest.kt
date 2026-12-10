@@ -194,6 +194,19 @@ class ScreenshotTest {
     @Test fun sfIcons_trip_download_light() = capture("sfIcons_trip_download_light") { SfTheme(false) { OnBackground { TripIconSample() } } }
     @Test fun sfIcons_trip_download_dark() = capture("sfIcons_trip_download_dark") { SfTheme(true) { OnBackground { TripIconSample() } } }
 
+    @Test fun sfSyncLine_waiting_light() = capture("sfSyncLine_waiting_light") { SfTheme(false) { OnBackground { SyncSample(SYNC_WAITING) } } }
+    @Test fun sfSyncLine_waiting_dark() = capture("sfSyncLine_waiting_dark") { SfTheme(true) { OnBackground { SyncSample(SYNC_WAITING) } } }
+    @Test fun sfSyncLine_together_light() = capture("sfSyncLine_together_light") { SfTheme(false) { OnBackground { SyncSample(SYNC_TOGETHER) } } }
+    @Test fun sfSyncLine_together_dark() = capture("sfSyncLine_together_dark") { SfTheme(true) { OnBackground { SyncSample(SYNC_TOGETHER) } } }
+    @Test fun sfSyncLine_dropped_light() = capture("sfSyncLine_dropped_light") { SfTheme(false) { OnBackground { SyncSample(SYNC_DROPPED) } } }
+    @Test fun sfSyncLine_dropped_dark() = capture("sfSyncLine_dropped_dark") { SfTheme(true) { OnBackground { SyncSample(SYNC_DROPPED) } } }
+    @Test fun sfSyncLine_needsTap_light() = capture("sfSyncLine_needsTap_light") { SfTheme(false) { OnBackground { SyncSample(SYNC_NEEDS_TAP) } } }
+    @Test fun sfSyncLine_needsTap_dark() = capture("sfSyncLine_needsTap_dark") { SfTheme(true) { OnBackground { SyncSample(SYNC_NEEDS_TAP) } } }
+    @Test fun sfPlayButton_count_light() = capture("sfPlayButton_count_light") { SfTheme(false) { OnBackground { CountSample() } } }
+    @Test fun sfPlayButton_count_dark() = capture("sfPlayButton_count_dark") { SfTheme(true) { OnBackground { CountSample() } } }
+    @Test fun sfIcons_sync_light() = capture("sfIcons_sync_light") { SfTheme(false) { OnBackground { SyncIconSample() } } }
+    @Test fun sfIcons_sync_dark() = capture("sfIcons_sync_dark") { SfTheme(true) { OnBackground { SyncIconSample() } } }
+
     // Still frames, so motion is reduced: a running loop would keep Robolectric's looper busy for ever. MotionTest captures motion.
     @Test fun sfSnackbar_light() = capture("sfSnackbar_light") { SfTheme(false) { OnBackground { SnackSample() } } }
     @Test fun sfSnackbar_dark() = capture("sfSnackbar_dark") { SfTheme(true) { OnBackground { SnackSample() } } }
@@ -215,6 +228,29 @@ private fun OnBackground(content: @Composable () -> Unit) =
     Surface(color = MaterialTheme.colorScheme.background) {
         Box(Modifier.padding(SfSpacing.m)) { content() }
     }
+
+private val SYNC_WAITING = listOf(
+    SfSyncDot("e", "E", 0.18f, SfSyncDotState.Waiting),
+    SfSyncDot("n", "N", 0.54f, SfSyncDotState.Waiting),
+    SfSyncDot("m", "M", 0.86f, SfSyncDotState.Waiting),
+)
+private val SYNC_TOGETHER = SYNC_WAITING.map { it.copy(position = 0.54f, state = SfSyncDotState.Together) }
+private val SYNC_DROPPED = SYNC_TOGETHER.take(2) + SfSyncDot("m", "M", 0.86f, SfSyncDotState.Dropped)
+private val SYNC_NEEDS_TAP = SYNC_TOGETHER.take(2) + SfSyncDot("m", "M", 0.02f, SfSyncDotState.NeedsTap)
+
+@Composable
+private fun SyncSample(dots: List<SfSyncDot>) = Box(Modifier.width(360.dp)) {
+    SfSyncLine(dots, listOf("Start", "Ethan 7:40", "End"), pulse = 0, stateDescription = "In sync")
+}
+
+@Composable
+private fun CountSample() = SfPlayButton(playing = false, onClick = {}, contentDescription = "Pause all", count = 2, still = true)
+
+@Composable
+private fun SyncIconSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+    SfIconImage(SfIcon.Sync, null, Modifier.size(48.dp))
+    SfIconImage(SfIcon.Sync, null)
+}
 
 @Composable
 private fun SnackSample() = Box(Modifier.width(360.dp)) { SfSnackbar("Moon Bakery deleted", "Undo", {}, {}, holdMillis = null) }
@@ -284,7 +320,8 @@ private fun IconSample() = Column(verticalArrangement = Arrangement.spacedBy(SfS
         SfIconButton(SfIcon.Settings, "Tablet settings", {})
         SfIcon.entries.take(5).forEach { SfIconImage(it, null) }
     }
-    Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) { SfIcon.entries.drop(5).forEach { SfIconImage(it, null) } }
+    // Icons added later have their own goldens, so this one stays as it was.
+    Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) { SfIcon.entries.drop(5).take(6).forEach { SfIconImage(it, null) } }
 }
 
 @Composable

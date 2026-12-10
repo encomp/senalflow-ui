@@ -53,6 +53,9 @@ import com.senalflow.ui.tokens.SfMotion
 import androidx.compose.animation.AnimatedContent
 import com.senalflow.ui.SfDownloadArrow
 import com.senalflow.ui.SfPlayButton
+import com.senalflow.ui.SfSyncDot
+import com.senalflow.ui.SfSyncDotState
+import com.senalflow.ui.SfSyncLine
 import com.senalflow.ui.SfCardTone
 import com.senalflow.ui.SfCrossfade
 import com.senalflow.ui.SfCheckRow
@@ -198,6 +201,20 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfButton("Remove one", { trips = (trips - 1).coerceAtLeast(0) }, variant = SfButtonVariant.Tonal)
             SfIconImage(SfIcon.Trip, null)
             SfIconImage(SfIcon.Download, null)
+        }
+        Text("SfSyncLine, a counting and still SfPlayButton, SfIcon.Sync", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        // Each tap moves on: waiting, lined up (the dots bump together), one dropped, one waiting for a tap.
+        var syncStep by remember { mutableStateOf(0) }
+        val syncDots = when (syncStep % 4) {
+            0 -> listOf(SfSyncDot("e", "E", 0.18f, SfSyncDotState.Waiting), SfSyncDot("n", "N", 0.54f, SfSyncDotState.Waiting), SfSyncDot("m", "M", 0.86f, SfSyncDotState.Waiting))
+            1 -> listOf("e" to "E", "n" to "N", "m" to "M").map { (k, l) -> SfSyncDot(k, l, 0.54f, SfSyncDotState.Together) }
+            2 -> listOf(SfSyncDot("e", "E", 0.54f, SfSyncDotState.Together), SfSyncDot("n", "N", 0.54f, SfSyncDotState.Together), SfSyncDot("m", "M", 0.86f, SfSyncDotState.Dropped))
+            else -> listOf(SfSyncDot("e", "E", 0.54f, SfSyncDotState.Together), SfSyncDot("n", "N", 0.54f, SfSyncDotState.Together), SfSyncDot("m", "M", 0.02f, SfSyncDotState.NeedsTap))
+        }
+        SfSyncLine(syncDots, listOf("Start", "Ethan 7:40", "End"), pulse = syncStep, stateDescription = "Step ${syncStep % 4 + 1} of 4")
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+            SfButton("Line up", { syncStep++ }, variant = SfButtonVariant.Tonal, icon = SfIcon.Sync)
+            SfPlayButton(playing = false, onClick = { syncStep++ }, contentDescription = "Pause all", modifier = Modifier.size(120.dp), count = 3 - syncStep % 3, still = true)
         }
         Text("SfSkipButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {

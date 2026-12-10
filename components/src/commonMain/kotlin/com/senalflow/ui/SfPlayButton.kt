@@ -30,6 +30,12 @@ import kotlin.math.max
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.Stroke
 import com.senalflow.ui.tokens.SfMotion
+import com.senalflow.ui.tokens.SfTextSizes
+import androidx.compose.material3.Text
+import androidx.compose.runtime.key
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import com.senalflow.ui.tokens.SfSizes
 
 /**
@@ -41,6 +47,9 @@ import com.senalflow.ui.tokens.SfSizes
  * Paused, it breathes with its shadow ([SfMotion.breathe]); playing, two halo rings leave it ([SfMotion.halo]); the
  * icons swap with a fade and a quarter turn, and a press shrinks it. Disabled is the grey, faded look of the offline
  * frame, and still.
+ * [count], when not null, shows that number (the 3-2-1 before a shared start) in place of the icon; each new number pops
+ * in. The number is never read out: the button keeps [contentDescription]. [still] stops the breathe and the halos, for
+ * a screen whose one loop is somewhere else (J21).
  */
 @Composable
 public fun SfPlayButton(
@@ -50,12 +59,14 @@ public fun SfPlayButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     progress: Float? = null,
+    count: Int? = null,
+    still: Boolean = false,
 ) {
     val colors = MaterialTheme.colorScheme
     val motion = MaterialTheme.motionScheme
     val gate = rememberLoopGate()
-    val breathe = rememberLoop(SfMotion.breathe, rest = 0f, run = gate.running(enabled && !playing))
-    val halos = List(HALOS) { rememberLoop(SfMotion.halo(it), rest = 1f, run = gate.running(enabled && playing)) }
+    val breathe = rememberLoop(SfMotion.breathe, rest = 0f, run = gate.running(enabled && !playing && !still))
+    val halos = List(HALOS) { rememberLoop(SfMotion.halo(it), rest = 1f, run = gate.running(enabled && playing && !still)) }
     val shown by animateFloatAsState(if (playing) 1f else 0f, motion.defaultEffectsSpec(), label = "icon")
     val turn by animateFloatAsState(if (playing) 1f else 0f, motion.defaultSpatialSpec(), label = "turn")
     val interaction = remember { MutableInteractionSource() }
@@ -117,10 +128,26 @@ public fun SfPlayButton(
             contentColor = colors.onTertiaryContainer,
             interactionSource = interaction,
         ) {
-            Box(contentAlignment = Alignment.Center) {
-                // Only the icon for the current state is read out; the other is fading away.
-                PlayIcon(SfIcon.Play, if (playing) null else contentDescription, visible = { 1 - shown }, turn = { turn })
-                PlayIcon(SfIcon.Pause, if (playing) contentDescription else null, visible = { shown }, turn = { 1 - turn })
+            if (count != null) {
+                Box(Modifier.semantics { this.contentDescription = contentDescription }, contentAlignment = Alignment.Center) {
+                    // A new node per number, so each one pops in; spec 7: the count is never read.
+                    key(count) {
+                        Text(
+                            count.toString(),
+                            Modifier.sfEnter(kind = SfEnter.Pop).clearAndSetSemantics {},
+                            color = colors.onTertiary,
+                            fontSize = SfTextSizes.playCount,
+                            lineHeight = SfTextSizes.playCount,
+                            fontWeight = FontWeight.ExtraBold,
+                        )
+                    }
+                }
+            } else {
+                Box(contentAlignment = Alignment.Center) {
+                    // Only the icon for the current state is read out; the other is fading away.
+                    PlayIcon(SfIcon.Play, if (playing) null else contentDescription, visible = { 1 - shown }, turn = { turn })
+                    PlayIcon(SfIcon.Pause, if (playing) contentDescription else null, visible = { shown }, turn = { 1 - turn })
+                }
             }
         }
     }

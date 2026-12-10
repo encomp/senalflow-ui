@@ -173,6 +173,27 @@ class SemanticsTest {
         val card = compose.onNodeWithTag("card", useUnmergedTree = true).fetchSemanticsNode()
         assertEquals(LiveRegionMode.Polite, card.config.getOrNull(SemanticsProperties.LiveRegion))
     }
+
+    @Test fun sync_line_state_description_dots_cleared() {
+        set {
+            SfSyncLine(
+                listOf(SfSyncDot("e", "E", 0.18f, SfSyncDotState.Waiting), SfSyncDot("n", "N", 0.54f, SfSyncDotState.Dropped)),
+                listOf("Start", "End"), pulse = 0, stateDescription = "Lining up", modifier = Modifier.testTag("sync").width(300.dp),
+            )
+        }
+        val card = compose.onNodeWithTag("sync", useUnmergedTree = true).fetchSemanticsNode()
+        assertEquals("Lining up", card.config.getOrNull(SemanticsProperties.StateDescription))
+        // What TalkBack walks (the merged tree): only the labels speak; the dots' letters and the track are cleared.
+        val read = compose.onNodeWithTag("sync").fetchSemanticsNode().descendants()
+        assertEquals(listOf("Start", "End"), read.flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty().map { t -> t.text } })
+        assertTrue(read.none { it.config.getOrNull(SemanticsProperties.ContentDescription) != null })
+    }
+
+    @Test fun play_button_count_not_read() {
+        set { SfPlayButton(playing = false, onClick = {}, contentDescription = "Pause all", count = 2, still = true) }
+        assertTrue("no node reads 2", nodes(hasText("2")).isEmpty())
+        assertEquals(1, nodes(SemanticsMatcher("says Pause all") { it.config.getOrNull(SemanticsProperties.ContentDescription) == listOf("Pause all") }).size)
+    }
 }
 
 private val TEST_ONLY = setOf("Shape", "BackgroundColor", "TestTag")
