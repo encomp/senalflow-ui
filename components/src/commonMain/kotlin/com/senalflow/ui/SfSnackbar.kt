@@ -69,7 +69,8 @@ public fun Long.sfRecommendedHold(): Long? {
  * wide, rising 24 dp and fading in over [SfMotion.STATE_CHANGE_MILLIS]. Place it at the bottom of the content, above
  * the nav bar; it pads the system navigation bar and the keyboard itself. After [holdMillis] (use
  * [sfRecommendedHold]) it calls [onTimeout]; null holds until the user acts. A swipe down also calls [onTimeout].
- * TalkBack reads the message once (polite live region) and offers the action and dismiss as actions on the bar.
+ * TalkBack reads the message once (polite live region); the message offers the action and "Dismiss" as custom actions,
+ * and the action stays a button of its own.
  */
 @Composable
 public fun SfSnackbar(message: String, actionLabel: String, onAction: () -> Unit, onTimeout: () -> Unit, holdMillis: Long?, modifier: Modifier = Modifier) {
@@ -110,16 +111,21 @@ public fun SfSnackbar(message: String, actionLabel: String, onAction: () -> Unit
                     onDragStopped = { if (dragged > dismissPx) timeout() else dragged = 0f },
                 )
                 .background(colors.inverseSurface, RoundedCornerShape(SNACK_CORNER))
-                .semantics {
-                    customActions = listOf(CustomAccessibilityAction(actionLabel) { action(); true })
-                    dismiss { timeout(); true }
-                }
                 .padding(start = SfSpacing.m, end = SfSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 message,
-                Modifier.weight(1f).padding(vertical = SNACK_PAD_V).semantics { liveRegion = LiveRegionMode.Polite },
+                Modifier.weight(1f).padding(vertical = SNACK_PAD_V).semantics {
+                    // The message is what TalkBack focuses, so the action and dismiss live here; with touch
+                    // exploration the hold is null, and this is the only way to dismiss.
+                    liveRegion = LiveRegionMode.Polite
+                    customActions = listOf(
+                        CustomAccessibilityAction(actionLabel) { action(); true },
+                        CustomAccessibilityAction(DISMISS_LABEL) { timeout(); true },
+                    )
+                    dismiss { timeout(); true }
+                },
                 color = colors.inverseOnSurface,
                 style = MaterialTheme.typography.bodyMedium,
             )
@@ -135,3 +141,4 @@ private val SNACK_MAX_WIDTH = 560.dp
 private val SNACK_CORNER = 12.dp
 private val SNACK_PAD_V = 12.dp
 private val SNACK_RISE = 24.dp
+private const val DISMISS_LABEL = "Dismiss"

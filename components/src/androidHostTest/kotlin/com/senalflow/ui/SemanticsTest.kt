@@ -23,6 +23,9 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import com.senalflow.ui.tokens.SfMotion
 import org.junit.Assert.assertEquals
@@ -112,18 +115,22 @@ class SemanticsTest {
         var undone = 0
         var dismissed = 0
         set { SfSnackbar("Moon Bakery deleted", "Undo", { undone++ }, { dismissed++ }, holdMillis = null) }
-        val message = compose.onNodeWithText("Moon Bakery deleted", useUnmergedTree = true).fetchSemanticsNode()
+        // The merged tree is what TalkBack walks: the message is a focus stop of its own and carries both actions.
+        val message = compose.onNodeWithText("Moon Bakery deleted").fetchSemanticsNode()
         assertEquals(LiveRegionMode.Polite, message.config.getOrNull(SemanticsProperties.LiveRegion))
-        val button = compose.onNodeWithText("Undo", useUnmergedTree = true).fetchSemanticsNode().let { generateSequence(it) { n -> n.parent } }
-            .first { it.config.getOrNull(SemanticsProperties.Role) != null }
-        assertEquals(Role.Button, button.config[SemanticsProperties.Role])
-        val bar = nodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions)).single()
-        val undo = bar.config[SemanticsActions.CustomActions].single()
-        assertEquals("Undo", undo.label)
-        compose.runOnUiThread { undo.action() }
+        val actions = message.config[SemanticsActions.CustomActions]
+        assertEquals(listOf("Undo", "Dismiss"), actions.map { it.label })
+        compose.runOnUiThread { actions[0].action() }
         assertEquals(1, undone)
-        compose.runOnUiThread { bar.config[SemanticsActions.Dismiss].action!!() }
+        compose.runOnUiThread { actions[1].action() }
         assertEquals(1, dismissed)
+        compose.runOnUiThread { message.config[SemanticsActions.Dismiss].action!!() }
+        assertEquals(2, dismissed)
+        // The visible Undo stays a button of its own.
+        val button = compose.onNode(hasText("Undo") and hasClickAction()).fetchSemanticsNode()
+        assertEquals(Role.Button, button.config.getOrNull(SemanticsProperties.Role))
+        compose.onNode(hasText("Undo") and hasClickAction()).performClick()
+        assertEquals(2, undone)
     }
 
     @Test fun link_badge_state_description() {
