@@ -14,6 +14,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import com.senalflow.ui.tokens.SfMotion
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -22,7 +25,7 @@ import com.senalflow.ui.tokens.SfCodeFieldStyle
 import com.senalflow.ui.tokens.SfSizes
 
 /**
- * Outlined text field; a non-null [error] turns it red and shows the message under it.
+ * Outlined text field; a non-null [error] turns it red and shows the message under it, in a polite live region.
  * [mono] is for typing a code: JetBrains Mono, a taller field, capitals and no autocorrect.
  * A new [error] shakes its message once (AgentSetup board st-shake); one already there when first shown does not, and with [shake] false none does.
  */
@@ -48,7 +51,10 @@ public fun SfTextField(
         label = { Text(label) },
         placeholder = placeholder?.let { { Text(it, style = textStyle) } },
         isError = error != null,
-        supportingText = error?.let { { Text(it, Modifier.graphicsLayer { translationX = shakeOffset.value * density }) } },
+        // Spec 7: an error that appears is spoken once, politely (a failed save or rename).
+        supportingText = error?.let {
+            { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }.graphicsLayer { translationX = shakeOffset.value * density }) }
+        },
         singleLine = singleLine,
         keyboardOptions = if (mono) {
             KeyboardOptions(KeyboardCapitalization.Characters, autoCorrectEnabled = false, keyboardType = KeyboardType.Ascii)

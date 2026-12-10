@@ -154,6 +154,16 @@ class SemanticsTest {
         assertEquals(listOf(null, "2 of 3 tablets ready"), tabs.map { it.config.getOrNull(SemanticsProperties.StateDescription) })
     }
 
+    // Spec 7: a failed save or rename is spoken once, politely, when its message appears under the field.
+    @Test fun text_field_error_live_region() {
+        var error by mutableStateOf<String?>(null)
+        set { SfTextField("Moon", {}, "Name", error = error) }
+        error = "That name is too long"
+        compose.waitForIdle()
+        val text = compose.onNodeWithText("That name is too long", useUnmergedTree = true).fetchSemanticsNode()
+        assertEquals(LiveRegionMode.Polite, generateSequence(text) { it.parent }.firstNotNullOfOrNull { it.config.getOrNull(SemanticsProperties.LiveRegion) })
+    }
+
     @Test fun warning_card_live_region() {
         set {
             SfCard(Modifier.testTag("card").size(300.dp, 100.dp), tone = SfCardTone.Warning, liveRegion = LiveRegionMode.Polite) {
