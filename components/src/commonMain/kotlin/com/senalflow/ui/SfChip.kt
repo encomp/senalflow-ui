@@ -14,10 +14,10 @@ import com.senalflow.ui.tokens.SfSpacing
 
 /**
  * A small status pill. [online] null shows no dot; true a filled dot on the primary container;
- * false a hollow dot on a grey pill.
+ * false a hollow dot on a grey pill. [live] false keeps the online dot still (a screen keeps one loop).
  */
 @Composable
-public fun SfChip(text: String, modifier: Modifier = Modifier, online: Boolean? = null) {
+public fun SfChip(text: String, modifier: Modifier = Modifier, online: Boolean? = null, live: Boolean = true) {
     val colors = MaterialTheme.colorScheme
     val off = online == false
     Surface(
@@ -32,7 +32,7 @@ public fun SfChip(text: String, modifier: Modifier = Modifier, online: Boolean? 
             horizontalArrangement = Arrangement.spacedBy(SfSpacing.s),
         ) {
             // The text says the state, so the dot is decorative.
-            if (online != null) SfStatusDot(online, contentDescription = "")
+            if (online != null) SfStatusDot(online, contentDescription = "", live = live && online)
             Text(text, style = MaterialTheme.typography.labelMedium)
         }
     }

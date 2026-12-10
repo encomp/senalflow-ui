@@ -52,7 +52,7 @@ public final class com/senalflow/ui/SfCheckRowKt {
 }
 
 public final class com/senalflow/ui/SfChipKt {
-	public static final fun SfChip (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/Boolean;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SfChip (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/Boolean;ZLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfControlsPlaceholderKt {
