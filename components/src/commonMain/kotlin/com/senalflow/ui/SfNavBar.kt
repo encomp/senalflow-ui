@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -40,7 +41,7 @@ public class SfNavItem(public val label: String, public val icon: SfIcon)
 /**
  * The main navigation (Main and ShowsWide boards): a bottom bar when [rail] is false, a 96 dp column at the start
  * edge when true. [selected] is the index of the current item; its icon sits on a pill that crossfades in and its
- * label turns bold. Each item is a tab for TalkBack.
+ * label turns bold. Each item is a tab in one selectable group for TalkBack ("tab 1 of 2").
  * The bar pads only the system insets on the sides it touches (navigation bar at the bottom; the rail also pads the
  * start edge and the top and bottom), so the caller must not pad those again.
  */
@@ -54,7 +55,8 @@ public fun SfNavBar(items: List<SfNavItem>, selected: Int, onSelect: (Int) -> Un
                     .width(SfSizes.navRailWidth)
                     .fillMaxHeight()
                     .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Start + WindowInsetsSides.Vertical))
-                    .padding(top = SfSpacing.l),
+                    .padding(top = SfSpacing.l)
+                    .selectableGroup(),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(SfSizes.navRailGap),
             ) {
@@ -65,7 +67,8 @@ public fun SfNavBar(items: List<SfNavItem>, selected: Int, onSelect: (Int) -> Un
                 Modifier
                     .fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
-                    .padding(horizontal = SfSpacing.s),
+                    .padding(horizontal = SfSpacing.s)
+                    .selectableGroup(),
             ) {
                 items.forEachIndexed { i, item -> NavItem(item, i == selected, { onSelect(i) }, Modifier.weight(1f)) }
             }

@@ -37,6 +37,10 @@ class SfNavBarSemanticsTest {
             assertEquals(listOf(false, true), nodes.map { it.config.getOrNull(SemanticsProperties.Selected) })
             tabs[0].performClick()
             assertEquals(0, picked)
+            // One group, so TalkBack says "tab 1 of 2".
+            val groups = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.SelectableGroup)).fetchSemanticsNodes()
+            assertEquals(1, groups.size)
+            assertEquals(2, groups.single().children.count { it.config.getOrNull(SemanticsProperties.Role) == Role.Tab })
         }
     }
 }
