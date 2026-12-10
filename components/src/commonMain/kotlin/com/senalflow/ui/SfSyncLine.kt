@@ -42,8 +42,8 @@ import kotlin.math.roundToInt
 
 /**
  * Where a tablet stands in a shared start: [Waiting] to open (grey, breathing), [Ready] and [Together] lined up (teal),
- * [NeedsTap] waiting for a tap on the tablet (amber, at the line's left end, with a halo), [Dropped] out (amber, below
- * the line).
+ * [NeedsTap] waiting for a tap on the tablet (amber, off the line below its position, with a halo), [Dropped] out
+ * (amber, below the line).
  */
 public enum class SfSyncDotState { Waiting, Ready, Together, NeedsTap, Dropped }
 
@@ -53,7 +53,7 @@ public data class SfSyncDot(val key: String, val letter: String, val position: F
 /**
  * The Together board's central object: a card with a track and one lettered dot per tablet, and [labels] spaced apart
  * under it. Dots slide to a new position over [SfMotion.MORPH_MILLIS] and change colour over
- * [SfMotion.STATE_CHANGE_LONG_MILLIS]; a dropped dot also moves down off the line. While any dot is waiting, the
+ * [SfMotion.STATE_CHANGE_LONG_MILLIS]; a dropped dot, or one that needs a tap, also moves down off the line. While any dot is waiting, the
  * waiting dots breathe; otherwise a dot that needs a tap has a halo. That is the one loop. Each change of [pulse] after
  * the first composition bumps every [SfSyncDotState.Together] dot at the same moment. Reduced motion: no slide, breathe,
  * halo or bump. Screen readers hear [stateDescription] on the card and the labels; the dots and track are cleared.
@@ -70,7 +70,7 @@ public fun SfSyncLine(dots: List<SfSyncDot>, labels: List<String>, pulse: Int, s
         modifier.then(gate.modifier).fillMaxWidth()
             .background(colors.surface, RoundedCornerShape(SfSizes.syncCorner))
             .padding(start = SfSizes.syncPadSide, top = SfSizes.syncPadTop, end = SfSizes.syncPadSide, bottom = SfSizes.syncPadBottom)
-            .semantics { this.stateDescription = stateDescription },
+            .semantics(mergeDescendants = true) { this.stateDescription = stateDescription },
     ) {
         // Room under the line for a dropped dot.
         BoxWithConstraints(Modifier.fillMaxWidth().height(SfSizes.syncDot + SfSizes.syncDrop)) {
@@ -95,8 +95,9 @@ private fun SyncDot(dot: SfSyncDot, travel: Dp, pulse: Int, breathe: State<Float
     fun <T> spec(millis: Int): AnimationSpec<T> = if (reduced) snap() else tween(millis, easing = SfMotion.easing)
     val state = dot.state
     val amber = state == SfSyncDotState.Dropped || state == SfSyncDotState.NeedsTap
-    val x by animateFloatAsState(if (state == SfSyncDotState.NeedsTap) NEEDS_TAP_AT else dot.position.coerceIn(0f, 1f), spec(SfMotion.MORPH_MILLIS))
-    val down by animateFloatAsState(if (state == SfSyncDotState.Dropped) 1f else 0f, spec(SfMotion.STATE_CHANGE_LONG_MILLIS))
+    val x by animateFloatAsState(dot.position.coerceIn(0f, 1f), spec(SfMotion.MORPH_MILLIS))
+    // Spec 7: a dot that needs a tap waits off the line too, in the dropped dot's room.
+    val down by animateFloatAsState(if (amber) 1f else 0f, spec(SfMotion.STATE_CHANGE_LONG_MILLIS))
     val fill by animateColorAsState(
         when (state) {
             SfSyncDotState.Waiting -> colors.onSurfaceVariant
@@ -142,6 +143,4 @@ private fun SyncDot(dot: SfSyncDot, travel: Dp, pulse: Int, breathe: State<Float
     }
 }
 
-// The Together board: a dot waiting for a tap sits at 2 % of the line.
-private const val NEEDS_TAP_AT = 0.02f
 private const val BREATHE_SCALE = 1.05f

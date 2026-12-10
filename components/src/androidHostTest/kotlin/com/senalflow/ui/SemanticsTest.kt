@@ -181,12 +181,12 @@ class SemanticsTest {
                 listOf("Start", "End"), pulse = 0, stateDescription = "Lining up", modifier = Modifier.testTag("sync").width(300.dp),
             )
         }
-        val card = compose.onNodeWithTag("sync", useUnmergedTree = true).fetchSemanticsNode()
+        // What TalkBack focuses: one merged card that says its state and the labels; the dots' letters are cleared.
+        val card = compose.onNodeWithTag("sync").fetchSemanticsNode()
         assertEquals("Lining up", card.config.getOrNull(SemanticsProperties.StateDescription))
-        // What TalkBack walks (the merged tree): only the labels speak; the dots' letters and the track are cleared.
-        val read = compose.onNodeWithTag("sync").fetchSemanticsNode().descendants()
-        assertEquals(listOf("Start", "End"), read.flatMap { it.config.getOrNull(SemanticsProperties.Text).orEmpty().map { t -> t.text } })
-        assertTrue(read.none { it.config.getOrNull(SemanticsProperties.ContentDescription) != null })
+        assertEquals(listOf("Start", "End"), card.config.getOrNull(SemanticsProperties.Text)?.map { it.text })
+        assertNull(card.config.getOrNull(SemanticsProperties.ContentDescription))
+        assertTrue("nothing else to focus inside", card.children.isEmpty())
     }
 
     @Test fun play_button_count_not_read() {

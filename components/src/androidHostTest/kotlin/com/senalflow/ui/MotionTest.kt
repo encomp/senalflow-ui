@@ -1049,8 +1049,25 @@ class MotionTest {
 
     @Test fun still_play_button_has_no_halo() {
         show { SfPlayButton(playing = true, onClick = {}, contentDescription = "Pause all", still = true) }
-        val first = at(600)
-        assertTrue("no halo", first.same(at(1200)) && first.same(at(1200)))
+        // A quarter halo cycle apart, so a running halo shows as a change between any two of these.
+        val frames = listOf(at(600), at(600), at(600), at(600))
+        assertTrue("no halo", frames.all { it.same(frames[0]) })
+    }
+
+    private fun needsTap(reduced: Boolean) =
+        sync(together(0.5f, 0.8f) + SfSyncDot("2", "C", 0.02f, SfSyncDotState.NeedsTap), reduced)
+
+    @Test fun needs_tap_halo_loops() {
+        needsTap(reduced = false)
+        val a = at(600)
+        val b = at(600, "sync_needs_tap_halo_1200ms")
+        assertFalse("halo moving", a.same(b))
+    }
+
+    @Test fun needs_tap_halo_stops_reduced() {
+        needsTap(reduced = true)
+        val a = at(600)
+        assertTrue("no halo", a.same(at(600)) && a.same(at(1200)))
     }
 }
 
