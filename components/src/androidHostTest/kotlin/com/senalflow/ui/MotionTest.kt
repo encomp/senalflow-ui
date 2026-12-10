@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
@@ -487,6 +488,137 @@ class MotionTest {
         navWithBadge(3, reduced = true)
         change { badgeState = 4 }
         assertTrue("jumps, no bump", at(16).same(at(210)))
+    }
+
+    private var routeProgress by mutableStateOf(0.3f)
+    private var routeReady by mutableStateOf(false)
+
+    private fun route(reduced: Boolean = false, ready: Boolean = false, progress: Float = 0.3f) {
+        routeProgress = progress
+        routeReady = ready
+        show(reduced) { Box(Modifier.width(250.dp)) { SfRouteLine(routeProgress, routeReady) } }
+    }
+
+    private fun primaryCount(img: ImageBitmap): Int {
+        val m = img.toPixelMap()
+        var n = 0
+        for (y in 0 until img.height) for (x in 0 until img.width) if (m[x, y] == Color(0xFF00696B)) n++
+        return n
+    }
+
+    @Test fun route_line_morphs_over_morph_millis() {
+        route()
+        at(100)
+        change { routeProgress = 0.7f } // 16 ms
+        val mid = at(584) // 600 ms
+        val end = at(116) // 716 ms
+        assertFalse("not there at 600 ms", mid.same(end))
+        assertTrue("there at 700 ms", end.same(at(1000)))
+    }
+
+    @Test fun route_line_jumps_under_reduced_motion() {
+        route(reduced = true)
+        val before = at(100)
+        change { routeProgress = 0.7f }
+        val after = at(16)
+        assertFalse("changed", before.same(after))
+        assertTrue("already there", after.same(at(1000)))
+    }
+
+    @Test fun pin_bumps_once_when_ready() {
+        route(progress = 0.3f)
+        at(100)
+        change { routeReady = true }
+        at(584) // 700 ms in: the line is about to arrive
+        val series = (0..80).map { inkRight(at(16)) }
+        val settled = series.last()
+        // The pin (outer radius 8.5 dp) grows to 1.3 once, then is back; 3 px a dp.
+        assertTrue("pin grew: ${series.max()} vs $settled", series.max() - settled >= 6)
+        assertTrue("once: back to rest and stays", series.takeLast(20).all { it == settled })
+    }
+
+    private var arrowDone by mutableStateOf(false)
+
+    private fun arrow(reduced: Boolean = false, done: Boolean = false, offScreen: Boolean = false) {
+        arrowDone = done
+        show(reduced) {
+            Box(Modifier.size(100.dp)) { SfDownloadArrow(arrowDone, if (offScreen) Modifier.offset(x = 5000.dp) else Modifier) }
+        }
+    }
+
+    @Test fun arrow_bobs_only_while_waiting() {
+        arrow()
+        val rest = at(0)
+        at(2300)
+        assertFalse("moves while waiting", rest.same(at(100)))
+    }
+
+    @Test fun arrow_still_when_done() {
+        arrow(done = true)
+        at(1000)
+        assertTrue(at(0).same(at(3000)))
+    }
+
+    @Test fun arrow_still_under_reduced_motion() {
+        arrow(reduced = true)
+        val rest = at(0)
+        assertTrue("still under reduced motion", rest.same(at(3000)))
+    }
+
+    @Test fun arrow_still_off_screen() {
+        arrow(offScreen = true)
+        val off = at(0)
+        assertTrue("still off screen", off.same(at(3000)))
+    }
+
+    @Test fun arrow_done_morph_over_morph_millis() {
+        arrow()
+        at(100)
+        change { arrowDone = true }
+        val mid = at(334) // 350 ms
+        val end = at(366) // 716 ms
+        assertFalse("not done at 350 ms", mid.same(end))
+        assertTrue("done at 700 ms", end.same(at(1000)))
+    }
+
+    private var badgeKind by mutableStateOf(SfBadgeKind.CanPlay)
+
+    private fun badge(start: SfBadgeKind, reduced: Boolean = false) {
+        badgeKind = start
+        show(reduced) { Box(Modifier.size(60.dp), contentAlignment = androidx.compose.ui.Alignment.Center) { SfTabletBadge("E", badgeKind, "Ethan") } }
+    }
+
+    private fun inkRight(img: ImageBitmap): Int {
+        val m = img.toPixelMap()
+        val bg = m[0, 0]
+        for (x in img.width - 1 downTo 0) for (y in 0 until img.height) if (m[x, y] != bg) return x
+        return -1
+    }
+
+    private fun inkWidth(img: ImageBitmap): Int {
+        val m = img.toPixelMap()
+        val bg = m[0, 0]
+        var lo = img.width
+        var hi = -1
+        for (y in 0 until img.height) for (x in 0 until img.width) if (m[x, y] != bg) { lo = minOf(lo, x); hi = maxOf(hi, x) }
+        return hi - lo + 1
+    }
+
+    @Test fun badge_fills_and_bumps_on_downloaded() {
+        badge(SfBadgeKind.CanPlay)
+        val rest = inkWidth(at(100))
+        change { badgeKind = SfBadgeKind.Downloaded }
+        at(160)
+        val peak = (0..3).maxOf { inkWidth(at(16)) }
+        assertTrue("1.3 at about 210 ms: $peak of $rest", peak.toFloat() / rest in 1.25f..1.33f)
+        val end = at(250) // 420 ms: filled
+        assertTrue("1 at 420 ms", inkWidth(end) == rest)
+        assertTrue("filled", end.same(at(1000)))
+    }
+
+    @Test fun badge_still_on_first_composition() {
+        badge(SfBadgeKind.Downloaded)
+        assertTrue(at(16).same(at(1000)))
     }
 
     private fun progressSpec(reduced: Boolean): AnimationSpec<Float> {

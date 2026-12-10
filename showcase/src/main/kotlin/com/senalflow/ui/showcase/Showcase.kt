@@ -42,6 +42,8 @@ import com.senalflow.ui.SfSuccessBurst
 import com.senalflow.ui.SfScanFrame
 import com.senalflow.ui.SfCountdownRing
 import com.senalflow.ui.SfLinkLine
+import com.senalflow.ui.SfRouteLine
+import com.senalflow.ui.SfDownloadArrow
 import com.senalflow.ui.SfPlayButton
 import com.senalflow.ui.SfCardTone
 import com.senalflow.ui.SfCrossfade
@@ -154,6 +156,8 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfTabletBadge("E", SfBadgeKind.CanPlay, "Ethan: can play")
             SfTabletBadge("N", SfBadgeKind.Missing, "Nate: Netflix isn't on this tablet")
             SfTabletBadge("M", SfBadgeKind.Unknown, "Mia: not checked yet")
+            SfTabletBadge("S", SfBadgeKind.Downloaded, "Spare: downloaded")
+            SfTabletBadge("L", SfBadgeKind.Check, "Leo: check the download")
             SfIconImage(SfIcon.Shows, null)
             SfIconImage(SfIcon.More, null)
         }
@@ -220,6 +224,15 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfCountdownRing(0.9f)
             SfScanFrame { Box(Modifier.size(64.dp).background(colors.onBackground)) }
             Box(Modifier.padding(SfSpacing.l)) { SfSuccessBurst() }
+        }
+        Text("SfRouteLine and SfDownloadArrow", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        var routeReady by remember { mutableStateOf(false) }
+        var routeProgress by remember { mutableStateOf(0.4f) }
+        SfRouteLine(routeProgress, routeReady, Modifier.fillMaxWidth())
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+            SfDownloadArrow(done = routeReady)
+            SfButton("Next step", { routeProgress = if (routeProgress >= 0.8f) 0.2f else routeProgress + 0.2f }, variant = SfButtonVariant.Tonal)
+            SfButton(if (routeReady) "Not ready" else "Ready", { routeReady = !routeReady }, variant = SfButtonVariant.Tonal)
         }
         Text("SfScrollScreen", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfScrollScreen(Modifier.height(260.dp), bottom = { SfButton("Pair a tablet", {}, Modifier.fillMaxWidth()) }) {

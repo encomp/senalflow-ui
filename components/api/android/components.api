@@ -12,6 +12,8 @@ public final class com/senalflow/ui/ComposableSingletons$SfScrollScreenKt {
 
 public final class com/senalflow/ui/SfBadgeKind : java/lang/Enum {
 	public static final field CanPlay Lcom/senalflow/ui/SfBadgeKind;
+	public static final field Check Lcom/senalflow/ui/SfBadgeKind;
+	public static final field Downloaded Lcom/senalflow/ui/SfBadgeKind;
 	public static final field Missing Lcom/senalflow/ui/SfBadgeKind;
 	public static final field Unknown Lcom/senalflow/ui/SfBadgeKind;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
@@ -68,6 +70,10 @@ public final class com/senalflow/ui/SfCrossfadeKt {
 public final class com/senalflow/ui/SfDialogKt {
 	public static final fun SfDialog (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function0;ZLandroidx/compose/runtime/Composer;II)V
 	public static final fun SfDialog (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/senalflow/ui/SfDownloadArrowKt {
+	public static final fun SfDownloadArrow (ZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfDrawnCheckKt {
@@ -160,6 +166,10 @@ public final class com/senalflow/ui/SfNavItem {
 
 public final class com/senalflow/ui/SfPlayButtonKt {
 	public static final fun SfPlayButton (ZLkotlin/jvm/functions/Function0;Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLjava/lang/Float;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/senalflow/ui/SfRouteLineKt {
+	public static final fun SfRouteLine (FZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfScanFrameKt {

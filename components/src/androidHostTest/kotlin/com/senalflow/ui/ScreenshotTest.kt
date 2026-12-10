@@ -139,6 +139,14 @@ class ScreenshotTest {
 
     @Test fun sfTabletBadge_kinds_light() = capture("sfTabletBadge_kinds_light") { SfTheme(false) { OnBackground { BadgeSample() } } }
     @Test fun sfTabletBadge_kinds_dark() = capture("sfTabletBadge_kinds_dark") { SfTheme(true) { OnBackground { BadgeSample() } } }
+    @Test fun sfRouteLine_waiting_light() = capture("sfRouteLine_waiting_light") { SfTheme(false) { OnBackground { RouteSample(false) } } }
+    @Test fun sfRouteLine_waiting_dark() = capture("sfRouteLine_waiting_dark") { SfTheme(true) { OnBackground { RouteSample(false) } } }
+    @Test fun sfRouteLine_ready_light() = capture("sfRouteLine_ready_light") { SfTheme(false) { OnBackground { RouteSample(true) } } }
+    @Test fun sfRouteLine_ready_dark() = capture("sfRouteLine_ready_dark") { SfTheme(true) { OnBackground { RouteSample(true) } } }
+    @Test fun sfDownloadArrow_waiting_light() = capture("sfDownloadArrow_waiting_light") { SfTheme(false) { OnBackground { SfDownloadArrow(false) } } }
+    @Test fun sfDownloadArrow_waiting_dark() = capture("sfDownloadArrow_waiting_dark") { SfTheme(true) { OnBackground { SfDownloadArrow(false) } } }
+    @Test fun sfDownloadArrow_done_light() = capture("sfDownloadArrow_done_light") { SfTheme(false) { OnBackground { SfDownloadArrow(true) } } }
+    @Test fun sfDownloadArrow_done_dark() = capture("sfDownloadArrow_done_dark") { SfTheme(true) { OnBackground { SfDownloadArrow(true) } } }
     @Test fun sfTitleTile_light() = capture("sfTitleTile_light") { SfTheme(false) { OnBackground { TitleTileSample() } } }
     @Test fun sfTitleTile_font200_light() = capture("sfTitleTile_font200_light") { SfTheme(false) { OnBackground { Scaled { TitleTileSample() } } } }
     @Test fun sfTitleTile_dark() = capture("sfTitleTile_dark") { SfTheme(true) { OnBackground { TitleTileSample() } } }
@@ -399,7 +407,12 @@ private fun BadgeSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfS
     SfTabletBadge("E", SfBadgeKind.CanPlay, "Ethan: can play")
     SfTabletBadge("N", SfBadgeKind.Missing, "Nate: Netflix isn't on this tablet")
     SfTabletBadge("M", SfBadgeKind.Unknown, "Mia: not checked yet")
+    SfTabletBadge("S", SfBadgeKind.Downloaded, "Spare: downloaded")
+    SfTabletBadge("L", SfBadgeKind.Check, "Leo: check the download")
 }
+
+@Composable
+private fun RouteSample(ready: Boolean) = Box(Modifier.width(350.dp)) { SfRouteLine(0.7f, ready) }
 
 @Composable
 private fun TileBadges(): @Composable RowScope.() -> Unit = {

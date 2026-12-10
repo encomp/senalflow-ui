@@ -1,6 +1,15 @@
 package com.senalflow.ui
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.lerp
+import com.senalflow.ui.tokens.SfMotion
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -19,20 +28,39 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.senalflow.ui.tokens.SfSizes
 
-/** What a tablet badge says: the app is on that tablet, it is not, or nobody has checked yet. */
-public enum class SfBadgeKind { CanPlay, Missing, Unknown }
+/**
+ * What a tablet badge says: the app is on that tablet, it is not, nobody has checked yet, the show is downloaded there
+ * (filled), or the download needs a check (amber).
+ */
+public enum class SfBadgeKind { CanPlay, Missing, Unknown, Downloaded, Check }
 
 /**
  * A tablet's first letter in a circle (Main board): [SfBadgeKind.CanPlay] is outlined in the primary color,
- * [SfBadgeKind.Missing] is dashed, [SfBadgeKind.Unknown] is a quiet solid outline. [contentDescription] says the
+ * [SfBadgeKind.Missing] is dashed, [SfBadgeKind.Unknown] is a quiet solid outline, [SfBadgeKind.Downloaded] is filled
+ * primary, [SfBadgeKind.Check] is amber. [contentDescription] says the
  * same in words, such as "Ethan: can play".
  */
 @Composable
 public fun SfTabletBadge(letter: String, kind: SfBadgeKind, contentDescription: String, modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
+    val warning = LocalSfWarning.current
     val stroke = SfSizes.border
+    // st-fill: a badge that turns Downloaded fills in over ARRIVE_MILLIS and bumps; one that starts Downloaded is just filled.
+    val fill = remember { Animatable(if (kind == SfBadgeKind.Downloaded) 1f else 0f) }
+    val spec: AnimationSpec<Float> = if (LocalSfReducedMotion.current) snap() else tween(SfMotion.ARRIVE_MILLIS, easing = SfMotion.easing)
+    LaunchedEffect(kind) { if (kind == SfBadgeKind.Downloaded) fill.animateTo(1f, spec) else fill.snapTo(0f) }
+    val letterColor = when (kind) {
+        SfBadgeKind.CanPlay -> colors.primary
+        SfBadgeKind.Check -> warning.onContainer
+        else -> colors.onSurfaceVariant
+    }
+    // The letter's color before the fill, so it does not jump from a color the badge never had.
+    val before = remember { arrayOf(letterColor) }
+    if (kind != SfBadgeKind.Downloaded) before[0] = letterColor
     val ring = when (kind) {
         SfBadgeKind.CanPlay -> Modifier.border(stroke, colors.primary, CircleShape)
+        SfBadgeKind.Downloaded -> Modifier.border(stroke, colors.primary, CircleShape)
+        SfBadgeKind.Check -> Modifier.border(stroke, warning.onContainer, CircleShape)
         SfBadgeKind.Unknown -> Modifier.border(stroke, colors.outlineVariant, CircleShape)
         SfBadgeKind.Missing -> Modifier.drawBehind {
             val w = stroke.toPx()
@@ -45,7 +73,14 @@ public fun SfTabletBadge(letter: String, kind: SfBadgeKind, contentDescription: 
         }
     }
     Box(
-        modifier.size(SfSizes.tabletBadge).then(ring).clearAndSetSemantics { this.contentDescription = contentDescription },
+        modifier.sfBump(kind, enabled = kind == SfBadgeKind.Downloaded).size(SfSizes.tabletBadge)
+            .then(
+                when (kind) {
+                    SfBadgeKind.Downloaded -> Modifier.drawBehind { drawCircle(colors.primary, alpha = fill.value) }
+                    SfBadgeKind.Check -> Modifier.background(warning.container, CircleShape)
+                    else -> Modifier
+                },
+            ).then(ring).clearAndSetSemantics { this.contentDescription = contentDescription },
         contentAlignment = Alignment.Center,
     ) {
         // Letter in dp whatever the font scale, so the letter always fits the 24 dp circle.
@@ -53,7 +88,7 @@ public fun SfTabletBadge(letter: String, kind: SfBadgeKind, contentDescription: 
         val (letterSize, lineHeight) = with(LocalDensity.current) { SfSizes.tabletBadgeLetter.toSp() to base.lineHeight.value.dp.toSp() }
         Text(
             letter,
-            color = if (kind == SfBadgeKind.CanPlay) colors.primary else colors.onSurfaceVariant,
+            color = if (kind == SfBadgeKind.Downloaded) lerp(before[0], colors.onPrimary, fill.value) else letterColor,
             // Fixed size: the circle does not grow with the font setting.
             style = base.copy(fontSize = letterSize, lineHeight = lineHeight, fontWeight = FontWeight.ExtraBold),
         )
