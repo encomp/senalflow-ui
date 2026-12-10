@@ -232,18 +232,18 @@ class MotionTest {
 
     @Test fun success_burst_has_no_confetti() {
         show { Box(Modifier.padding(80.dp, 110.dp).testTag("b")) { SfSuccessBurst() } }
-        val frame = at(600).toPixelMap()
+        val frame = at(1000).toPixelMap()
         val root = compose.onNodeWithTag(TAG).fetchSemanticsNode().boundsInRoot
         val b = compose.onNodeWithTag("b").fetchSemanticsNode().boundsInRoot
         val c = androidx.compose.ui.geometry.Offset((b.center.x - root.left), (b.center.y - root.top))
-        // The ring at 600 ms is at most 2.8x the badge radius (+ its stroke); anything farther out would be confetti.
-        val limit = b.width / 2 * 2.8f + 6
+        // At 1000 ms the ring (900 ms) is gone and the old confetti was still in flight: only the badge may draw.
+        val limit = b.width / 2 + 4
         val bg = frame[0, 0]
         var far = 0
         for (x in 0 until frame.width) for (y in 0 until frame.height) {
             if (frame[x, y] != bg && kotlin.math.hypot(x - c.x, y - c.y) > limit) far++
         }
-        assertTrue("nothing outside the ring ($far px)", far == 0)
+        assertTrue("nothing outside the badge ($far px)", far == 0)
     }
 
     @Test fun success_burst_plays_once() {
