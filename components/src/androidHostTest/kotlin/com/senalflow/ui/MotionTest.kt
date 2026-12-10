@@ -944,6 +944,22 @@ class MotionTest {
     @Test fun progress_jumps_under_reduced_motion() {
         assertTrue(progressSpec(reduced = true) is SnapSpec<Float>)
     }
+
+    private fun sample(spec: androidx.compose.animation.core.InfiniteRepeatableSpec<Float>, ms: Long) =
+        TargetBasedAnimation(spec, Float.VectorConverter, 0f, 1f).getValueFromNanos(ms * 1_000_000)
+
+    @Test
+    fun blink_closes_at_4032_only() {
+        for (ms in listOf(0L, 3000, 3906, 4200, 4200 + 3000)) assertEquals("ms $ms", 0f, sample(SfMotion.blink, ms), 1e-4f)
+        assertEquals(1f, sample(SfMotion.blink, 4032), 1e-4f)
+    }
+
+    @Test
+    fun twitch_peaks_at_5152_and_recoils() {
+        assertEquals(1f, sample(SfMotion.twitch, 5152), 1e-4f)
+        assertEquals(-1f / 3f, sample(SfMotion.twitch, 5376), 1e-4f)
+        for (ms in listOf(4928L, 5600)) assertEquals("ms $ms", 0f, sample(SfMotion.twitch, ms), 1e-4f)
+    }
 }
 
 private const val TAG = "motion"

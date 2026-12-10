@@ -20,6 +20,9 @@ public object SfMotion {
     /** The one easing the boards use, cubic-bezier(0.2, 0, 0, 1). */
     public val easing: Easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
 
+    /** CSS ease-in-out, cubic-bezier(0.42, 0, 0.58, 1): the easing of every looping effect. */
+    public val loopEasing: Easing = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
+
     public const val PRESS_MILLIS: Int = 160
     public const val STATE_CHANGE_MILLIS: Int = 300
     public const val STATE_CHANGE_LONG_MILLIS: Int = 500
@@ -44,7 +47,7 @@ public object SfMotion {
 
     /** Idle breathing of the play button: 2.8 s there and back, CSS ease-in-out. */
     public val breathe: InfiniteRepeatableSpec<Float> =
-        infiniteRepeatable(tween(1400, easing = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)), RepeatMode.Reverse)
+        infiniteRepeatable(tween(1400, easing = loopEasing), RepeatMode.Reverse)
 
     public const val HALO_MILLIS: Int = 2400
     public const val HALO_SPACING_MILLIS: Int = 1200
@@ -63,7 +66,7 @@ public object SfMotion {
      * never move together.
      */
     public fun levelBar(index: Int): InfiniteRepeatableSpec<Float> = infiniteRepeatable(
-        animation = tween(LEVEL_BAR_MILLIS / 2, easing = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)),
+        animation = tween(LEVEL_BAR_MILLIS / 2, easing = loopEasing),
         repeatMode = RepeatMode.Reverse,
         initialStartOffset = StartOffset(LEVEL_BAR_PHASES[index % LEVEL_BAR_PHASES.size], StartOffsetType.FastForward),
     )
@@ -72,7 +75,7 @@ public object SfMotion {
 
     /** The scan line over the pairing QR: top to bottom and back in 2.8 s, CSS ease-in-out. */
     public val scan: InfiniteRepeatableSpec<Float> =
-        infiniteRepeatable(tween(1400, easing = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)), RepeatMode.Reverse)
+        infiniteRepeatable(tween(1400, easing = loopEasing), RepeatMode.Reverse)
 
     /** A wrong entry shakes sideways once. */
     public const val SHAKE_MILLIS: Int = 420
@@ -109,6 +112,37 @@ public object SfMotion {
             0f at 3000
         },
     )
+
+    /**
+     * A character's idle blink: open for most of 4.2 s, then closes and reopens in about 0.29 s. Rest 0, closed 1; the
+     * caller maps 1 to eyes scaleY 0.1. Each segment eases with CSS `ease`.
+     */
+    public val blink: InfiniteRepeatableSpec<Float> = infiniteRepeatable(
+        keyframes {
+            durationMillis = 4200
+            0f at 0 using CSS_EASE
+            0f at 3906 using CSS_EASE
+            1f at 4032 using CSS_EASE
+            0f at 4200
+        },
+    )
+
+    /**
+     * A character's occasional ear twitch: still for most of 5.6 s, then flicks to a peak and recoils past rest.
+     * Rest 0, peak 1 = 12 degrees, recoil -1/3. Each segment eases with CSS `ease`.
+     */
+    public val twitch: InfiniteRepeatableSpec<Float> = infiniteRepeatable(
+        keyframes {
+            durationMillis = 5600
+            0f at 0 using CSS_EASE
+            0f at 4928 using CSS_EASE
+            1f at 5152 using CSS_EASE
+            (-1f / 3f) at 5376 using CSS_EASE
+            0f at 5600
+        },
+    )
+
+    private val CSS_EASE: Easing = CubicBezierEasing(0.25f, 0.1f, 0.25f, 1f)
 
     /** Items entering one after another (Main board rows) start this far apart, the first after [ENTER_FIRST_MILLIS]. */
     public const val ENTER_STAGGER_MILLIS: Int = 80
