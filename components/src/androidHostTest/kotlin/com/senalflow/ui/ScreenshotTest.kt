@@ -103,6 +103,8 @@ class ScreenshotTest {
 
     @Test fun sfLevelBars_active_light() = capture("sfLevelBars_active_light") { SfTheme(false) { OnBackground { SfLevelBars(active = true) } } }
     @Test fun sfLevelBars_active_dark() = capture("sfLevelBars_active_dark") { SfTheme(true) { OnBackground { SfLevelBars(active = true) } } }
+    @Test fun sfLevelBars_still_light() = capture("sfLevelBars_still_light") { SfTheme(false) { OnBackground { SfLevelBars(active = true, still = true) } } }
+    @Test fun sfLevelBars_still_dark() = capture("sfLevelBars_still_dark") { SfTheme(true) { OnBackground { SfLevelBars(active = true, still = true) } } }
     @Test fun sfLevelBars_inactive_light() = capture("sfLevelBars_inactive_light") { SfTheme(false) { OnBackground { SfLevelBars(active = false) } } }
     @Test fun sfLevelBars_inactive_dark() = capture("sfLevelBars_inactive_dark") { SfTheme(true) { OnBackground { SfLevelBars(active = false) } } }
 

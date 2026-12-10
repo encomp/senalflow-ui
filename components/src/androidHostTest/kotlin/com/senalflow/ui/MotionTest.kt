@@ -153,6 +153,11 @@ class MotionTest {
         assertTrue(at(100).same(at(400)))
     }
 
+    @Test fun level_bars_still_while_active_and_still() {
+        show { SfLevelBars(active = true, still = true) }
+        assertTrue(at(100).same(at(400)))
+    }
+
     @Test fun level_bars_move_while_active() {
         show { SfLevelBars(active = true) }
         assertFalse(at(100).same(at(300, "level_bars_400ms")))

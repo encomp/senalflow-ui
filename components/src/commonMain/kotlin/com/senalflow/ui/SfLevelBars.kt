@@ -18,14 +18,15 @@ import com.senalflow.ui.tokens.SfSizes
 
 /**
  * The Remote board's equalizer (st-eq): four coral bars rising and falling out of step while [active]. Inactive, they
- * sink to a low grey row. Under reduced motion active bars stand still at full height, as the board does. Decorative:
+ * sink to a low grey row. Under reduced motion, or when [still] (a screen that already has its one moving thing), active
+ * bars stand still at full height in the active colour, as the board does. Decorative:
  * hidden from accessibility, so say what is playing in text.
  */
 @Composable
-public fun SfLevelBars(active: Boolean, modifier: Modifier = Modifier) {
+public fun SfLevelBars(active: Boolean, modifier: Modifier = Modifier, still: Boolean = false) {
     val colors = MaterialTheme.colorScheme
     val gate = rememberLoopGate()
-    val bars = List(BARS) { rememberLoop(SfMotion.levelBar(it), rest = 1f, run = gate.running(active)) }
+    val bars = List(BARS) { rememberLoop(SfMotion.levelBar(it), rest = 1f, run = gate.running(active && !still)) }
     // The board's 300 ms change of height and color between active and inactive.
     val on by animateFloatAsState(if (active) 1f else 0f, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "active")
     val width = SfSizes.levelBarWidth * BARS + SfSizes.levelBarGap * (BARS - 1)
