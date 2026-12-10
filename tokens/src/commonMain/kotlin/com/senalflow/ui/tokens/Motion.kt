@@ -113,6 +113,9 @@ public object SfMotion {
         },
     )
 
+    // Declared before blink and twitch: their keyframes {} builders run at init.
+    private val CSS_EASE: Easing = CubicBezierEasing(0.25f, 0.1f, 0.25f, 1f)
+
     /**
      * A character's idle blink: open for most of 4.2 s, then closes and reopens in about 0.29 s. Rest 0, closed 1; the
      * caller maps 1 to eyes scaleY 0.1. Each segment eases with CSS `ease`.
@@ -141,8 +144,6 @@ public object SfMotion {
             0f at 5600
         },
     )
-
-    private val CSS_EASE: Easing = CubicBezierEasing(0.25f, 0.1f, 0.25f, 1f)
 
     /** Items entering one after another (Main board rows) start this far apart, the first after [ENTER_FIRST_MILLIS]. */
     public const val ENTER_STAGGER_MILLIS: Int = 80

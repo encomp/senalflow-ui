@@ -955,6 +955,14 @@ class MotionTest {
     }
 
     @Test
+    fun blink_and_twitch_segments_are_eased() {
+        for ((spec, ms) in listOf(SfMotion.blink to 3969L, SfMotion.twitch to 5040L)) {
+            val v = sample(spec, ms)
+            assertTrue("ms $ms value $v", v > 0f && v < 1f && kotlin.math.abs(v - 0.5f) > 0.01f)
+        }
+    }
+
+    @Test
     fun twitch_peaks_at_5152_and_recoils() {
         assertEquals(1f, sample(SfMotion.twitch, 5152), 1e-4f)
         assertEquals(-1f / 3f, sample(SfMotion.twitch, 5376), 1e-4f)
