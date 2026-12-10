@@ -217,6 +217,13 @@ final object com.senalflow.ui.tokens/SfSpacing { // com.senalflow.ui.tokens/SfSp
         final fun <get-xs>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSpacing.xs.<get-xs>|<get-xs>(){}[0]
 }
 
+final object com.senalflow.ui.tokens/SfTextSizes { // com.senalflow.ui.tokens/SfTextSizes|null[0]
+    final val tileSupporting // com.senalflow.ui.tokens/SfTextSizes.tileSupporting|{}tileSupporting[0]
+        final fun <get-tileSupporting>(): androidx.compose.ui.unit/TextUnit // com.senalflow.ui.tokens/SfTextSizes.tileSupporting.<get-tileSupporting>|<get-tileSupporting>(){}[0]
+    final val tileTitle // com.senalflow.ui.tokens/SfTextSizes.tileTitle|{}tileTitle[0]
+        final fun <get-tileTitle>(): androidx.compose.ui.unit/TextUnit // com.senalflow.ui.tokens/SfTextSizes.tileTitle.<get-tileTitle>|<get-tileTitle>(){}[0]
+}
+
 final val com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_array$stableprop // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_array$stableprop|#static{}com_senalflow_ui_tokens_resources_Res_array$stableprop[0]
 final val com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_drawable$stableprop // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_drawable$stableprop|#static{}com_senalflow_ui_tokens_resources_Res_drawable$stableprop[0]
 final val com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_font$stableprop // com.senalflow.ui.tokens.resources/com_senalflow_ui_tokens_resources_Res_font$stableprop|#static{}com_senalflow_ui_tokens_resources_Res_font$stableprop[0]
@@ -234,6 +241,7 @@ final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfColors$stableprop //
 final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop|#static{}com_senalflow_ui_tokens_SfMotion$stableprop[0]
 final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSizes$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSizes$stableprop|#static{}com_senalflow_ui_tokens_SfSizes$stableprop[0]
 final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop|#static{}com_senalflow_ui_tokens_SfSpacing$stableprop[0]
+final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfTextSizes$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfTextSizes$stableprop|#static{}com_senalflow_ui_tokens_SfTextSizes$stableprop[0]
 final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfTileColors$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfTileColors$stableprop|#static{}com_senalflow_ui_tokens_SfTileColors$stableprop[0]
 final val com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfWarningColors$stableprop // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfWarningColors$stableprop|#static{}com_senalflow_ui_tokens_SfWarningColors$stableprop[0]
 
@@ -246,5 +254,6 @@ final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfColors$stableprop_ge
 final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfMotion$stableprop_getter|com_senalflow_ui_tokens_SfMotion$stableprop_getter(){}[0]
 final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSizes$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSizes$stableprop_getter|com_senalflow_ui_tokens_SfSizes$stableprop_getter(){}[0]
 final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfSpacing$stableprop_getter|com_senalflow_ui_tokens_SfSpacing$stableprop_getter(){}[0]
+final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfTextSizes$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfTextSizes$stableprop_getter|com_senalflow_ui_tokens_SfTextSizes$stableprop_getter(){}[0]
 final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfTileColors$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfTileColors$stableprop_getter|com_senalflow_ui_tokens_SfTileColors$stableprop_getter(){}[0]
 final fun com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfWarningColors$stableprop_getter(): kotlin/Int // com.senalflow.ui.tokens/com_senalflow_ui_tokens_SfWarningColors$stableprop_getter|com_senalflow_ui_tokens_SfWarningColors$stableprop_getter(){}[0]

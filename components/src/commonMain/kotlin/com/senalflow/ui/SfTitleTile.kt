@@ -32,11 +32,11 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.sp
 import com.senalflow.ui.tokens.SfColors
 import com.senalflow.ui.tokens.SfMotion
 import com.senalflow.ui.tokens.SfSizes
 import com.senalflow.ui.tokens.SfSpacing
+import com.senalflow.ui.tokens.SfTextSizes
 
 /**
  * A show's tile (Main board): a card with a color band carrying the [title] (two lines at most), then [supporting]
@@ -80,7 +80,7 @@ public fun SfTitleTile(
                 Text(
                     title,
                     color = tile.onContainer,
-                    style = MaterialTheme.typography.titleMedium.copy(fontSize = 17.sp, fontWeight = FontWeight.ExtraBold),
+                    style = MaterialTheme.typography.titleMedium.copy(fontSize = SfTextSizes.tileTitle, fontWeight = FontWeight.ExtraBold),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -89,7 +89,7 @@ public fun SfTitleTile(
                 Text(
                     supporting,
                     color = colors.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp, fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.bodySmall.copy(fontSize = SfTextSizes.tileSupporting, fontWeight = FontWeight.SemiBold),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

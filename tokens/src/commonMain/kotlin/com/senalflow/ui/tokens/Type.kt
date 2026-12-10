@@ -6,6 +6,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import com.senalflow.ui.tokens.resources.Res
 import com.senalflow.ui.tokens.resources.jetbrains_mono_medium
@@ -73,3 +74,12 @@ public val SfCodeStyle: TextStyle
  */
 public val SfCodeFieldStyle: TextStyle
     @Composable get() = SfCodeStyle.copy(fontSize = 18.sp, letterSpacing = 0.5.sp)
+
+/** Text sizes outside the Material scale, for one component each (Main board). */
+public object SfTextSizes {
+    /** A title tile's name on its color band. */
+    public val tileTitle: TextUnit = 17.sp
+
+    /** A title tile's service line. */
+    public val tileSupporting: TextUnit = 13.sp
+}

@@ -109,6 +109,13 @@ public final class com/senalflow/ui/tokens/SfSpacing {
 	public final fun getXs-D9Ej5fM ()F
 }
 
+public final class com/senalflow/ui/tokens/SfTextSizes {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/senalflow/ui/tokens/SfTextSizes;
+	public final fun getTileSupporting-XSAIIZE ()J
+	public final fun getTileTitle-XSAIIZE ()J
+}
+
 public final class com/senalflow/ui/tokens/SfTileColors {
 	public static final field $stable I
 	public synthetic fun <init> (JJLkotlin/jvm/internal/DefaultConstructorMarker;)V
