@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithContentDescription
 import com.senalflow.ui.tokens.SfSizes
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
@@ -51,6 +52,15 @@ class SfTitleTileSemanticsTest {
         assertTrue(text, "Moon Bakery" in text && "Netflix" in text)
         val descriptions = node.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty()
         assertTrue(descriptions.toString(), descriptions.any { it == "Ethan: can play" } && descriptions.any { it.startsWith("Nate:") })
+    }
+
+    // Not merged (a Show detail row): TalkBack reads "Ethan: can play" once, never the letter on its own.
+    @Test fun tablet_badge_is_one_node_without_its_letter() {
+        compose.setContent { SfTheme(darkTheme = false) { SfTabletBadge("E", SfBadgeKind.CanPlay, "Ethan: can play") } }
+        // A content description of its own, and no child node: the letter "E" is never read by itself. The default tree is the
+        // one accessibility walks; the unmerged one still lists cleared children.
+        val badge = compose.onNodeWithContentDescription("Ethan: can play").fetchSemanticsNode()
+        assertEquals(emptyList<Any>(), badge.children.map { it.config })
     }
 
     @Test fun badges_stay_round_and_inside_tile_at_font200_narrowest() = badgesFit(SfSizes.titleTileMin)
