@@ -1,5 +1,6 @@
 package com.senalflow.ui
 
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.snap
@@ -34,11 +35,20 @@ import com.senalflow.ui.tokens.SfSizes
  */
 public enum class SfBadgeKind { CanPlay, Missing, Unknown, Downloaded, Check }
 
+private val SfBadgeKind.spoken: String
+    get() = when (this) {
+        SfBadgeKind.CanPlay -> "Can play"
+        SfBadgeKind.Missing -> "App not installed"
+        SfBadgeKind.Unknown -> "Needs internet"
+        SfBadgeKind.Downloaded -> "Downloaded"
+        SfBadgeKind.Check -> "Check download"
+    }
+
 /**
  * A tablet's first letter in a circle (Main board): [SfBadgeKind.CanPlay] is outlined in the primary color,
  * [SfBadgeKind.Missing] is dashed, [SfBadgeKind.Unknown] is a quiet solid outline, [SfBadgeKind.Downloaded] is filled
  * primary, [SfBadgeKind.Check] is amber. [contentDescription] says the
- * same in words, such as "Ethan: can play".
+ * same in words, such as "Ethan: can play"; TalkBack also hears the kind as its state ("Can play", "Downloaded").
  */
 @Composable
 public fun SfTabletBadge(letter: String, kind: SfBadgeKind, contentDescription: String, modifier: Modifier = Modifier) {
@@ -80,7 +90,10 @@ public fun SfTabletBadge(letter: String, kind: SfBadgeKind, contentDescription: 
                     SfBadgeKind.Check -> Modifier.background(warning.container, CircleShape)
                     else -> Modifier
                 },
-            ).then(ring).clearAndSetSemantics { this.contentDescription = contentDescription },
+            ).then(ring).clearAndSetSemantics {
+                this.contentDescription = contentDescription
+                stateDescription = kind.spoken
+            },
         contentAlignment = Alignment.Center,
     ) {
         // Letter in dp whatever the font scale, so the letter always fits the 24 dp circle.

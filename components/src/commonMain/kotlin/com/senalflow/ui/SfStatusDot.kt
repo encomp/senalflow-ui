@@ -1,5 +1,6 @@
 package com.senalflow.ui
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -7,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.senalflow.ui.tokens.SfMotion
 import com.senalflow.ui.tokens.SfSizes
@@ -21,7 +21,7 @@ public fun SfStatusDot(online: Boolean, modifier: Modifier = Modifier, contentDe
     val colors = MaterialTheme.colorScheme
     val gate = rememberLoopGate()
     val ping = rememberLoop(SfMotion.ping, rest = 1f, run = gate.running(online && live))
-    Canvas(modifier.then(gate.modifier).size(SfSizes.statusDot).semantics { this.contentDescription = contentDescription }) {
+    Canvas(modifier.then(gate.modifier).size(SfSizes.statusDot).clearAndSetSemantics { this.contentDescription = contentDescription }) {
         if (online) {
             // st-ping: scale 1 to 2.8 while fading 0.55 to 0; at rest (1) it is gone.
             val p = ping.value

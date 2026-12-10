@@ -1,5 +1,6 @@
 package com.senalflow.ui
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -22,7 +23,7 @@ public fun SfLinkLine(modifier: Modifier = Modifier) {
     val run = gate.running(true)
     val dots = List(DOTS) { rememberLoop(SfMotion.linkDot(it), rest = (it + 1f) / (DOTS + 1), run = run) }
     // Board units are dp: 60x12, the line from x 6 to 54, dots of radius 3.5.
-    Canvas(modifier.then(gate.modifier).size(60.dp, 12.dp)) {
+    Canvas(modifier.then(gate.modifier).size(60.dp, 12.dp).clearAndSetSemantics {}) {
         val u = 1.dp.toPx()
         val start = Offset(6 * u, size.height / 2)
         val end = Offset(54 * u, size.height / 2)

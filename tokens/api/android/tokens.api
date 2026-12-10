@@ -20,6 +20,7 @@ public final class com/senalflow/ui/tokens/SfMotion {
 	public static final field DROP_MILLIS I
 	public static final field ENTER_FIRST_MILLIS I
 	public static final field ENTER_STAGGER_MILLIS I
+	public static final field EXIT_MILLIS I
 	public static final field HALO_MILLIS I
 	public static final field HALO_SPACING_MILLIS I
 	public static final field INSTANCE Lcom/senalflow/ui/tokens/SfMotion;
@@ -35,6 +36,7 @@ public final class com/senalflow/ui/tokens/SfMotion {
 	public static final field STATE_CHANGE_MILLIS I
 	public static final field SUCCESS_HOLD_MILLIS I
 	public static final field SUCCESS_MILLIS I
+	public static final field UNDO_MILLIS I
 	public final fun getBob ()Landroidx/compose/animation/core/InfiniteRepeatableSpec;
 	public final fun getBreathe ()Landroidx/compose/animation/core/InfiniteRepeatableSpec;
 	public final fun getEasing ()Landroidx/compose/animation/core/Easing;

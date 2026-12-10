@@ -1,7 +1,10 @@
 package com.senalflow.ui
 
 import androidx.activity.ComponentActivity
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,11 +34,13 @@ import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.senalflow.ui.tokens.SfMotion
 import com.senalflow.ui.tokens.SfSpacing
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -666,6 +671,256 @@ class MotionTest {
     @Test fun badge_still_on_first_composition() {
         badge(SfBadgeKind.Downloaded)
         assertTrue(at(16).same(at(1000)))
+    }
+
+    // J28: a tab switch fades through, the new tab growing from 98 %.
+    private var tabB by mutableStateOf(false)
+
+    private fun fadeThrough(reduced: Boolean = false) {
+        tabB = false
+        show(reduced) {
+            val r = sfReducedMotion()
+            AnimatedContent(tabB, transitionSpec = { sfFadeThrough(r) }) { b ->
+                Box(Modifier.size(100.dp)) { if (b) Box(Modifier.fillMaxSize().testTag("b").background(Color.Red)) }
+            }
+        }
+    }
+
+    private fun bBounds() = compose.onNodeWithTag("b").fetchSemanticsNode().boundsInRoot
+
+    /** The red channel at the new tab's centre: 0 shows the background through it, 1 is opaque red. */
+    private fun bRed(): Float {
+        val img = compose.onNodeWithTag(TAG).captureToImage()
+        val c = bBounds().center
+        val top = compose.onNodeWithTag(TAG).fetchSemanticsNode().boundsInRoot.topLeft
+        val bg = Color(0xFFF4F7F6)
+        val px = img.toPixelMap()[(c.x - top.x).toInt(), (c.y - top.y).toInt()]
+        return (px.green - bg.green) / (Color.Red.green - bg.green)
+    }
+
+    @Test fun fade_through_scales_from_98() {
+        fadeThrough()
+        val full = with(compose.density) { 100.dp.toPx() }
+        change { tabB = true }
+        val start = bBounds()
+        assertEquals("98 % at 0 ms", 0.98f, start.width / full, 0.003f)
+        assertEquals("transparent at 0 ms", 0f, bRed(), 0.02f)
+        at(150)
+        assertTrue("fading in at 150 ms", bRed() in 0.05f..0.98f)
+        at(170) // 320 ms
+        val end = bBounds()
+        assertEquals("full size at 300 ms", 1f, end.width / full, 0.001f)
+        assertEquals("opaque at 300 ms", 1f, bRed(), 0.01f)
+        assertEquals("no translation", start.center.x, end.center.x, 0.5f)
+        assertEquals("no translation", start.center.y, end.center.y, 0.5f)
+    }
+
+    @Test fun fade_through_none_reduced() {
+        fadeThrough(reduced = true)
+        val full = with(compose.density) { 100.dp.toPx() }
+        change { tabB = true }
+        assertEquals(1f, bBounds().width / full, 0.001f)
+        assertEquals(1f, bRed(), 0.01f)
+    }
+
+    // J29: a deleted tile shrinks to 85 % and fades, then the caller drops it.
+    private var exiting by mutableStateOf(false)
+    private var gone = 0
+
+    private fun exit(reduced: Boolean = false) {
+        exiting = false
+        gone = 0
+        show(reduced) { Box(Modifier.size(100.dp).sfExit(exiting) { gone++ }) { Box(Modifier.fillMaxSize().testTag("x").background(Color.Red)) } }
+    }
+
+    private fun xScale() = compose.onNodeWithTag("x").fetchSemanticsNode().boundsInRoot.width / with(compose.density) { 100.dp.toPx() }
+
+    @Test fun exit_shrinks_to_85_over_exit_millis() {
+        exit()
+        assertEquals(1f, xScale(), 0.001f)
+        change { exiting = true }
+        at(130)
+        assertTrue("shrinking at 130 ms: ${xScale()}", xScale() in 0.851f..0.999f)
+        at(100) // 246 ms
+        assertEquals("not gone before 260 ms", 0, gone)
+        at(50) // 296 ms
+        assertEquals("gone once at 260 ms", 1, gone)
+        assertEquals(0.85f, xScale(), 0.001f)
+        at(1000)
+        assertEquals("only once", 1, gone)
+    }
+
+    @Test fun exit_immediate_reduced() {
+        exit(reduced = true)
+        change { exiting = true }
+        assertEquals(1, gone)
+        at(1000)
+        assertEquals(1, gone)
+    }
+
+    // J29: the Undo snackbar.
+    private var timeouts = 0
+
+    private fun snack(hold: Long?) {
+        timeouts = 0
+        show {
+            Box(Modifier.size(360.dp, 200.dp)) {
+                SfSnackbar("Moon Bakery deleted", "Undo", {}, { timeouts++ }, hold, Modifier.align(androidx.compose.ui.Alignment.BottomCenter))
+            }
+        }
+    }
+
+    private fun snackTop() = compose.onNodeWithText("Moon Bakery deleted").fetchSemanticsNode().boundsInRoot.top
+
+    @Test fun snackbar_rises_over_state_change() {
+        snack(null)
+        val first = snackTop()
+        at(150)
+        val mid = snackTop()
+        at(170) // 320 ms
+        val rest = snackTop()
+        val rise = with(compose.density) { 24.dp.toPx() }
+        assertEquals("24 dp down at 0 ms", rise, first - rest, 1f)
+        assertTrue("rising at 150 ms", mid > rest && mid < first)
+        at(1000)
+        assertEquals("at rest from 300 ms", rest, snackTop())
+    }
+
+    @Test fun snackbar_times_out_after_hold() {
+        snack(SfMotion.UNDO_MILLIS.toLong())
+        at(3900)
+        assertEquals(0, timeouts)
+        at(200)
+        assertEquals(1, timeouts)
+        at(5000)
+        assertEquals(1, timeouts)
+    }
+
+    @Test fun snackbar_stays_with_null_hold() {
+        snack(null)
+        at(60_000)
+        assertEquals(0, timeouts)
+    }
+
+    // J30: the Trip tab's progress ring.
+    private var ring by mutableStateOf<Float?>(null)
+
+    private fun navRing(start: Float?) {
+        ring = start
+        show {
+            Box(Modifier.width(360.dp)) {
+                SfNavBar(listOf(SfNavItem("Tablets", SfIcon.Tablet), SfNavItem("Shows", SfIcon.Shows), SfNavItem("Trip", SfIcon.Trip, progress = ring)), 0, {}, rail = false)
+            }
+        }
+    }
+
+    private fun colorCount(img: ImageBitmap, color: Color): Int {
+        val m = img.toPixelMap()
+        var n = 0
+        for (y in 0 until img.height) for (x in 0 until img.width) if (m[x, y] == color) n++
+        return n
+    }
+
+    @Test fun ring_animates_and_bumps_at_full() {
+        navRing(0.33f)
+        val third = primaryCount(at(600))
+        change { ring = 0.67f }
+        val mid = primaryCount(at(234)) // 250 ms
+        val twoThirds = at(286) // 520 ms
+        assertTrue("filling at 250 ms: $third < $mid < ${primaryCount(twoThirds)}", mid > third && mid < primaryCount(twoThirds))
+        assertTrue("settled by 500 ms", twoThirds.same(at(500)))
+        // The Trip icon is the unselected tint; it bumps once when the ring is full.
+        val tint = Color(0xFF4A5A59)
+        val rest = colorCount(at(0), tint)
+        change { ring = 1f }
+        val series = (0..50).map { colorCount(at(16), tint) }
+        // The labels share the tint and stay; the icon alone grows by over half its area at 1.3.
+        assertTrue("bumped: ${series.max()} vs $rest", series.max() - rest > 150)
+        assertTrue("once, then still", series.takeLast(15).all { it == series.last() } && series.last() == rest)
+    }
+
+    // J28: on the rail the selected pill glides between items.
+    private var railSelected by mutableStateOf(0)
+
+    /** Top and height of the selected pill: the run of exact primaryContainer pixels. */
+    private fun pill(img: ImageBitmap): Pair<Int, Int> {
+        val m = img.toPixelMap()
+        val pc = Color(0xFFD2EFEE)
+        val ys = (0 until img.height).filter { y -> (0 until img.width).any { m[it, y] == pc } }
+        return ys.first() to ys.last() - ys.first()
+    }
+
+    @Test fun rail_pill_glides() {
+        railSelected = 0
+        show {
+            Box(Modifier.height(400.dp)) {
+                SfNavBar(listOf(SfNavItem("Tablets", SfIcon.Tablet), SfNavItem("Shows", SfIcon.Shows), SfNavItem("Trip", SfIcon.Trip)), railSelected, {}, rail = true)
+            }
+        }
+        val (top0, height) = pill(at(16))
+        change { railSelected = 2 }
+        val (midTop, midHeight) = pill(at(134)) // 150 ms
+        val (top2, endHeight) = pill(at(400))
+        assertTrue("between the items at 150 ms: $top0 < $midTop < $top2", midTop in (top0 + 1) until top2)
+        // Between pixels the edge rows blend, so a gliding pill may lose a row.
+        assertTrue("one whole pill, not a crossfade: $height $midHeight $endHeight", midHeight in height - 1..height && endHeight == height)
+    }
+
+    // J31: the tablet's first link.
+    private var linked by mutableStateOf(false)
+
+    private fun linkBadge(start: Boolean, drawIn: Boolean = false, reduced: Boolean = false) {
+        linked = start
+        show(reduced) { SfLinkBadge(linked, drawIn = drawIn) }
+    }
+
+    @Test fun link_badge_draws_once() {
+        // The board's timeline.
+        with(linkFrame(0f)) { assertTrue(first == 0f && second == 0f && tint == 0f) }
+        with(linkFrame(700f)) { assertTrue(first == 1f && second < 1f && tint == 0f) }
+        with(linkFrame(820f)) { assertTrue(second == 1f && tint > 0f && tint < 1f) }
+        with(linkFrame(1200f)) { assertTrue(tint == 1f) }
+        linkBadge(false)
+        at(500)
+        change { linked = true }
+        val start = at(0)
+        assertEquals("nothing drawn at 0 ms", 0, primaryCount(start))
+        val mid = at(600)
+        val end = at(616) // 1216 ms
+        assertFalse("still drawing at 600 ms", mid.same(end))
+        assertTrue("still for 3 s after 1200 ms", end.same(at(3000)))
+    }
+
+    @Test fun link_badge_draws_in_when_composed_with_draw_in() {
+        linkBadge(true, drawIn = true)
+        assertEquals("nothing drawn yet", 0, primaryCount(at(0)))
+        val end = at(1216)
+        assertTrue("drawn", primaryCount(end) > 0)
+        assertTrue("still after", end.same(at(3000)))
+    }
+
+    @Test fun link_badge_breathes_only_waiting() {
+        linkBadge(false)
+        val rest = at(0)
+        assertFalse("breathes while waiting", rest.same(at(1400)))
+        change { linked = true }
+        val done = at(1300)
+        assertTrue("still once linked", done.same(at(2800)))
+    }
+
+    @Test fun link_badge_still_when_first_composed_linked() {
+        linkBadge(true)
+        val first = at(0)
+        assertTrue("drawn at once", primaryCount(first) > 0)
+        assertTrue("still", first.same(at(3000)))
+    }
+
+    @Test fun link_badge_drawn_at_once_reduced() {
+        linkBadge(false, reduced = true)
+        change { linked = true }
+        val first = at(0)
+        assertTrue("drawn at once", primaryCount(first) > 0)
+        assertTrue("still", first.same(at(3000)))
     }
 
     private fun progressSpec(reduced: Boolean): AnimationSpec<Float> {

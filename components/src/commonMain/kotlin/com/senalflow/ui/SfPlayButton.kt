@@ -1,5 +1,6 @@
 package com.senalflow.ui
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -64,7 +65,8 @@ public fun SfPlayButton(
     val press by animateFloatAsState(if (pressed) PRESSED_SCALE else 1f, motion.fastSpatialSpec(), label = "press")
     val ring = modifier.then(gate.modifier).sizeIn(maxWidth = SfSizes.playRing, maxHeight = SfSizes.playRing).aspectRatio(1f)
     Box(ring.alpha(if (enabled) 1f else DISABLED_ALPHA), contentAlignment = Alignment.Center) {
-        Canvas(Modifier.fillMaxSize()) {
+        // The ring and halo are decoration; the button says Play or Pause.
+        Canvas(Modifier.fillMaxSize().clearAndSetSemantics {}) {
             val scale = size.minDimension / SfSizes.playRing.toPx()
             val stroke = SfSizes.playRingStroke.toPx()
             val track = SfSizes.playRingTrack.toPx() * scale / 2

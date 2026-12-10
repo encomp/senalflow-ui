@@ -193,6 +193,17 @@ class ScreenshotTest {
     @Test fun sfIcons_trip_download_dark() = capture("sfIcons_trip_download_dark") { SfTheme(true) { OnBackground { TripIconSample() } } }
 
     // Still frames, so motion is reduced: a running loop would keep Robolectric's looper busy for ever. MotionTest captures motion.
+    @Test fun sfSnackbar_light() = capture("sfSnackbar_light") { SfTheme(false) { OnBackground { SnackSample() } } }
+    @Test fun sfSnackbar_dark() = capture("sfSnackbar_dark") { SfTheme(true) { OnBackground { SnackSample() } } }
+    @Test fun sfNavBar_ring_light() = capture("sfNavBar_ring_light") { SfTheme(false) { OnBackground { RingNavSample() } } }
+    @Test fun sfNavBar_ring_dark() = capture("sfNavBar_ring_dark") { SfTheme(true) { OnBackground { RingNavSample() } } }
+    @Test fun sfNavRail_selected_light() = capture("sfNavRail_selected_light") { SfTheme(false) { OnBackground { RailSample() } } }
+    @Test fun sfNavRail_selected_dark() = capture("sfNavRail_selected_dark") { SfTheme(true) { OnBackground { RailSample() } } }
+    @Test fun sfLinkBadge_waiting_light() = capture("sfLinkBadge_waiting_light") { SfTheme(false) { OnBackground { SfLinkBadge(linked = false) } } }
+    @Test fun sfLinkBadge_waiting_dark() = capture("sfLinkBadge_waiting_dark") { SfTheme(true) { OnBackground { SfLinkBadge(linked = false) } } }
+    @Test fun sfLinkBadge_linked_light() = capture("sfLinkBadge_linked_light") { SfTheme(false) { OnBackground { SfLinkBadge(linked = true) } } }
+    @Test fun sfLinkBadge_linked_dark() = capture("sfLinkBadge_linked_dark") { SfTheme(true) { OnBackground { SfLinkBadge(linked = true) } } }
+
     private fun capture(name: String, content: @Composable () -> Unit) = captureStill("screenshots/$name.png", content)
 }
 
@@ -202,6 +213,21 @@ private fun OnBackground(content: @Composable () -> Unit) =
     Surface(color = MaterialTheme.colorScheme.background) {
         Box(Modifier.padding(SfSpacing.m)) { content() }
     }
+
+@Composable
+private fun SnackSample() = Box(Modifier.width(360.dp)) { SfSnackbar("Moon Bakery deleted", "Undo", {}, {}, holdMillis = null) }
+
+@Composable
+private fun RingNavSample() = Column(Modifier.width(360.dp), verticalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+    for (ring in listOf(2 / 3f, 1f)) {
+        SfNavBar(listOf(SfNavItem("Tablets", SfIcon.Tablet), SfNavItem("Shows", SfIcon.Shows), SfNavItem("Trip", SfIcon.Trip, progress = ring)), selected = 1, onSelect = {}, rail = false)
+    }
+}
+
+@Composable
+private fun RailSample() = Box(Modifier.height(300.dp)) {
+    SfNavBar(listOf(SfNavItem("Tablets", SfIcon.Tablet), SfNavItem("Shows", SfIcon.Shows), SfNavItem("Trip", SfIcon.Trip)), selected = 2, onSelect = {}, rail = true)
+}
 
 @Composable
 private fun NavSample(rail: Boolean) =

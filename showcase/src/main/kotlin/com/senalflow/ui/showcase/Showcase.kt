@@ -43,6 +43,14 @@ import com.senalflow.ui.SfScanFrame
 import com.senalflow.ui.SfCountdownRing
 import com.senalflow.ui.SfLinkLine
 import com.senalflow.ui.SfRouteLine
+import com.senalflow.ui.SfLinkBadge
+import com.senalflow.ui.SfSnackbar
+import com.senalflow.ui.sfExit
+import com.senalflow.ui.sfFadeThrough
+import com.senalflow.ui.sfRecommendedHold
+import com.senalflow.ui.sfReducedMotion
+import com.senalflow.ui.tokens.SfMotion
+import androidx.compose.animation.AnimatedContent
 import com.senalflow.ui.SfDownloadArrow
 import com.senalflow.ui.SfPlayButton
 import com.senalflow.ui.SfCardTone
@@ -234,6 +242,31 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfDownloadArrow(done = routeReady)
             SfButton("Next step", { routeProgress = if (routeProgress >= 0.8f) 0.2f else routeProgress + 0.2f }, variant = SfButtonVariant.Tonal)
             SfButton(if (routeReady) "Not ready" else "Ready", { routeReady = !routeReady }, variant = SfButtonVariant.Tonal)
+        }
+        Text("Motion picks: sfFadeThrough, sfExit, SfSnackbar, nav ring, SfLinkBadge", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        var through by remember { mutableStateOf(false) }
+        val reduced = sfReducedMotion()
+        AnimatedContent(through, transitionSpec = { sfFadeThrough(reduced) }) { shows ->
+            SfCard(Modifier.fillMaxWidth()) { SfText(if (shows) "Shows" else "Tablets", style = SfTextStyle.Title) }
+        }
+        SfButton("Switch tab", { through = !through }, variant = SfButtonVariant.Tonal)
+        var deleting by remember { mutableStateOf(false) }
+        var deleted by remember { mutableStateOf(false) }
+        if (!deleted) SfCard(Modifier.fillMaxWidth().sfExit(deleting) { deleted = true }) { SfText("Moon Bakery") }
+        SfButton("Delete Moon Bakery", { deleting = true }, enabled = !deleting, variant = SfButtonVariant.Tonal)
+        if (deleted) {
+            val undo = { deleting = false; deleted = false }
+            SfSnackbar("Moon Bakery deleted", "Undo", undo, undo, SfMotion.UNDO_MILLIS.toLong().sfRecommendedHold())
+        }
+        var ready by remember { mutableStateOf(0) }
+        val ringItem = SfNavItem("Trip", SfIcon.Trip, progress = ready / 3f, stateDescription = if (ready == 3) "all tablets ready" else "$ready of 3 tablets ready")
+        SfNavBar(listOf(SfNavItem("Tablets", SfIcon.Tablet), SfNavItem("Shows", SfIcon.Shows), ringItem), tab, { tab = it }, rail = false)
+        SfNavBar(listOf(SfNavItem("Tablets", SfIcon.Tablet), SfNavItem("Shows", SfIcon.Shows), ringItem), tab, { tab = it }, rail = true, modifier = Modifier.height(260.dp))
+        SfButton("One more tablet ready", { ready = (ready + 1) % 4 }, variant = SfButtonVariant.Tonal)
+        var firstLink by remember { mutableStateOf(false) }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+            SfLinkBadge(firstLink)
+            SfButton(if (firstLink) "Wait again" else "Link", { firstLink = !firstLink }, variant = SfButtonVariant.Tonal)
         }
         Text("SfScrollScreen", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfScrollScreen(Modifier.height(260.dp), bottom = { SfButton("Pair a tablet", {}, Modifier.fillMaxWidth()) }) {

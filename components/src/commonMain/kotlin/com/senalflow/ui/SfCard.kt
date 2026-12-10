@@ -1,5 +1,7 @@
 package com.senalflow.ui
 
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -22,12 +24,14 @@ public enum class SfCardTone { Default, Warning }
 /**
  * A card panel (link card, banner, steps); children are stacked with small gaps. It does not clip, so a burst or a pop
  * inside may draw past its edge, as on the boards. [tone] picks its colors; text inside takes the matching color.
+ * [liveRegion] makes TalkBack read the card when it appears or changes, such as a [SfCardTone.Warning] problem.
  */
 @Composable
 public fun SfCard(
     modifier: Modifier = Modifier,
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     tone: SfCardTone = SfCardTone.Default,
+    liveRegion: LiveRegionMode? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val warning = LocalSfWarning.current
@@ -35,7 +39,10 @@ public fun SfCard(
     val onColor = if (tone == SfCardTone.Warning) warning.onContainer else contentColorFor(color)
     CompositionLocalProvider(LocalContentColor provides onColor) {
         Column(
-            modifier.semantics { isTraversalGroup = true }.background(color, MaterialTheme.shapes.large).padding(SfSpacing.m),
+            modifier.semantics {
+                isTraversalGroup = true
+                if (liveRegion != null) this.liveRegion = liveRegion
+            }.background(color, MaterialTheme.shapes.large).padding(SfSpacing.m),
             verticalArrangement = Arrangement.spacedBy(SfSpacing.s),
             horizontalAlignment = horizontalAlignment,
             content = content,

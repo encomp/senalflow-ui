@@ -1,5 +1,6 @@
 package com.senalflow.ui
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -46,7 +47,7 @@ public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifi
     val dots = List(DOTS) { rememberLoop(SfMotion.linkDot(it), rest = (it + 1f) / (DOTS + 1), run = run) }
     val line = rememberOnce(linkingIn, tween(SfMotion.STATE_CHANGE_LONG_MILLIS, easing = SfMotion.easing))
     val popIn = rememberOnce(linkingIn, tween(SfMotion.POP_MILLIS, easing = LinearEasing), delayMillis = SfMotion.STATE_CHANGE_MILLIS)
-    Canvas(modifier.then(gate.modifier).fillMaxWidth().height(height)) {
+    Canvas(modifier.then(gate.modifier).fillMaxWidth().height(height).clearAndSetSemantics {}) {
         // Board units are dp: the phone is 36x64 at x 4, each tablet 62x38 at the right edge, 42 apart.
         val u = 1.dp.toPx()
         val phoneTop = size.height / 2 - 32 * u

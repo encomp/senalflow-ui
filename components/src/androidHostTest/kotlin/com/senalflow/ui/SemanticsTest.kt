@@ -1,0 +1,161 @@
+package com.senalflow.ui
+
+import android.view.accessibility.AccessibilityManager
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsNode
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.unit.dp
+import com.senalflow.ui.tokens.SfMotion
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+
+/** Spec 7 "Screen readers": loops are out of the tree, central objects say their state, changes are announced. */
+@RunWith(RobolectricTestRunner::class)
+// shortcut: Robolectric needs Java 21 for SDK 35+, and the build runs on JDK 17; move to 36 with JDK 21.
+@Config(sdk = [34])
+class SemanticsTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    private fun set(content: @Composable () -> Unit) = compose.setContent { SfTheme(darkTheme = false, content = content) }
+
+    private fun SemanticsNode.descendants(): List<SemanticsNode> = children.flatMap { listOf(it) + it.descendants() }
+
+    /** The nodes under [tag] that carry anything for a screen reader (Shape and BackgroundColor are for tests only). */
+    private fun spoken(tag: String) =
+        compose.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().descendants().filter { n -> n.config.any { it.key.name !in TEST_ONLY } }
+
+    private fun nodes(matcher: SemanticsMatcher) = compose.onAllNodes(matcher, useUnmergedTree = true).fetchSemanticsNodes()
+
+    @Test fun hold_null_with_touch_exploration() {
+        shadowOf(compose.activity.getSystemService(AccessibilityManager::class.java)).setTouchExplorationEnabled(true)
+        var hold: Long? = 0L
+        set { hold = SfMotion.UNDO_MILLIS.toLong().sfRecommendedHold() }
+        compose.waitForIdle()
+        assertNull(hold)
+    }
+
+    @Test fun hold_is_at_least_undo_millis_without_touch_exploration() {
+        var hold: Long? = null
+        set { hold = SfMotion.UNDO_MILLIS.toLong().sfRecommendedHold() }
+        compose.waitForIdle()
+        assertTrue("$hold", hold != null && hold!! >= SfMotion.UNDO_MILLIS)
+    }
+
+    @Test fun loops_are_out_of_the_tree() {
+        set {
+            Column {
+                Box(Modifier.testTag("dot")) { SfStatusDot(true, contentDescription = "Online") }
+                Box(Modifier.testTag("illustration").width(340.dp)) { SfLinkIllustration(listOf(true, false)) }
+                Box(Modifier.testTag("line")) { SfLinkLine() }
+                Box(Modifier.testTag("bars")) { SfLevelBars(active = true) }
+                Box(Modifier.testTag("play")) { SfPlayButton(playing = true, onClick = {}, contentDescription = "Pause") }
+                Box(Modifier.testTag("scan")) { SfScanFrame { SfText("QR") } }
+                Box(Modifier.testTag("burst")) { SfSuccessBurst() }
+                Box(Modifier.testTag("route").width(300.dp)) { SfRouteLine(0.5f, ready = false) }
+                Box(Modifier.testTag("arrow")) { SfDownloadArrow(done = false) }
+            }
+        }
+        for (tag in listOf("illustration", "line", "bars", "burst", "route", "arrow")) assertEquals(tag, listOf<String>(), spoken(tag).map { it.config.toString() })
+        // The dot keeps its own description, and nothing else.
+        assertEquals(listOf(listOf("Online")), spoken("dot").map { it.config.getOrNull(SemanticsProperties.ContentDescription) })
+        // The play button and its visible icon; the halo adds nothing.
+        val play = spoken("play")
+        assertEquals(2, play.size)
+        assertTrue(play.any { SemanticsActions.OnClick in it.config })
+        assertTrue(play.any { it.config.getOrNull(SemanticsProperties.ContentDescription) == listOf("Pause") })
+        // The scanned content stays readable; the line is not there.
+        assertEquals(listOf("QR"), spoken("scan").map { it.config[SemanticsProperties.Text].single().text })
+    }
+
+    @Test fun tablet_badge_state_descriptions() {
+        set {
+            Row {
+                for (kind in SfBadgeKind.entries) SfTabletBadge("E", kind, "Ethan: $kind")
+            }
+        }
+        val badges = nodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.StateDescription))
+        assertEquals(
+            listOf("Can play", "App not installed", "Needs internet", "Downloaded", "Check download"),
+            badges.map { it.config[SemanticsProperties.StateDescription] },
+        )
+        // Plan 1's descriptions stay.
+        assertEquals(SfBadgeKind.entries.map { listOf("Ethan: $it") }, badges.map { it.config[SemanticsProperties.ContentDescription] })
+    }
+
+    @Test fun snackbar_live_region_and_undo_action() {
+        var undone = 0
+        var dismissed = 0
+        set { SfSnackbar("Moon Bakery deleted", "Undo", { undone++ }, { dismissed++ }, holdMillis = null) }
+        val message = compose.onNodeWithText("Moon Bakery deleted", useUnmergedTree = true).fetchSemanticsNode()
+        assertEquals(LiveRegionMode.Polite, message.config.getOrNull(SemanticsProperties.LiveRegion))
+        val button = compose.onNodeWithText("Undo", useUnmergedTree = true).fetchSemanticsNode().let { generateSequence(it) { n -> n.parent } }
+            .first { it.config.getOrNull(SemanticsProperties.Role) != null }
+        assertEquals(Role.Button, button.config[SemanticsProperties.Role])
+        val bar = nodes(SemanticsMatcher.keyIsDefined(SemanticsActions.CustomActions)).single()
+        val undo = bar.config[SemanticsActions.CustomActions].single()
+        assertEquals("Undo", undo.label)
+        compose.runOnUiThread { undo.action() }
+        assertEquals(1, undone)
+        compose.runOnUiThread { bar.config[SemanticsActions.Dismiss].action!!() }
+        assertEquals(1, dismissed)
+    }
+
+    @Test fun link_badge_state_description() {
+        var linked by mutableStateOf(false)
+        set { Box(Modifier.testTag("badge")) { SfLinkBadge(linked) } }
+        fun state() = spoken("badge").map { it.config.getOrNull(SemanticsProperties.StateDescription) }
+        assertEquals(listOf("Looking for the phone"), state())
+        linked = true
+        compose.waitForIdle()
+        assertEquals(listOf("Linked"), state())
+    }
+
+    @Test fun nav_ring_state_description() {
+        set {
+            SfNavBar(
+                listOf(SfNavItem("Shows", SfIcon.Shows), SfNavItem("Trip", SfIcon.Trip, progress = 2 / 3f, stateDescription = "2 of 3 tablets ready")),
+                0, {}, rail = false,
+            )
+        }
+        val tabs = nodes(SemanticsMatcher("is a tab") { it.config.getOrNull(SemanticsProperties.Role) == Role.Tab })
+        assertEquals(listOf(null, "2 of 3 tablets ready"), tabs.map { it.config.getOrNull(SemanticsProperties.StateDescription) })
+    }
+
+    @Test fun warning_card_live_region() {
+        set {
+            SfCard(Modifier.testTag("card").size(300.dp, 100.dp), tone = SfCardTone.Warning, liveRegion = LiveRegionMode.Polite) {
+                SfText("Spare tablet is out of reach.")
+            }
+        }
+        val card = compose.onNodeWithTag("card", useUnmergedTree = true).fetchSemanticsNode()
+        assertEquals(LiveRegionMode.Polite, card.config.getOrNull(SemanticsProperties.LiveRegion))
+    }
+}
+
+private val TEST_ONLY = setOf("Shape", "BackgroundColor", "TestTag")

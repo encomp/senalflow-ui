@@ -1,5 +1,6 @@
 package com.senalflow.ui
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -8,7 +9,24 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.offset
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.unit.toSize
+import androidx.compose.ui.geometry.lerp
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.dp
+import kotlin.math.floor
 import androidx.compose.runtime.remember
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -56,13 +74,23 @@ public val SfNavBarRailInsets: WindowInsets
 /**
  * One destination of an [SfNavBar]: its [label] and [icon]. A [badge] count draws a pill at the icon's top end ("99+"
  * above 99) and the tab reads "label, count"; when the count rises, the icon and pill bump.
+ * A [progress] in 0..1 draws a 2 dp ring around the icon (J30, Trip tab) that fills over
+ * [SfMotion.STATE_CHANGE_LONG_MILLIS] per step; when it reaches 1 the icon bumps once. [stateDescription] is what
+ * TalkBack says about the tab's state, such as "2 of 3 tablets ready".
  */
-public class SfNavItem(public val label: String, public val icon: SfIcon, public val badge: Int? = null)
+public class SfNavItem(
+    public val label: String,
+    public val icon: SfIcon,
+    public val badge: Int? = null,
+    public val progress: Float? = null,
+    public val stateDescription: String? = null,
+)
 
 /**
  * The main navigation (Main and ShowsWide boards): a bottom bar when [rail] is false, a 96 dp column at the start
- * edge when true. [selected] is the index of the current item; its icon sits on a pill that crossfades in and its
- * label turns bold. Each item is a tab in one selectable group for TalkBack ("tab 1 of 2").
+ * edge when true. [selected] is the index of the current item; its icon sits on a pill and its label turns bold. On
+ * the bar the pill crossfades in; on the rail one pill glides between items over [SfMotion.STATE_CHANGE_MILLIS] (J28).
+ * Each item is a tab in one selectable group for TalkBack ("tab 1 of 2").
  * The bar pads only the system insets on the sides it touches (navigation bar at the bottom; the rail pads the system
  * bars and any display cutout at the start edge and the top and bottom), so the caller must not pad those again: beside
  * the rail, consume [SfNavBarRailInsets].
@@ -72,8 +100,26 @@ public fun SfNavBar(items: List<SfNavItem>, selected: Int, onSelect: (Int) -> Un
     val colors = MaterialTheme.colorScheme
     Surface(modifier, color = colors.surfaceContainer) {
         if (rail) {
+            // One pill behind the column, gliding from item to item; at rest it sits where each item's own pill would.
+            val reduced = LocalSfReducedMotion.current
+            val at = remember { Animatable(selected.toFloat()) }
+            LaunchedEffect(selected, reduced) {
+                if (reduced) at.snapTo(selected.toFloat()) else at.animateTo(selected.toFloat(), tween(SfMotion.STATE_CHANGE_MILLIS, easing = SfMotion.easing))
+            }
+            val pills = remember { mutableStateMapOf<Int, Rect>() }
+            var origin by remember { mutableStateOf(Offset.Zero) }
             Column(
                 Modifier
+                    .onPlaced { origin = it.positionInRoot() }
+                    .drawBehind {
+                        if (selected !in items.indices) return@drawBehind
+                        val f = at.value.coerceIn(0f, items.lastIndex.toFloat())
+                        val i = floor(f).toInt()
+                        val from = pills[i] ?: return@drawBehind
+                        val to = pills[minOf(i + 1, items.lastIndex)] ?: from
+                        // The pill's own laid-out size, so at rest it draws exactly as the item's own pill would.
+                        drawRoundRect(colors.primaryContainer, lerp(from.topLeft, to.topLeft, f - i) - origin, from.size, CornerRadius(from.height / 2))
+                    }
                     .fillMaxHeight()
                     // Outside the width, so the items keep their 96 dp beside a bar or cutout.
                     .windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Start + WindowInsetsSides.Vertical))
@@ -83,7 +129,7 @@ public fun SfNavBar(items: List<SfNavItem>, selected: Int, onSelect: (Int) -> Un
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(SfSizes.navRailGap),
             ) {
-                items.forEachIndexed { i, item -> NavItem(item, i == selected, { onSelect(i) }, Modifier.fillMaxWidth()) }
+                items.forEachIndexed { i, item -> NavItem(item, i == selected, { onSelect(i) }, Modifier.fillMaxWidth(), onPill = { pills[i] = it }) }
             }
         } else {
             Row(
@@ -99,32 +145,49 @@ public fun SfNavBar(items: List<SfNavItem>, selected: Int, onSelect: (Int) -> Un
     }
 }
 
+/** One item; [onPill] (the rail) takes the pill's place in the root and draws the pill itself, else the item crossfades its own. */
 @Composable
-private fun NavItem(item: SfNavItem, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
+private fun NavItem(item: SfNavItem, selected: Boolean, onClick: () -> Unit, modifier: Modifier, onPill: ((Rect) -> Unit)? = null) {
     val colors = MaterialTheme.colorScheme
-    val spec = if (LocalSfReducedMotion.current) snap() else tween<Float>(SfMotion.STATE_CHANGE_MILLIS, easing = SfMotion.easing)
+    val reduced = LocalSfReducedMotion.current
+    val spec = if (reduced) snap() else tween<Float>(SfMotion.STATE_CHANGE_MILLIS, easing = SfMotion.easing)
     val pill by animateFloatAsState(if (selected) 1f else 0f, spec, label = "pill")
+    val ringSpec = if (reduced) snap() else tween<Float>(SfMotion.STATE_CHANGE_LONG_MILLIS, easing = SfMotion.easing)
+    val ring by animateFloatAsState(item.progress?.coerceIn(0f, 1f) ?: 0f, ringSpec, label = "ring")
+    val full = (item.progress ?: 0f) >= 1f
     Column(
         modifier
             .heightIn(min = SfSizes.navItemMinHeight)
             .selectable(selected, onClick = onClick, role = Role.Tab)
-            .semantics { if (item.badge != null) contentDescription = "${item.label}, ${badgeText(item.badge)}" }
+            .semantics {
+                if (item.badge != null) contentDescription = "${item.label}, ${badgeText(item.badge)}"
+                if (item.stateDescription != null) stateDescription = item.stateDescription
+            }
             .padding(top = SfSizes.navItemTopPad),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(SfSpacing.xs),
     ) {
         val tint = if (selected) colors.onPrimaryContainer else colors.onSurfaceVariant
         Box(
-            Modifier.size(SfSizes.navPillWidth, SfSizes.navPillHeight).drawBehind {
-                drawRoundRect(colors.primaryContainer, cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.height / 2), alpha = pill)
-            },
+            Modifier.size(SfSizes.navPillWidth, SfSizes.navPillHeight)
+                .then(if (onPill != null) Modifier.onPlaced { onPill(Rect(it.positionInRoot(), it.size.toSize())) } else Modifier)
+                .drawBehind {
+                    if (onPill == null) drawRoundRect(colors.primaryContainer, cornerRadius = CornerRadius(size.height / 2), alpha = pill)
+                    if (item.progress != null) {
+                        // Motion picks board: a ring of radius 17 around the icon, the track under a primary arc from 12 o'clock.
+                        val stroke = Stroke(SfSizes.border.toPx(), cap = StrokeCap.Round)
+                        val r = NAV_RING_RADIUS.toPx()
+                        drawCircle(colors.primaryContainer, r, style = stroke)
+                        if (ring > 0f) drawArc(colors.primary, -90f, 360f * ring, false, center - Offset(r, r), Size(r * 2, r * 2), style = stroke)
+                    }
+                },
             contentAlignment = Alignment.Center,
         ) {
             // A count that rose since the last composition; falling or first showing does not bump.
             val last = remember { intArrayOf(item.badge ?: 0) }
             val rose = (item.badge ?: 0) > last[0]
             SideEffect { last[0] = item.badge ?: 0 }
-            Box(Modifier.size(SfSizes.icon).sfBump(item.badge, rose)) {
+            Box(Modifier.size(SfSizes.icon).sfBump(item.badge, rose).sfBump(full, full)) {
                 SfIconImage(item.icon, null, Modifier.size(SfSizes.icon), tint)
                 if (item.badge != null) NavBadge(item.badge, Modifier.align(Alignment.TopEnd).offset(SfSizes.navBadgeOutX, -SfSizes.navBadgeOutY))
             }
@@ -140,6 +203,8 @@ private fun NavItem(item: SfNavItem, selected: Boolean, onClick: () -> Unit, mod
 
 // The tab's description carries the label and the count, so neither is read a second time.
 private fun Modifier.clearBadgeSemantics(has: Boolean) = if (has) clearAndSetSemantics {} else this
+
+private val NAV_RING_RADIUS = 17.dp
 
 private fun badgeText(count: Int) = if (count > 99) "99+" else count.toString()
 

@@ -36,7 +36,7 @@ public final class com/senalflow/ui/SfButtonVariant : java/lang/Enum {
 }
 
 public final class com/senalflow/ui/SfCardKt {
-	public static final fun SfCard (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment$Horizontal;Lcom/senalflow/ui/SfCardTone;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SfCard-5B2Zugg (Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment$Horizontal;Lcom/senalflow/ui/SfCardTone;Landroidx/compose/ui/semantics/LiveRegionMode;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfCardTone : java/lang/Enum {
@@ -125,6 +125,10 @@ public final class com/senalflow/ui/SfLevelBarsKt {
 	public static final fun SfLevelBars (ZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/senalflow/ui/SfLinkBadgeKt {
+	public static final fun SfLinkBadge (ZLandroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V
+}
+
 public final class com/senalflow/ui/SfLinkIllustrationKt {
 	public static final field SF_LINK_MAX_TABLETS I
 	public static final fun SfLinkIllustration (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/util/Set;ZLandroidx/compose/runtime/Composer;II)V
@@ -147,7 +151,11 @@ public final class com/senalflow/ui/SfMotionSupportKt {
 	public static final fun sfBump (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Z)Landroidx/compose/ui/Modifier;
 	public static final fun sfEnter (Landroidx/compose/ui/Modifier;ILcom/senalflow/ui/SfEnter;)Landroidx/compose/ui/Modifier;
 	public static synthetic fun sfEnter$default (Landroidx/compose/ui/Modifier;ILcom/senalflow/ui/SfEnter;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
+	public static final fun sfExit (Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function0;)Landroidx/compose/ui/Modifier;
+	public static final fun sfFadeThrough (Z)Landroidx/compose/animation/ContentTransform;
+	public static synthetic fun sfFadeThrough$default (ZILjava/lang/Object;)Landroidx/compose/animation/ContentTransform;
 	public static final fun sfProgressSpec (ILandroidx/compose/runtime/Composer;I)Landroidx/compose/animation/core/AnimationSpec;
+	public static final fun sfReducedMotion (Landroidx/compose/runtime/Composer;I)Z
 }
 
 public final class com/senalflow/ui/SfNavBarKt {
@@ -157,11 +165,13 @@ public final class com/senalflow/ui/SfNavBarKt {
 
 public final class com/senalflow/ui/SfNavItem {
 	public static final field $stable I
-	public fun <init> (Ljava/lang/String;Lcom/senalflow/ui/SfIcon;Ljava/lang/Integer;)V
-	public synthetic fun <init> (Ljava/lang/String;Lcom/senalflow/ui/SfIcon;Ljava/lang/Integer;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/lang/String;Lcom/senalflow/ui/SfIcon;Ljava/lang/Integer;Ljava/lang/Float;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/senalflow/ui/SfIcon;Ljava/lang/Integer;Ljava/lang/Float;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getBadge ()Ljava/lang/Integer;
 	public final fun getIcon ()Lcom/senalflow/ui/SfIcon;
 	public final fun getLabel ()Ljava/lang/String;
+	public final fun getProgress ()Ljava/lang/Float;
+	public final fun getStateDescription ()Ljava/lang/String;
 }
 
 public final class com/senalflow/ui/SfPlayButtonKt {
@@ -198,6 +208,11 @@ public final class com/senalflow/ui/SfSkipDirection : java/lang/Enum {
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lcom/senalflow/ui/SfSkipDirection;
 	public static fun values ()[Lcom/senalflow/ui/SfSkipDirection;
+}
+
+public final class com/senalflow/ui/SfSnackbarKt {
+	public static final fun SfSnackbar (Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Ljava/lang/Long;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun sfRecommendedHold (JLandroidx/compose/runtime/Composer;I)Ljava/lang/Long;
 }
 
 public final class com/senalflow/ui/SfStatusDotKt {

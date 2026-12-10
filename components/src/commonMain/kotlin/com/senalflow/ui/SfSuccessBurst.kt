@@ -1,5 +1,6 @@
 package com.senalflow.ui
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -24,7 +25,7 @@ import com.senalflow.ui.tokens.SfSizes
 public fun SfSuccessBurst(modifier: Modifier = Modifier) {
     val colors = MaterialTheme.colorScheme
     val time = rememberOnce(Unit, tween(SfMotion.SUCCESS_MILLIS, easing = LinearEasing))
-    Canvas(modifier.size(SfSizes.successBadge)) {
+    Canvas(modifier.size(SfSizes.successBadge).clearAndSetSemantics {}) {
         val u = 1.dp.toPx()
         val ms = time.value * SfMotion.SUCCESS_MILLIS
         val e = SfMotion.easing

@@ -58,6 +58,8 @@ final object com.senalflow.ui.tokens/SfMotion { // com.senalflow.ui.tokens/SfMot
         final fun <get-ENTER_FIRST_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.ENTER_FIRST_MILLIS.<get-ENTER_FIRST_MILLIS>|<get-ENTER_FIRST_MILLIS>(){}[0]
     final const val ENTER_STAGGER_MILLIS // com.senalflow.ui.tokens/SfMotion.ENTER_STAGGER_MILLIS|{}ENTER_STAGGER_MILLIS[0]
         final fun <get-ENTER_STAGGER_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.ENTER_STAGGER_MILLIS.<get-ENTER_STAGGER_MILLIS>|<get-ENTER_STAGGER_MILLIS>(){}[0]
+    final const val EXIT_MILLIS // com.senalflow.ui.tokens/SfMotion.EXIT_MILLIS|{}EXIT_MILLIS[0]
+        final fun <get-EXIT_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.EXIT_MILLIS.<get-EXIT_MILLIS>|<get-EXIT_MILLIS>(){}[0]
     final const val HALO_MILLIS // com.senalflow.ui.tokens/SfMotion.HALO_MILLIS|{}HALO_MILLIS[0]
         final fun <get-HALO_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.HALO_MILLIS.<get-HALO_MILLIS>|<get-HALO_MILLIS>(){}[0]
     final const val HALO_SPACING_MILLIS // com.senalflow.ui.tokens/SfMotion.HALO_SPACING_MILLIS|{}HALO_SPACING_MILLIS[0]
@@ -86,6 +88,8 @@ final object com.senalflow.ui.tokens/SfMotion { // com.senalflow.ui.tokens/SfMot
         final fun <get-SUCCESS_HOLD_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.SUCCESS_HOLD_MILLIS.<get-SUCCESS_HOLD_MILLIS>|<get-SUCCESS_HOLD_MILLIS>(){}[0]
     final const val SUCCESS_MILLIS // com.senalflow.ui.tokens/SfMotion.SUCCESS_MILLIS|{}SUCCESS_MILLIS[0]
         final fun <get-SUCCESS_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.SUCCESS_MILLIS.<get-SUCCESS_MILLIS>|<get-SUCCESS_MILLIS>(){}[0]
+    final const val UNDO_MILLIS // com.senalflow.ui.tokens/SfMotion.UNDO_MILLIS|{}UNDO_MILLIS[0]
+        final fun <get-UNDO_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.UNDO_MILLIS.<get-UNDO_MILLIS>|<get-UNDO_MILLIS>(){}[0]
 
     final val bob // com.senalflow.ui.tokens/SfMotion.bob|{}bob[0]
         final fun <get-bob>(): androidx.compose.animation.core/InfiniteRepeatableSpec<kotlin/Float> // com.senalflow.ui.tokens/SfMotion.bob.<get-bob>|<get-bob>(){}[0]

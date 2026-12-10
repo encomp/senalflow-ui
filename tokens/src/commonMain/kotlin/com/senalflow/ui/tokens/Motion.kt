@@ -80,6 +80,15 @@ public object SfMotion {
     /** Something new popping in (st-pop): scale 0.55 to 1.08 to 1 with a small turn. */
     public const val POP_MILLIS: Int = 420
 
+    /**
+     * A tile or row leaving after a confirmed delete (st-out): it shrinks to 0.85 while fading out. Phone only (J29):
+     * faster than the tablet's 300 ms floor, so never use it on a tablet screen.
+     */
+    public const val EXIT_MILLIS: Int = 260
+
+    /** How long the Undo snackbar stays, unless the user's accessibility timeout asks for longer. */
+    public const val UNDO_MILLIS: Int = 4000
+
     /** A bottom sheet rises over this long (spec 7: 400 ms). */
     public const val SHEET_MILLIS: Int = 400
 
