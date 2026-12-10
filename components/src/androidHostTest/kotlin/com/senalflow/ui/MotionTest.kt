@@ -25,6 +25,7 @@ import androidx.compose.animation.core.TargetBasedAnimation
 import androidx.compose.animation.core.TweenSpec
 import androidx.compose.animation.core.VectorConverter
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toPixelMap
@@ -81,6 +82,48 @@ class MotionTest {
         compose.mainClock.advanceTimeBy(millis)
         if (name != null) compose.onNodeWithTag(TAG).captureRoboImage("screenshots/motion_$name.png")
         return compose.onNodeWithTag(TAG).captureToImage()
+    }
+
+    /** Draws one gated loop; returns a reader of the value last seen in draw. */
+    private fun gated(reduced: Boolean = false, active: Boolean = true, y: Int = 0): () -> Float {
+        var seen = -2f
+        show(reduced) {
+            val gate = rememberSfLoopGate()
+            val v = gate.loop(SfMotion.breathe, rest = -1f, active = active)
+            Box(Modifier.offset(y = y.dp).then(gate.modifier).size(40.dp).drawBehind { seen = v.value })
+        }
+        return { seen }
+    }
+
+    @Test fun played_is_false_then_true_inside_play_once() {
+        var played = emptyList<Boolean>()
+        show { SfPlayOnce(Unit) { played = played + sfPlayed() } }
+        compose.mainClock.advanceTimeByFrame()
+        assertEquals(listOf(false, true), played.distinct())
+    }
+
+    @Test fun gate_runs_loop_on_screen() {
+        val seen = gated()
+        at(700)
+        assertTrue("running: in 0..1, off rest", seen() in 0f..1f)
+    }
+
+    @Test fun gate_stops_loop_off_screen() {
+        val seen = gated(y = 10_000)
+        at(700)
+        assertEquals(-1f, seen(), 0f)
+    }
+
+    @Test fun gate_stops_loop_under_reduced_motion() {
+        val seen = gated(reduced = true)
+        at(700)
+        assertEquals(-1f, seen(), 0f)
+    }
+
+    @Test fun gate_stops_loop_when_inactive() {
+        val seen = gated(active = false)
+        at(700)
+        assertEquals(-1f, seen(), 0f)
     }
 
     @Test fun link_dots_travel_to_linked_tablets() {
