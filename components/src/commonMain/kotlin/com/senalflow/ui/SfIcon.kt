@@ -17,7 +17,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** The few icons the apps use, drawn from the boards' 24-unit SVGs. */
-public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More, Trip, Download, Sync }
+public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More, Trip, Download, Sync, Star }
 
 /** An icon in the current content color, or [tint]. Decorative when [contentDescription] is null. */
 @Composable
@@ -39,6 +39,7 @@ internal val SfIcon.vector: ImageVector
         SfIcon.Trip -> trip
         SfIcon.Download -> download
         SfIcon.Sync -> sync
+        SfIcon.Star -> star
     }
 
 private fun icon(name: String, stroke: Float? = 2f, block: PathBuilder.() -> Unit): ImageVector =
@@ -123,3 +124,11 @@ private val sync = icon("Sync") {
     moveTo(18f, 3f); verticalLineToRelative(4f); horizontalLineToRelative(-4f)
     moveTo(6f, 21f); verticalLineToRelative(-4f); horizontalLineToRelative(4f)
 }
+
+// Pro board: a five-point star. The filled one is for SfProStar only.
+private val starPath: PathBuilder.() -> Unit = {
+    moveTo(12f, 3f); lineToRelative(2.7f, 5.6f); lineToRelative(6.1f, 0.9f); lineToRelative(-4.4f, 4.3f); lineToRelative(1f, 6.1f)
+    lineTo(12f, 17f); lineToRelative(-5.4f, 2.9f); lineToRelative(1f, -6.1f); lineToRelative(-4.4f, -4.3f); lineToRelative(6.1f, -0.9f); close()
+}
+private val star = icon("Star", block = starPath)
+internal val starFilled: ImageVector = icon("StarFilled", null, starPath)

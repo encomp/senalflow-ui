@@ -219,6 +219,17 @@ class ScreenshotTest {
     @Test fun sfLinkBadge_linked_light() = capture("sfLinkBadge_linked_light") { SfTheme(false) { OnBackground { SfLinkBadge(linked = true) } } }
     @Test fun sfLinkBadge_linked_dark() = capture("sfLinkBadge_linked_dark") { SfTheme(true) { OnBackground { SfLinkBadge(linked = true) } } }
 
+    @Test fun sfProStar_idle_light() = capture("sfProStar_idle_light") { SfTheme(false) { OnBackground { SfProStar(SfProStarState.Idle, "Not bought") } } }
+    @Test fun sfProStar_idle_dark() = capture("sfProStar_idle_dark") { SfTheme(true) { OnBackground { SfProStar(SfProStarState.Idle, "Not bought") } } }
+    @Test fun sfProStar_owned_light() = capture("sfProStar_owned_light") { SfTheme(false) { OnBackground { SfProStar(SfProStarState.Owned, "Pro") } } }
+    @Test fun sfProStar_owned_dark() = capture("sfProStar_owned_dark") { SfTheme(true) { OnBackground { SfProStar(SfProStarState.Owned, "Pro") } } }
+    @Test fun sfProStar_problem_light() = capture("sfProStar_problem_light") { SfTheme(false) { OnBackground { SfProStar(SfProStarState.Problem, "Not bought, payment failed") } } }
+    @Test fun sfProStar_problem_dark() = capture("sfProStar_problem_dark") { SfTheme(true) { OnBackground { SfProStar(SfProStarState.Problem, "Not bought, payment failed") } } }
+    @Test fun sfChip_leadingStar_light() = capture("sfChip_leadingStar_light") { SfTheme(false) { OnBackground { StarChipSample() } } }
+    @Test fun sfChip_leadingStar_dark() = capture("sfChip_leadingStar_dark") { SfTheme(true) { OnBackground { StarChipSample() } } }
+    @Test fun sfIcons_star_light() = capture("sfIcons_star_light") { SfTheme(false) { OnBackground { StarIconSample() } } }
+    @Test fun sfIcons_star_dark() = capture("sfIcons_star_dark") { SfTheme(true) { OnBackground { StarIconSample() } } }
+
     private fun capture(name: String, content: @Composable () -> Unit) = captureStill("screenshots/$name.png", content)
 }
 
@@ -336,6 +347,19 @@ private fun ChipSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSp
     SfChip("Hub on", online = true)
     SfChip("Hub off", online = false)
     SfChip("+1 more")
+}
+
+@Composable
+private fun StarChipSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+    SfChip("PRO", leading = SfIcon.Star)
+    SfChip("Needs Pro", leading = SfIcon.Star)
+    SfChip("Active")
+}
+
+@Composable
+private fun StarIconSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+    SfIconImage(SfIcon.Star, null, Modifier.size(48.dp))
+    SfIconImage(SfIcon.Star, null)
 }
 
 @Composable

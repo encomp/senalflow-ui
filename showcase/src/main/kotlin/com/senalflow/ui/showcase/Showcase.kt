@@ -44,6 +44,8 @@ import com.senalflow.ui.SfCountdownRing
 import com.senalflow.ui.SfLinkLine
 import com.senalflow.ui.SfRouteLine
 import com.senalflow.ui.SfLinkBadge
+import com.senalflow.ui.SfProStar
+import com.senalflow.ui.SfProStarState
 import com.senalflow.ui.SfSnackbar
 import com.senalflow.ui.sfExit
 import com.senalflow.ui.sfFadeThrough
@@ -144,6 +146,7 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfChip("Hub on", online = true)
             SfChip("Hub off", online = false)
             SfChip("+1 more")
+            SfChip("PRO", leading = SfIcon.Star)
         }
         Text("SfCard and SfLinkIllustration", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfCard(Modifier.fillMaxWidth()) {
@@ -284,6 +287,13 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
             SfLinkBadge(firstLink)
             SfButton(if (firstLink) "Wait again" else "Link", { firstLink = !firstLink }, variant = SfButtonVariant.Tonal)
+        }
+        Text("SfProStar and SfIcon.Star", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        var pro by remember { mutableStateOf(SfProStarState.Idle) }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+            SfProStar(pro, pro.name)
+            SfButton("Next state", { pro = SfProStarState.entries[(pro.ordinal + 1) % SfProStarState.entries.size] }, variant = SfButtonVariant.Tonal)
+            SfIconImage(SfIcon.Star, null)
         }
         Text("SfScrollScreen", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfScrollScreen(Modifier.height(260.dp), bottom = { SfButton("Pair a tablet", {}, Modifier.fillMaxWidth()) }) {
