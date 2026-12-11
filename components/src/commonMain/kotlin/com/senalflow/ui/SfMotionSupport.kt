@@ -81,6 +81,34 @@ internal object InstantMotionScheme : MotionScheme {
     override fun <T> slowEffectsSpec(): FiniteAnimationSpec<T> = snap()
 }
 
+/**
+ * Whether the motion here has already played: true inside an [SfPlayOnce] after its first frame (so after a
+ * configuration change or a restored state), when one-shot motion should show its end state.
+ */
+@Composable
+public fun sfPlayed(): Boolean = LocalSfPlayed.current
+
+/** Tells an app-drawn loop whether it is on screen. Attach [modifier] to the thing that loops; see [loop]. */
+public class SfLoopGate internal constructor() {
+    internal val gate = LoopGate()
+
+    /** Attach to the looping node: the loop runs only while any part of it is visible. */
+    public val modifier: Modifier get() = gate.modifier
+}
+
+/** Remembers an [SfLoopGate] for this composition. */
+@Composable
+public fun rememberSfLoopGate(): SfLoopGate = remember { SfLoopGate() }
+
+/**
+ * A looping value from 0 to 1 per [spec] while [active], this gate's [SfLoopGate.modifier] is on screen and motion is
+ * not reduced; otherwise [rest]. Read it in draw or graphicsLayer only (never in composition), so a frame redraws the
+ * node and recomposes nothing.
+ */
+@Composable
+public fun SfLoopGate.loop(spec: InfiniteRepeatableSpec<Float>, rest: Float = 0f, active: Boolean = true): State<Float> =
+    rememberLoop(spec, rest, gate.running(active))
+
 /** Whether a looping component is on screen; loops run only then (no work off screen). */
 internal class LoopGate {
     var onScreen by mutableStateOf(false)

@@ -143,18 +143,26 @@ public final class com/senalflow/ui/SfListItemKt {
 	public static final fun SfListItem (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lcom/senalflow/ui/SfIcon;ZLandroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/senalflow/ui/SfLoopGate {
+	public static final field $stable I
+	public final fun getModifier ()Landroidx/compose/ui/Modifier;
+}
+
 public final class com/senalflow/ui/SfMediaTileKt {
 	public static final fun SfMediaTile (Ljava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfMotionSupportKt {
 	public static final fun SfPlayOnce (Ljava/lang/Object;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+	public static final fun loop (Lcom/senalflow/ui/SfLoopGate;Landroidx/compose/animation/core/InfiniteRepeatableSpec;FZLandroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;
+	public static final fun rememberSfLoopGate (Landroidx/compose/runtime/Composer;I)Lcom/senalflow/ui/SfLoopGate;
 	public static final fun sfBump (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Z)Landroidx/compose/ui/Modifier;
 	public static final fun sfEnter (Landroidx/compose/ui/Modifier;ILcom/senalflow/ui/SfEnter;)Landroidx/compose/ui/Modifier;
 	public static synthetic fun sfEnter$default (Landroidx/compose/ui/Modifier;ILcom/senalflow/ui/SfEnter;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 	public static final fun sfExit (Landroidx/compose/ui/Modifier;ZLkotlin/jvm/functions/Function0;)Landroidx/compose/ui/Modifier;
 	public static final fun sfFadeThrough (Z)Landroidx/compose/animation/ContentTransform;
 	public static synthetic fun sfFadeThrough$default (ZILjava/lang/Object;)Landroidx/compose/animation/ContentTransform;
+	public static final fun sfPlayed (Landroidx/compose/runtime/Composer;I)Z
 	public static final fun sfProgressSpec (ILandroidx/compose/runtime/Composer;I)Landroidx/compose/animation/core/AnimationSpec;
 	public static final fun sfReducedMotion (Landroidx/compose/runtime/Composer;I)Z
 }
