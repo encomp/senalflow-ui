@@ -106,6 +106,7 @@ public final class com/senalflow/ui/SfIcon : java/lang/Enum {
 	public static final field Play Lcom/senalflow/ui/SfIcon;
 	public static final field Settings Lcom/senalflow/ui/SfIcon;
 	public static final field Shows Lcom/senalflow/ui/SfIcon;
+	public static final field Sync Lcom/senalflow/ui/SfIcon;
 	public static final field Tablet Lcom/senalflow/ui/SfIcon;
 	public static final field Trip Lcom/senalflow/ui/SfIcon;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
@@ -183,7 +184,7 @@ public final class com/senalflow/ui/SfNavItem {
 }
 
 public final class com/senalflow/ui/SfPlayButtonKt {
-	public static final fun SfPlayButton (ZLkotlin/jvm/functions/Function0;Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLjava/lang/Float;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SfPlayButton (ZLkotlin/jvm/functions/Function0;Ljava/lang/String;Landroidx/compose/ui/Modifier;ZLjava/lang/Float;Ljava/lang/Integer;ZLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfRouteLineKt {
@@ -242,6 +243,39 @@ public final class com/senalflow/ui/SfStepState : java/lang/Enum {
 
 public final class com/senalflow/ui/SfSuccessBurstKt {
 	public static final fun SfSuccessBurst (Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/senalflow/ui/SfSyncDot {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;FLcom/senalflow/ui/SfSyncDotState;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()F
+	public final fun component4 ()Lcom/senalflow/ui/SfSyncDotState;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;FLcom/senalflow/ui/SfSyncDotState;)Lcom/senalflow/ui/SfSyncDot;
+	public static synthetic fun copy$default (Lcom/senalflow/ui/SfSyncDot;Ljava/lang/String;Ljava/lang/String;FLcom/senalflow/ui/SfSyncDotState;ILjava/lang/Object;)Lcom/senalflow/ui/SfSyncDot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getKey ()Ljava/lang/String;
+	public final fun getLetter ()Ljava/lang/String;
+	public final fun getPosition ()F
+	public final fun getState ()Lcom/senalflow/ui/SfSyncDotState;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/senalflow/ui/SfSyncDotState : java/lang/Enum {
+	public static final field Dropped Lcom/senalflow/ui/SfSyncDotState;
+	public static final field NeedsTap Lcom/senalflow/ui/SfSyncDotState;
+	public static final field Ready Lcom/senalflow/ui/SfSyncDotState;
+	public static final field Together Lcom/senalflow/ui/SfSyncDotState;
+	public static final field Waiting Lcom/senalflow/ui/SfSyncDotState;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/senalflow/ui/SfSyncDotState;
+	public static fun values ()[Lcom/senalflow/ui/SfSyncDotState;
+}
+
+public final class com/senalflow/ui/SfSyncLineKt {
+	public static final fun SfSyncLine (Ljava/util/List;Ljava/util/List;ILjava/lang/String;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfTabletBadgeKt {

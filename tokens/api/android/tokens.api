@@ -104,6 +104,15 @@ public final class com/senalflow/ui/tokens/SfSizes {
 	public final fun getStepBadge-D9Ej5fM ()F
 	public final fun getStepCheck-D9Ej5fM ()F
 	public final fun getSuccessBadge-D9Ej5fM ()F
+	public final fun getSyncCorner-D9Ej5fM ()F
+	public final fun getSyncDot-D9Ej5fM ()F
+	public final fun getSyncDotLetter-D9Ej5fM ()F
+	public final fun getSyncDotRing-D9Ej5fM ()F
+	public final fun getSyncDrop-D9Ej5fM ()F
+	public final fun getSyncPadBottom-D9Ej5fM ()F
+	public final fun getSyncPadSide-D9Ej5fM ()F
+	public final fun getSyncPadTop-D9Ej5fM ()F
+	public final fun getSyncTrack-D9Ej5fM ()F
 	public final fun getTabletBadge-D9Ej5fM ()F
 	public final fun getTabletBadgeLetter-D9Ej5fM ()F
 	public final fun getTitleTileBadgeGap-D9Ej5fM ()F
@@ -126,6 +135,7 @@ public final class com/senalflow/ui/tokens/SfSpacing {
 public final class com/senalflow/ui/tokens/SfTextSizes {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/senalflow/ui/tokens/SfTextSizes;
+	public final fun getPlayCount-XSAIIZE ()J
 	public final fun getTileSupporting-XSAIIZE ()J
 	public final fun getTileTitle-XSAIIZE ()J
 }

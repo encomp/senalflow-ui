@@ -17,7 +17,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** The few icons the apps use, drawn from the boards' 24-unit SVGs. */
-public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More, Trip, Download }
+public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More, Trip, Download, Sync }
 
 /** An icon in the current content color, or [tint]. Decorative when [contentDescription] is null. */
 @Composable
@@ -38,6 +38,7 @@ internal val SfIcon.vector: ImageVector
         SfIcon.More -> more
         SfIcon.Trip -> trip
         SfIcon.Download -> download
+        SfIcon.Sync -> sync
     }
 
 private fun icon(name: String, stroke: Float? = 2f, block: PathBuilder.() -> Unit): ImageVector =
@@ -113,4 +114,12 @@ private fun PathBuilder.circle(cx: Float, cy: Float, r: Float) {
     arcTo(r, r, 0f, true, true, cx + r, cy)
     arcTo(r, r, 0f, true, true, cx - r, cy)
     close()
+}
+
+// Together board: two arrows chasing round a circle.
+private val sync = icon("Sync") {
+    moveTo(4f, 12f); arcToRelative(8f, 8f, 0f, false, true, 14f, -5.3f)
+    moveTo(20f, 12f); arcToRelative(8f, 8f, 0f, false, true, -14f, 5.3f)
+    moveTo(18f, 3f); verticalLineToRelative(4f); horizontalLineToRelative(-4f)
+    moveTo(6f, 21f); verticalLineToRelative(-4f); horizontalLineToRelative(4f)
 }

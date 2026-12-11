@@ -82,4 +82,7 @@ public object SfTextSizes {
 
     /** A title tile's service line. */
     public val tileSupporting: TextUnit = 13.sp
+
+    /** The 3-2-1 count on the play button. */
+    public val playCount: TextUnit = 64.sp
 }
