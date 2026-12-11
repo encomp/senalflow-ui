@@ -167,6 +167,7 @@ class ScreenshotTest {
     @Test fun sfNavBar_bar_light() = capture("sfNavBar_bar_light") { SfTheme(false) { OnBackground { Box(Modifier.width(360.dp)) { NavSample(rail = false) } } } }
     @Test fun sfNavBar_bar_dark() = capture("sfNavBar_bar_dark") { SfTheme(true) { OnBackground { Box(Modifier.width(360.dp)) { NavSample(rail = false) } } } }
     @Test fun sfNavBar_rail_light() = capture("sfNavBar_rail_light") { SfTheme(false) { OnBackground { Box(Modifier.height(240.dp)) { NavSample(rail = true) } } } }
+    @Test fun sfNavBar_rail_fontScale2() = capture("sfNavBar_rail_fontScale2") { SfTheme(false) { OnBackground { Scaled4Rail() } } }
     @Test fun sfNavBar_rail_dark() = capture("sfNavBar_rail_dark") { SfTheme(true) { OnBackground { Box(Modifier.height(240.dp)) { NavSample(rail = true) } } } }
 
     @Test fun sfSkipButton_light() = capture("sfSkipButton_light") { SfTheme(false) { OnBackground { SkipSample() } } }
@@ -538,5 +539,13 @@ private fun AllColorsTileSample() = Column(verticalArrangement = Arrangement.spa
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun Scaled4Rail() {
+    val d = LocalDensity.current
+    CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = 2f)) {
+        Box(Modifier.height(440.dp)) { SfNavBar(RAIL_FOUR, selected = 0, onSelect = {}, rail = true) }
     }
 }

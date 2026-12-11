@@ -7,7 +7,14 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.performClick
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -44,6 +51,21 @@ class SfNavBarSemanticsTest {
         }
     }
 
+    @Test fun rail_labels_stay_on_one_line_at_font_scale_2() {
+        compose.setContent {
+            val d = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = 2f)) {
+                SfTheme(darkTheme = false) { SfNavBar(RAIL_FOUR, 0, {}, rail = true) }
+            }
+        }
+        for (label in RAIL_FOUR.map { it.label }) {
+            val results = ArrayList<TextLayoutResult>()
+            compose.onNodeWithText(label).fetchSemanticsNode().config[SemanticsActions.GetTextLayoutResult].action?.invoke(results)
+            assertEquals(label, 1, results.single().lineCount)
+            assertFalse(label, results.single().didOverflowWidth)
+        }
+    }
+
     @Test fun badge_is_read_with_label() {
         compose.setContent {
             SfTheme(darkTheme = false) {
@@ -56,3 +78,5 @@ class SfNavBarSemanticsTest {
         assertEquals(listOf(listOf("Shows"), listOf(), listOf()), tabs.map { it.config.getOrNull(SemanticsProperties.Text)?.map { t -> t.text } ?: listOf() })
     }
 }
+
+internal val RAIL_FOUR = listOf(SfNavItem("Shows", SfIcon.Shows), SfNavItem("Tablets", SfIcon.Tablet), SfNavItem("Trip", SfIcon.Trip), SfNavItem("Settings", SfIcon.Shows))

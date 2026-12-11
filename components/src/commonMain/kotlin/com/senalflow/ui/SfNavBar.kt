@@ -26,6 +26,8 @@ import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.text.TextAutoSize
 import kotlin.math.floor
 import androidx.compose.runtime.remember
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -196,6 +198,10 @@ private fun NavItem(item: SfNavItem, selected: Boolean, onClick: () -> Unit, mod
             item.label,
             Modifier.clearBadgeSemantics(item.badge != null),
             color = tint,
+            // One line, shrunk to the item's width (down to 8 sp) so a label never breaks inside a word at large font scales.
+            softWrap = false,
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = MaterialTheme.typography.labelMedium.fontSize),
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium),
         )
     }
