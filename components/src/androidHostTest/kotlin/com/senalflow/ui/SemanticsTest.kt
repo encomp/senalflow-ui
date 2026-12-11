@@ -194,6 +194,25 @@ class SemanticsTest {
         assertTrue("no node reads 2", nodes(hasText("2")).isEmpty())
         assertEquals(1, nodes(SemanticsMatcher("says Pause all") { it.config.getOrNull(SemanticsProperties.ContentDescription) == listOf("Pause all") }).size)
     }
+
+    @Test fun pro_star_state_description() {
+        var state by mutableStateOf(SfProStarState.Idle)
+        set { Box(Modifier.testTag("star")) { SfProStar(state, if (state == SfProStarState.Owned) "Pro" else "Not bought") } }
+        // One node says the state; the star icon inside is cleared.
+        fun said() = spoken("star").map { it.config.getOrNull(SemanticsProperties.StateDescription) to it.config.getOrNull(SemanticsProperties.ContentDescription) }
+        assertEquals(listOf("Not bought" to null), said())
+        state = SfProStarState.Owned
+        compose.waitForIdle()
+        assertEquals(listOf("Pro" to null), said())
+    }
+
+    @Test fun chip_leading_icon_is_decorative() {
+        set { Box(Modifier.testTag("chip")) { SfChip("Needs Pro", leading = SfIcon.Star) } }
+        // The text says it all: nothing but the text is read (the pill's Surface adds only its container node).
+        val nodes = spoken("chip")
+        assertEquals(listOf("Needs Pro"), nodes.mapNotNull { n -> n.config.getOrNull(SemanticsProperties.Text) }.flatten().map { it.text })
+        assertTrue(nodes.none { SemanticsProperties.ContentDescription in it.config || SemanticsProperties.Role in it.config })
+    }
 }
 
 private val TEST_ONLY = setOf("Shape", "BackgroundColor", "TestTag")

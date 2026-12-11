@@ -1136,6 +1136,77 @@ class MotionTest {
         val a = at(600)
         assertTrue("no halo", a.same(at(600)) && a.same(at(1200)))
     }
+
+    // B23: the Pro star tile.
+    private var proState by mutableStateOf(SfProStarState.Idle)
+
+    private fun proStar(start: SfProStarState, reduced: Boolean = false) {
+        proState = start
+        show(reduced) { SfProStar(proState, "Pro") }
+    }
+
+    /** The owned star's white fill, in pixels. */
+    private fun whiteCount(img: ImageBitmap): Int {
+        val m = img.toPixelMap()
+        var n = 0
+        for (x in 0 until img.width) for (y in 0 until img.height) if (m[x, y] == Color.White) n++
+        return n
+    }
+
+    @Test fun pro_star_still_when_idle() {
+        proStar(SfProStarState.Idle)
+        val first = at(0)
+        assertTrue("still over 2400 ms", listOf(600L, 600L, 600L, 600L).all { at(it).same(first) })
+    }
+
+    @Test fun pro_star_breathes_while_waiting() {
+        proStar(SfProStarState.Waiting)
+        val rest = at(0)
+        assertFalse("breathing", rest.same(at(1400, "pro_star_waiting_1400ms")))
+        change { proState = SfProStarState.Problem }
+        val problem = at(16)
+        assertTrue("still once it failed", problem.same(at(1400)))
+    }
+
+    @Test fun pro_star_owned_bumps_once() {
+        proStar(SfProStarState.Waiting)
+        change { proState = SfProStarState.Owned } // one 16 ms frame
+        at(176) // 192 ms in
+        val peakFrame = (0..3).map { at(16) }
+        val settled = at(3000) // the ring is long gone
+        val rest = whiteCount(settled)
+        val peak = peakFrame.maxOf { whiteCount(it) }
+        // Area grows by 1.3 squared, less the anti-aliased edge.
+        assertTrue("1.3 at about 210 ms: $peak of $rest", peak.toFloat() / rest in 1.5f..1.75f)
+        assertTrue("still for 3 s", settled.same(at(1000)) && settled.same(at(2000)))
+    }
+
+    @Test fun pro_star_owned_settles_at_420_ms() {
+        proStar(SfProStarState.Waiting)
+        change { proState = SfProStarState.Owned }
+        // The bump starts a frame after the change, so this is 420 ms into it.
+        val at420 = at(420, "pro_star_owned_420ms")
+        val settled = whiteCount(at(3000))
+        val now = whiteCount(at420)
+        // Within a pixel or two: the last frame's easing tail.
+        assertTrue("scale 1 at 420 ms: $now of $settled", kotlin.math.abs(now - settled) <= settled / 200)
+    }
+
+    @Test fun pro_star_still_when_first_composed_owned() {
+        proStar(SfProStarState.Owned)
+        val first = at(0)
+        assertTrue(first.same(at(1200)) && first.same(at(3000)))
+    }
+
+    @Test fun pro_star_no_motion_reduced() {
+        proStar(SfProStarState.Waiting, reduced = true)
+        val waiting = at(0)
+        assertTrue("no breathe", waiting.same(at(1400)))
+        change { proState = SfProStarState.Owned }
+        val owned = at(0)
+        assertFalse("owned shows at once", owned.same(waiting))
+        assertTrue("no bump, no ring", owned.same(at(210)) && owned.same(at(3000)))
+    }
 }
 
 private const val TAG = "motion"
