@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInRoot
@@ -177,22 +178,24 @@ public fun SfSplashHost(
 }
 
 /**
- * The splash itself, playing [length] once from its start; [onDone] at the end. It covers what is under it, takes its
- * taps and is hidden from TalkBack. Reduced motion shows it drawn, then one fade. Apps use [SfSplashHost].
+ * The splash itself, playing [length] once from its start; [onDone] at the end. It covers what is under it and is
+ * hidden from TalkBack; a tap on it skips straight to the hand-off. Reduced motion shows it drawn, then one fade. Apps use [SfSplashHost].
  */
 @Composable
 public fun SfSplash(style: SfSplashStyle, length: SfSplashLength, onDone: () -> Unit, modifier: Modifier = Modifier) {
     val reduced = sfReducedMotion()
     var millis by remember { mutableIntStateOf(0) }
+    var skipped by remember { mutableIntStateOf(0) } // added by a tap
     val finish by rememberUpdatedState(onDone)
     LaunchedEffect(Unit) {
         val start = withFrameMillis { it }
         val end = sfSplashEnd(length, reduced)
-        while (millis < end) millis = withFrameMillis { (it - start).toInt() }
+        while (millis < end) millis = withFrameMillis { (it - start).toInt() } + skipped
         finish()
     }
     val frame by remember(length, reduced) { derivedStateOf { sfSplashFrame(millis, length, reduced, style.name.length) } }
-    SfSplashScene(style, LocalSfSplashTarget.current, length, modifier) { frame }
+    val skip = { skipped += maxOf(0, sfSplashSkipTo(length, reduced) - millis) }
+    SfSplashScene(style, LocalSfSplashTarget.current, length, modifier, onTap = skip) { frame }
 }
 
 /** The splash at whatever moment [frame] gives; values are read in layout and draw only, so nothing recomposes per frame. */
@@ -202,6 +205,7 @@ internal fun SfSplashScene(
     target: SfSplashTarget?,
     length: SfSplashLength,
     modifier: Modifier = Modifier,
+    onTap: () -> Unit = {},
     frame: () -> SfSplashFrame,
 ) {
     val marks = remember(style.mark) { MarkDrawing(style.mark) }
@@ -214,7 +218,8 @@ internal fun SfSplashScene(
             .fillMaxSize()
             .testTag(SPLASH_TAG)
             .clearAndSetSemantics {}
-            .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
+            // Takes every touch, so nothing reaches the screen under it; a tap skips ahead.
+            .pointerInput(Unit) { detectTapGestures { onTap() } }
             .onPlaced { places.root = it.positionInRoot() }
             .graphicsLayer {
                 val f = frame()

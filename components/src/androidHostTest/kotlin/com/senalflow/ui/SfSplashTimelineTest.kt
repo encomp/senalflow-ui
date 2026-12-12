@@ -69,14 +69,14 @@ class SfSplashTimelineTest {
         assertTrue(at(240 + 144, Short).nod > 1.03f)
     }
 
-    @Test fun short_hands_off_at_580_and_ends_at_1100() {
-        assertEquals(0f, at(579, Short).handoff, 0f)
-        assertEquals(1f, at(1100, Short).handoff, 0f)
-        assertEquals(1100, sfSplashEnd(Short, reduced = false))
+    @Test fun short_hands_off_at_480_and_ends_at_1000() {
+        assertEquals(0f, at(479, Short).handoff, 0f)
+        assertEquals(1f, at(1000, Short).handoff, 0f)
+        assertEquals(1000, sfSplashEnd(Short, reduced = false))
     }
 
     @Test fun short_letters_fade_without_rising() {
-        for (ms in 0..1100 step 20) {
+        for (ms in 0..1000 step 20) {
             val f = at(ms, Short)
             assertEquals(0f, f.letterRise(7), 0f)
             assertEquals(f.markAlpha, f.letterAlpha(7), 0f)

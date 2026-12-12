@@ -10,7 +10,7 @@ public enum class SfSplashLength(
     internal val handoffAt: Int,
 ) {
     Full(landAt = POP_MILLIS + TRAVEL_MILLIS, handoffAt = 2100),
-    Short(landAt = SHORT_IN_MILLIS, handoffAt = 580),
+    Short(landAt = SHORT_IN_MILLIS, handoffAt = 480),
 }
 
 private const val POP_MILLIS = 250
@@ -32,6 +32,9 @@ private const val NOD_PEAK = 1.04f
 /** When the splash of [length] is over, in milliseconds. Reduced motion is one fade for both. */
 public fun sfSplashEnd(length: SfSplashLength, reduced: Boolean): Int =
     if (reduced) REDUCED_FADE_AT + SfMotion.STATE_CHANGE_MILLIS else length.handoffAt + HANDOFF_MILLIS
+
+/** A tap skips to here: the start of the hand-off, or of reduced motion's fade; never backwards. */
+internal fun sfSplashSkipTo(length: SfSplashLength, reduced: Boolean): Int = if (reduced) REDUCED_FADE_AT else length.handoffAt
 
 /**
  * The splash at [millis] since it started: every value the drawing needs, so a test can check any moment and a

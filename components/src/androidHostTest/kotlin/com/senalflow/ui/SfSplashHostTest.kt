@@ -55,8 +55,7 @@ class SfSplashHostTest {
         compose.mainClock.advanceTimeByFrame()
         assertTrue(memory.fullPlayed())
         compose.mainClock.advanceTimeBy(2000)
-        tap()
-        assertEquals(0, taps)
+        assertEquals(0, done)
         compose.mainClock.advanceTimeBy(700)
         tap()
         assertEquals(1, taps)
@@ -65,11 +64,9 @@ class SfSplashHostTest {
     @Test fun later_opens_play_short() {
         show(memory = FakeSplashMemory(played = true))
         compose.mainClock.advanceTimeBy(900)
-        tap()
-        assertEquals(0, taps)
-        compose.mainClock.advanceTimeBy(300)
-        tap()
-        assertEquals(1, taps)
+        assertEquals(0, done)
+        compose.mainClock.advanceTimeBy(200)
+        assertEquals(1, done)
     }
 
     @Test fun no_splash_when_play_is_false() {
@@ -78,6 +75,17 @@ class SfSplashHostTest {
         tap()
         assertEquals(1, taps)
         assertEquals(1, done)
+    }
+
+    @Test fun a_tap_skips_to_the_handoff_and_never_reaches_the_screen() {
+        show()
+        compose.mainClock.advanceTimeBy(500)
+        compose.onNodeWithTag(SPLASH_TAG).performClick()
+        assertEquals(0, taps)
+        compose.mainClock.advanceTimeBy(600) // the 520 ms hand-off, not the 2.1 s left
+        assertEquals(1, done)
+        tap()
+        assertEquals(1, taps)
     }
 
     @Test fun on_done_waits_for_the_end() {
@@ -130,8 +138,7 @@ class SfSplashHostTest {
     @Test fun reduced_motion_ends_at_1300() {
         show(reduced = true)
         compose.mainClock.advanceTimeBy(1200)
-        tap()
-        assertEquals(0, taps)
+        assertEquals(0, done)
         compose.mainClock.advanceTimeBy(150)
         tap()
         assertEquals(1, taps)
