@@ -23,6 +23,9 @@ public object SfMotion {
     /** CSS ease-in-out, cubic-bezier(0.42, 0, 0.58, 1): the easing of every looping effect. */
     public val loopEasing: Easing = CubicBezierEasing(0.42f, 0f, 0.58f, 1f)
 
+    /** A soft overshoot, cubic-bezier(0.34, 1.56, 0.64, 1): a dot popping in or settling after a bounce. */
+    public val spring: Easing = CubicBezierEasing(0.34f, 1.56f, 0.64f, 1f)
+
     public const val PRESS_MILLIS: Int = 160
     public const val STATE_CHANGE_MILLIS: Int = 300
     public const val STATE_CHANGE_LONG_MILLIS: Int = 500

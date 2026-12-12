@@ -45,6 +45,7 @@ public final class com/senalflow/ui/tokens/SfMotion {
 	public final fun getPing ()Landroidx/compose/animation/core/InfiniteRepeatableSpec;
 	public final fun getProgressEasing ()Landroidx/compose/animation/core/Easing;
 	public final fun getScan ()Landroidx/compose/animation/core/InfiniteRepeatableSpec;
+	public final fun getSpring ()Landroidx/compose/animation/core/Easing;
 	public final fun getTwitch ()Landroidx/compose/animation/core/InfiniteRepeatableSpec;
 	public final fun halo (I)Landroidx/compose/animation/core/InfiniteRepeatableSpec;
 	public final fun levelBar (I)Landroidx/compose/animation/core/InfiniteRepeatableSpec;
@@ -100,6 +101,8 @@ public final class com/senalflow/ui/tokens/SfSizes {
 	public final fun getSheetMaxWidth-D9Ej5fM ()F
 	public final fun getSkipButton-D9Ej5fM ()F
 	public final fun getSkipIcon-D9Ej5fM ()F
+	public final fun getSplashLetterRise-D9Ej5fM ()F
+	public final fun getSplashMark-D9Ej5fM ()F
 	public final fun getStatusDot-D9Ej5fM ()F
 	public final fun getStepBadge-D9Ej5fM ()F
 	public final fun getStepCheck-D9Ej5fM ()F
