@@ -4,12 +4,14 @@ import androidx.activity.ComponentActivity
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import com.senalflow.ui.tokens.SfSizes
 import org.junit.Assert.assertEquals
@@ -36,8 +38,8 @@ class SfPlayButtonTest {
         var track = Color.Unspecified
         compose.mainClock.autoAdvance = false
         compose.setContent {
-            SideEffect { compositions++ }
             SfTheme(darkTheme = false) {
+                SideEffect { compositions++ }
                 primary = MaterialTheme.colorScheme.primary
                 track = MaterialTheme.colorScheme.surfaceContainerHigh
                 SfPlayButton(playing = true, onClick = {}, contentDescription = "Pause", Modifier.testTag("play"), progress = { progress.floatValue }, still = true)
@@ -56,10 +58,17 @@ class SfPlayButtonTest {
         assertEquals(false to false, ringAt())
         for ((value, expected) in listOf(0.5f to (true to false), 1f to (true to true))) {
             progress.floatValue = value
+            Snapshot.sendApplyNotifications() // the clock is held, so nothing else tells the recomposer
             compose.mainClock.advanceTimeByFrame()
             assertEquals("ring at $value", expected, ringAt())
         }
         assertEquals("caller recomposed while the ring moved", 1, compositions)
+    }
+
+    // Source compatibility: an explicit null still picks the Float overload (an empty ring); this must keep compiling.
+    @Test fun null_progress_compiles() {
+        compose.setContent { SfTheme(darkTheme = false) { SfPlayButton(playing = false, onClick = {}, contentDescription = "Play", progress = null, still = true) } }
+        compose.onNodeWithContentDescription("Play").assertExists()
     }
 
     private fun dist(a: Color, b: Color) = abs(a.red - b.red) + abs(a.green - b.green) + abs(a.blue - b.blue)
