@@ -12,6 +12,7 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
@@ -129,6 +130,9 @@ private class SplashTargetNode : Modifier.Node(), CompositionLocalConsumerModifi
 
 internal const val SPLASH_TAG: String = "SfSplash"
 
+/** A slow frame (the app still starting, often on a Fire tablet) moves the splash at most 50 ms, so it slows, never skips. */
+internal fun sfSplashAdvance(millis: Int, frameMillis: Long): Int = millis + frameMillis.coerceIn(0, 50).toInt()
+
 // Set once per process: a second activity (Back, then reopen) shows no splash (design 2026-12-12).
 private var playedInProcess = false
 
@@ -169,13 +173,16 @@ public fun SfSplashHost(
     val finish by rememberUpdatedState(onDone)
     if (!playing) LaunchedEffect(Unit) { finish() }
     val target = remember { SfSplashTarget() }
-    CompositionLocalProvider(LocalSfSplashTarget provides target) {
+    CompositionLocalProvider(LocalSfSplashTarget provides target, LocalSfSplashShowing provides playing) {
         Box(Modifier.fillMaxSize()) {
             content()
             if (playing && length != null) SfSplash(style, length, onDone = { playing = false })
         }
     }
 }
+
+/** True while [SfSplashHost]'s splash covers the app: a screen that asks for a permission when shown waits for false. */
+public val LocalSfSplashShowing: ProvidableCompositionLocal<Boolean> = compositionLocalOf { false }
 
 /**
  * The splash itself, playing [length] once from its start; [onDone] at the end. It covers what is under it and is
@@ -185,16 +192,19 @@ public fun SfSplashHost(
 public fun SfSplash(style: SfSplashStyle, length: SfSplashLength, onDone: () -> Unit, modifier: Modifier = Modifier) {
     val reduced = sfReducedMotion()
     var millis by remember { mutableIntStateOf(0) }
-    var skipped by remember { mutableIntStateOf(0) } // added by a tap
     val finish by rememberUpdatedState(onDone)
     LaunchedEffect(Unit) {
-        val start = withFrameMillis { it }
+        var last = withFrameMillis { it }
         val end = sfSplashEnd(length, reduced)
-        while (millis < end) millis = withFrameMillis { (it - start).toInt() } + skipped
+        while (millis < end) {
+            val now = withFrameMillis { it }
+            millis = sfSplashAdvance(millis, now - last)
+            last = now
+        }
         finish()
     }
     val frame by remember(length, reduced) { derivedStateOf { sfSplashFrame(millis, length, reduced, style.name.length) } }
-    val skip = { skipped += maxOf(0, sfSplashSkipTo(length, reduced) - millis) }
+    val skip = { millis = maxOf(millis, sfSplashSkipTo(length, reduced)) }
     SfSplashScene(style, LocalSfSplashTarget.current, length, modifier, onTap = skip) { frame }
 }
 

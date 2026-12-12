@@ -105,4 +105,9 @@ class SfSplashTimelineTest {
             assertEquals(1300, sfSplashEnd(length, reduced = true))
         }
     }
+
+    @Test fun a_slow_frame_moves_the_splash_at_most_50_ms() {
+        assertEquals(116, sfSplashAdvance(100, 16))
+        assertEquals(150, sfSplashAdvance(100, 900))
+    }
 }

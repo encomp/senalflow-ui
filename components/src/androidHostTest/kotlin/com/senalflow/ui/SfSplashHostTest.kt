@@ -88,6 +88,20 @@ class SfSplashHostTest {
         assertEquals(1, taps)
     }
 
+    @Test fun content_knows_while_the_splash_shows() {
+        var showing: Boolean? = null
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            SfTheme(darkTheme = false, reducedMotion = false) {
+                SfSplashHost(sampleStyle(), play = true, FakeSplashMemory(played = true), onDone = {}) { showing = LocalSfSplashShowing.current }
+            }
+        }
+        compose.mainClock.advanceTimeBy(100)
+        assertEquals(true, showing)
+        compose.mainClock.advanceTimeBy(1200)
+        assertEquals(false, showing)
+    }
+
     @Test fun on_done_waits_for_the_end() {
         show()
         compose.mainClock.advanceTimeBy(2600)

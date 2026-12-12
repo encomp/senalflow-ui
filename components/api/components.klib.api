@@ -290,6 +290,8 @@ final class com.senalflow.ui/SfSyncDot { // com.senalflow.ui/SfSyncDot|null[0]
 final const val com.senalflow.ui/SF_LINK_MAX_TABLETS // com.senalflow.ui/SF_LINK_MAX_TABLETS|{}SF_LINK_MAX_TABLETS[0]
     final fun <get-SF_LINK_MAX_TABLETS>(): kotlin/Int // com.senalflow.ui/SF_LINK_MAX_TABLETS.<get-SF_LINK_MAX_TABLETS>|<get-SF_LINK_MAX_TABLETS>(){}[0]
 
+final val com.senalflow.ui/LocalSfSplashShowing // com.senalflow.ui/LocalSfSplashShowing|{}LocalSfSplashShowing[0]
+    final fun <get-LocalSfSplashShowing>(): androidx.compose.runtime/ProvidableCompositionLocal<kotlin/Boolean> // com.senalflow.ui/LocalSfSplashShowing.<get-LocalSfSplashShowing>|<get-LocalSfSplashShowing>(){}[0]
 final val com.senalflow.ui/LocalSfSplashTarget // com.senalflow.ui/LocalSfSplashTarget|{}LocalSfSplashTarget[0]
     final fun <get-LocalSfSplashTarget>(): androidx.compose.runtime/ProvidableCompositionLocal<com.senalflow.ui/SfSplashTarget?> // com.senalflow.ui/LocalSfSplashTarget.<get-LocalSfSplashTarget>|<get-LocalSfSplashTarget>(){}[0]
 final val com.senalflow.ui/SfNavBarRailInsets // com.senalflow.ui/SfNavBarRailInsets|{}SfNavBarRailInsets[0]

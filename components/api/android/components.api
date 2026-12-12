@@ -276,6 +276,7 @@ public final class com/senalflow/ui/SfSplashHandoff$Iris : com/senalflow/ui/SfSp
 public final class com/senalflow/ui/SfSplashKt {
 	public static final fun SfSplash (Lcom/senalflow/ui/SfSplashStyle;Lcom/senalflow/ui/SfSplashLength;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun SfSplashHost (Lcom/senalflow/ui/SfSplashStyle;ZLcom/senalflow/ui/SfSplashMemory;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+	public static final fun getLocalSfSplashShowing ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 	public static final fun getLocalSfSplashTarget ()Landroidx/compose/runtime/ProvidableCompositionLocal;
 	public static final fun sfSplashTarget (Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
 }
