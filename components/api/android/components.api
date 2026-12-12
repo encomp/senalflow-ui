@@ -257,12 +257,61 @@ public final class com/senalflow/ui/SfSplashFrame {
 	public final fun letterRise (I)F
 }
 
+public abstract interface class com/senalflow/ui/SfSplashHandoff {
+}
+
+public final class com/senalflow/ui/SfSplashHandoff$FlyToTile : com/senalflow/ui/SfSplashHandoff {
+	public static final field $stable I
+	public synthetic fun <init> (JFLkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/senalflow/ui/SfSplashHandoff$Iris : com/senalflow/ui/SfSplashHandoff {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/senalflow/ui/SfSplashHandoff$Iris;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/senalflow/ui/SfSplashKt {
+	public static final fun SfSplash (Lcom/senalflow/ui/SfSplashStyle;Lcom/senalflow/ui/SfSplashLength;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SfSplashHost (Lcom/senalflow/ui/SfSplashStyle;ZLcom/senalflow/ui/SfSplashMemory;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+	public static final fun getLocalSfSplashTarget ()Landroidx/compose/runtime/ProvidableCompositionLocal;
+	public static final fun sfSplashTarget (Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;
+}
+
 public final class com/senalflow/ui/SfSplashLength : java/lang/Enum {
 	public static final field Full Lcom/senalflow/ui/SfSplashLength;
 	public static final field Short Lcom/senalflow/ui/SfSplashLength;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public static fun valueOf (Ljava/lang/String;)Lcom/senalflow/ui/SfSplashLength;
 	public static fun values ()[Lcom/senalflow/ui/SfSplashLength;
+}
+
+public final class com/senalflow/ui/SfSplashMark {
+	public static final field $stable I
+	public synthetic fun <init> (FLandroidx/compose/ui/graphics/Path;JFFJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public abstract interface class com/senalflow/ui/SfSplashMemory {
+	public abstract fun fullPlayed ()Z
+	public abstract fun markFullPlayed ()V
+}
+
+public final class com/senalflow/ui/SfSplashMemory_androidKt {
+	public static final fun sfSplashMemory (Landroid/content/Context;)Lcom/senalflow/ui/SfSplashMemory;
+}
+
+public final class com/senalflow/ui/SfSplashStyle {
+	public static final field $stable I
+	public synthetic fun <init> (JJJLjava/lang/String;Lcom/senalflow/ui/SfSplashMark;Lcom/senalflow/ui/SfSplashHandoff;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/senalflow/ui/SfSplashTarget {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun getTile ()Landroidx/compose/ui/geometry/Rect;
+	public final fun setTile (Landroidx/compose/ui/geometry/Rect;)V
 }
 
 public final class com/senalflow/ui/SfSplashTimelineKt {

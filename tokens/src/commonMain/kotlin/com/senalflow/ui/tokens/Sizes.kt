@@ -142,4 +142,10 @@ public object SfSizes {
 
     /** A sync dot's letter, in dp so it does not grow with the font scale. */
     public val syncDotLetter: Dp = 13.dp
+
+    /** The mark on a splash screen (SfSplash): its whole grid, centred. */
+    public val splashMark: Dp = 200.dp
+
+    /** How far a splash name's letters rise as they arrive. */
+    public val splashLetterRise: Dp = 14.dp
 }

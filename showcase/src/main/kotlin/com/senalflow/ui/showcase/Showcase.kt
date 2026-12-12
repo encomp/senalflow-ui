@@ -1,5 +1,13 @@
 package com.senalflow.ui.showcase
 
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.runtime.key
+import com.senalflow.ui.SfSplashStyle
+import com.senalflow.ui.SfSplashMark
+import com.senalflow.ui.SfSplashLength
+import com.senalflow.ui.SfSplashHandoff
+import com.senalflow.ui.SfSplash
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -314,6 +322,18 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
                 }
             }
         }
+        Text("SfSplash", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        var splash by remember { mutableStateOf<SfSplashLength?>(null) }
+        Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+            SfButton("Play the full splash", { splash = SfSplashLength.Full }, variant = SfButtonVariant.Tonal)
+            SfButton("Play the short one", { splash = SfSplashLength.Short }, variant = SfButtonVariant.Tonal)
+        }
+        splash?.let { length ->
+            // A real app wraps its content in SfSplashHost; here a box stands in for the screen.
+            Box(Modifier.fillMaxWidth().height(380.dp).background(colors.surfaceContainerHighest)) {
+                key(length) { SfSplash(sampleSplash(colors), length, onDone = { splash = null }) }
+            }
+        }
         Text("SfDialog", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfButton("Show the confirm dialog", { showDialog = true }, variant = SfButtonVariant.Tonal)
         if (showDialog) {
@@ -356,3 +376,20 @@ private fun Swatch(name: String, color: Color) {
 }
 
 private fun hex(color: Color) = "#" + (color.toArgb() and 0xFFFFFF).toString(16).uppercase().padStart(6, '0')
+
+/** A neutral sample mark: a peak from the dot, on a 108 grid. */
+private fun sampleSplash(c: ColorScheme) = SfSplashStyle(
+    background = c.primary,
+    dot = c.tertiary,
+    line = c.onPrimary,
+    name = "sample",
+    mark = SfSplashMark(
+        gridSize = 108f,
+        route = Path().apply { moveTo(30f, 72f); lineTo(54f, 34f); lineTo(78f, 72f) },
+        dotHome = Offset(30f, 72f),
+        dotRadius = 5.2f,
+        stroke = 7.4f,
+        nodCenter = Offset(54f, 54f),
+    ),
+    handoff = SfSplashHandoff.Iris,
+)
