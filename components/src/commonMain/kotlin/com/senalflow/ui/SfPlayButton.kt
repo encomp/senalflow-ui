@@ -62,6 +62,38 @@ public fun SfPlayButton(
     count: Int? = null,
     still: Boolean = false,
 ) {
+    val ring: (() -> Float)? = progress?.let { p -> { p } }
+    PlayButton(playing, onClick, contentDescription, modifier, enabled, ring, count, still)
+}
+
+/**
+ * [SfPlayButton] for a ring that moves every frame: [progress] is read only while the ring draws, so a playing show
+ * redraws the ring without recomposing the caller or the button. Not nullable, so `progress = null` still means the
+ * Float overload (source compatible); for an empty ring use that one.
+ */
+@Composable
+public fun SfPlayButton(
+    playing: Boolean,
+    onClick: () -> Unit,
+    contentDescription: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    progress: () -> Float,
+    count: Int? = null,
+    still: Boolean = false,
+): Unit = PlayButton(playing, onClick, contentDescription, modifier, enabled, progress, count, still)
+
+@Composable
+private fun PlayButton(
+    playing: Boolean,
+    onClick: () -> Unit,
+    contentDescription: String,
+    modifier: Modifier,
+    enabled: Boolean,
+    progress: (() -> Float)?,
+    count: Int?,
+    still: Boolean,
+) {
     val colors = MaterialTheme.colorScheme
     val motion = MaterialTheme.motionScheme
     val gate = rememberLoopGate()
@@ -85,7 +117,7 @@ public fun SfPlayButton(
             if (progress != null) {
                 // st-fill: primary, round cap, clockwise from 12 o'clock.
                 drawArc(
-                    colors.primary, startAngle = -90f, sweepAngle = 360f * progress.coerceIn(0f, 1f), useCenter = false,
+                    colors.primary, startAngle = -90f, sweepAngle = 360f * progress().coerceIn(0f, 1f), useCenter = false,
                     topLeft = center - Offset(track, track), size = Size(track * 2, track * 2),
                     style = Stroke(stroke, cap = StrokeCap.Round),
                 )
