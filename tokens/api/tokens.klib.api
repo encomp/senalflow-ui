@@ -107,6 +107,8 @@ final object com.senalflow.ui.tokens/SfMotion { // com.senalflow.ui.tokens/SfMot
         final fun <get-progressEasing>(): androidx.compose.animation.core/Easing // com.senalflow.ui.tokens/SfMotion.progressEasing.<get-progressEasing>|<get-progressEasing>(){}[0]
     final val scan // com.senalflow.ui.tokens/SfMotion.scan|{}scan[0]
         final fun <get-scan>(): androidx.compose.animation.core/InfiniteRepeatableSpec<kotlin/Float> // com.senalflow.ui.tokens/SfMotion.scan.<get-scan>|<get-scan>(){}[0]
+    final val spring // com.senalflow.ui.tokens/SfMotion.spring|{}spring[0]
+        final fun <get-spring>(): androidx.compose.animation.core/Easing // com.senalflow.ui.tokens/SfMotion.spring.<get-spring>|<get-spring>(){}[0]
     final val twitch // com.senalflow.ui.tokens/SfMotion.twitch|{}twitch[0]
         final fun <get-twitch>(): androidx.compose.animation.core/InfiniteRepeatableSpec<kotlin/Float> // com.senalflow.ui.tokens/SfMotion.twitch.<get-twitch>|<get-twitch>(){}[0]
 

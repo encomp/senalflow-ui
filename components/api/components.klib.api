@@ -105,6 +105,17 @@ final enum class com.senalflow.ui/SfSkipDirection : kotlin/Enum<com.senalflow.ui
     final fun values(): kotlin/Array<com.senalflow.ui/SfSkipDirection> // com.senalflow.ui/SfSkipDirection.values|values#static(){}[0]
 }
 
+final enum class com.senalflow.ui/SfSplashLength : kotlin/Enum<com.senalflow.ui/SfSplashLength> { // com.senalflow.ui/SfSplashLength|null[0]
+    enum entry Full // com.senalflow.ui/SfSplashLength.Full|null[0]
+    enum entry Short // com.senalflow.ui/SfSplashLength.Short|null[0]
+
+    final val entries // com.senalflow.ui/SfSplashLength.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.senalflow.ui/SfSplashLength> // com.senalflow.ui/SfSplashLength.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.senalflow.ui/SfSplashLength // com.senalflow.ui/SfSplashLength.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.senalflow.ui/SfSplashLength> // com.senalflow.ui/SfSplashLength.values|values#static(){}[0]
+}
+
 final enum class com.senalflow.ui/SfStepState : kotlin/Enum<com.senalflow.ui/SfStepState> { // com.senalflow.ui/SfStepState|null[0]
     enum entry Active // com.senalflow.ui/SfStepState.Active|null[0]
     enum entry Done // com.senalflow.ui/SfStepState.Done|null[0]
@@ -191,6 +202,36 @@ final class com.senalflow.ui/SfNavItem { // com.senalflow.ui/SfNavItem|null[0]
         final fun <get-stateDescription>(): kotlin/String? // com.senalflow.ui/SfNavItem.stateDescription.<get-stateDescription>|<get-stateDescription>(){}[0]
 }
 
+final class com.senalflow.ui/SfSplashFrame { // com.senalflow.ui/SfSplashFrame|null[0]
+    final val dotRadiusScale // com.senalflow.ui/SfSplashFrame.dotRadiusScale|{}dotRadiusScale[0]
+        final fun <get-dotRadiusScale>(): kotlin/Float // com.senalflow.ui/SfSplashFrame.dotRadiusScale.<get-dotRadiusScale>|<get-dotRadiusScale>(){}[0]
+    final val fade // com.senalflow.ui/SfSplashFrame.fade|{}fade[0]
+        final fun <get-fade>(): kotlin/Float // com.senalflow.ui/SfSplashFrame.fade.<get-fade>|<get-fade>(){}[0]
+    final val handoff // com.senalflow.ui/SfSplashFrame.handoff|{}handoff[0]
+        final fun <get-handoff>(): kotlin/Float // com.senalflow.ui/SfSplashFrame.handoff.<get-handoff>|<get-handoff>(){}[0]
+    final val home // com.senalflow.ui/SfSplashFrame.home|{}home[0]
+        final fun <get-home>(): kotlin/Boolean // com.senalflow.ui/SfSplashFrame.home.<get-home>|<get-home>(){}[0]
+    final val homeScale // com.senalflow.ui/SfSplashFrame.homeScale|{}homeScale[0]
+        final fun <get-homeScale>(): kotlin/Float // com.senalflow.ui/SfSplashFrame.homeScale.<get-homeScale>|<get-homeScale>(){}[0]
+    final val markAlpha // com.senalflow.ui/SfSplashFrame.markAlpha|{}markAlpha[0]
+        final fun <get-markAlpha>(): kotlin/Float // com.senalflow.ui/SfSplashFrame.markAlpha.<get-markAlpha>|<get-markAlpha>(){}[0]
+    final val nod // com.senalflow.ui/SfSplashFrame.nod|{}nod[0]
+        final fun <get-nod>(): kotlin/Float // com.senalflow.ui/SfSplashFrame.nod.<get-nod>|<get-nod>(){}[0]
+    final val ringAlpha // com.senalflow.ui/SfSplashFrame.ringAlpha|{}ringAlpha[0]
+        final fun <get-ringAlpha>(): kotlin/Float // com.senalflow.ui/SfSplashFrame.ringAlpha.<get-ringAlpha>|<get-ringAlpha>(){}[0]
+    final val ringScale // com.senalflow.ui/SfSplashFrame.ringScale|{}ringScale[0]
+        final fun <get-ringScale>(): kotlin/Float // com.senalflow.ui/SfSplashFrame.ringScale.<get-ringScale>|<get-ringScale>(){}[0]
+    final val tailAlpha // com.senalflow.ui/SfSplashFrame.tailAlpha|{}tailAlpha[0]
+        final fun <get-tailAlpha>(): kotlin/Float // com.senalflow.ui/SfSplashFrame.tailAlpha.<get-tailAlpha>|<get-tailAlpha>(){}[0]
+    final val travel // com.senalflow.ui/SfSplashFrame.travel|{}travel[0]
+        final fun <get-travel>(): kotlin/Float // com.senalflow.ui/SfSplashFrame.travel.<get-travel>|<get-travel>(){}[0]
+    final val travelling // com.senalflow.ui/SfSplashFrame.travelling|{}travelling[0]
+        final fun <get-travelling>(): kotlin/Boolean // com.senalflow.ui/SfSplashFrame.travelling.<get-travelling>|<get-travelling>(){}[0]
+
+    final fun letterAlpha(kotlin/Int): kotlin/Float // com.senalflow.ui/SfSplashFrame.letterAlpha|letterAlpha(kotlin.Int){}[0]
+    final fun letterRise(kotlin/Int): kotlin/Float // com.senalflow.ui/SfSplashFrame.letterRise|letterRise(kotlin.Int){}[0]
+}
+
 final class com.senalflow.ui/SfSyncDot { // com.senalflow.ui/SfSyncDot|null[0]
     constructor <init>(kotlin/String, kotlin/String, kotlin/Float, com.senalflow.ui/SfSyncDotState) // com.senalflow.ui/SfSyncDot.<init>|<init>(kotlin.String;kotlin.String;kotlin.Float;com.senalflow.ui.SfSyncDotState){}[0]
 
@@ -220,6 +261,7 @@ final val com.senalflow.ui/SfNavBarRailInsets // com.senalflow.ui/SfNavBarRailIn
     final fun <get-SfNavBarRailInsets>(androidx.compose.runtime/Composer?, kotlin/Int): androidx.compose.foundation.layout/WindowInsets // com.senalflow.ui/SfNavBarRailInsets.<get-SfNavBarRailInsets>|<get-SfNavBarRailInsets>(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final val com.senalflow.ui/com_senalflow_ui_SfLoopGate$stableprop // com.senalflow.ui/com_senalflow_ui_SfLoopGate$stableprop|#static{}com_senalflow_ui_SfLoopGate$stableprop[0]
 final val com.senalflow.ui/com_senalflow_ui_SfNavItem$stableprop // com.senalflow.ui/com_senalflow_ui_SfNavItem$stableprop|#static{}com_senalflow_ui_SfNavItem$stableprop[0]
+final val com.senalflow.ui/com_senalflow_ui_SfSplashFrame$stableprop // com.senalflow.ui/com_senalflow_ui_SfSplashFrame$stableprop|#static{}com_senalflow_ui_SfSplashFrame$stableprop[0]
 final val com.senalflow.ui/com_senalflow_ui_SfSyncDot$stableprop // com.senalflow.ui/com_senalflow_ui_SfSyncDot$stableprop|#static{}com_senalflow_ui_SfSyncDot$stableprop[0]
 
 final fun (androidx.compose.ui/Modifier).com.senalflow.ui/sfBump(kotlin/Any?, kotlin/Boolean): androidx.compose.ui/Modifier // com.senalflow.ui/sfBump|sfBump@androidx.compose.ui.Modifier(kotlin.Any?;kotlin.Boolean){}[0]
@@ -271,11 +313,14 @@ final fun com.senalflow.ui/SfTitleBand(kotlin/Int, androidx.compose.ui/Modifier?
 final fun com.senalflow.ui/SfTitleTile(kotlin/String, kotlin/String, kotlin/Int, kotlin/Function0<kotlin/Unit>, androidx.compose.ui/Modifier?, kotlin/Boolean, kotlin/Function3<androidx.compose.foundation.layout/RowScope, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfTitleTile|SfTitleTile(kotlin.String;kotlin.String;kotlin.Int;kotlin.Function0<kotlin.Unit>;androidx.compose.ui.Modifier?;kotlin.Boolean;kotlin.Function3<androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun com.senalflow.ui/com_senalflow_ui_SfLoopGate$stableprop_getter(): kotlin/Int // com.senalflow.ui/com_senalflow_ui_SfLoopGate$stableprop_getter|com_senalflow_ui_SfLoopGate$stableprop_getter(){}[0]
 final fun com.senalflow.ui/com_senalflow_ui_SfNavItem$stableprop_getter(): kotlin/Int // com.senalflow.ui/com_senalflow_ui_SfNavItem$stableprop_getter|com_senalflow_ui_SfNavItem$stableprop_getter(){}[0]
+final fun com.senalflow.ui/com_senalflow_ui_SfSplashFrame$stableprop_getter(): kotlin/Int // com.senalflow.ui/com_senalflow_ui_SfSplashFrame$stableprop_getter|com_senalflow_ui_SfSplashFrame$stableprop_getter(){}[0]
 final fun com.senalflow.ui/com_senalflow_ui_SfSyncDot$stableprop_getter(): kotlin/Int // com.senalflow.ui/com_senalflow_ui_SfSyncDot$stableprop_getter|com_senalflow_ui_SfSyncDot$stableprop_getter(){}[0]
 final fun com.senalflow.ui/rememberSfLoopGate(androidx.compose.runtime/Composer?, kotlin/Int): com.senalflow.ui/SfLoopGate // com.senalflow.ui/rememberSfLoopGate|rememberSfLoopGate(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final fun com.senalflow.ui/sfFadeThrough(kotlin/Boolean = ...): androidx.compose.animation/ContentTransform // com.senalflow.ui/sfFadeThrough|sfFadeThrough(kotlin.Boolean){}[0]
 final fun com.senalflow.ui/sfPlayed(androidx.compose.runtime/Composer?, kotlin/Int): kotlin/Boolean // com.senalflow.ui/sfPlayed|sfPlayed(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final fun com.senalflow.ui/sfProgressSpec(kotlin/Int, androidx.compose.runtime/Composer?, kotlin/Int): androidx.compose.animation.core/AnimationSpec<kotlin/Float> // com.senalflow.ui/sfProgressSpec|sfProgressSpec(kotlin.Int;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final fun com.senalflow.ui/sfReducedMotion(androidx.compose.runtime/Composer?, kotlin/Int): kotlin/Boolean // com.senalflow.ui/sfReducedMotion|sfReducedMotion(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun com.senalflow.ui/sfSplashEnd(com.senalflow.ui/SfSplashLength, kotlin/Boolean): kotlin/Int // com.senalflow.ui/sfSplashEnd|sfSplashEnd(com.senalflow.ui.SfSplashLength;kotlin.Boolean){}[0]
+final fun com.senalflow.ui/sfSplashFrame(kotlin/Int, com.senalflow.ui/SfSplashLength, kotlin/Boolean, kotlin/Int): com.senalflow.ui/SfSplashFrame // com.senalflow.ui/sfSplashFrame|sfSplashFrame(kotlin.Int;com.senalflow.ui.SfSplashLength;kotlin.Boolean;kotlin.Int){}[0]
 final fun com.senalflow.ui/sfWidth(androidx.compose.runtime/Composer?, kotlin/Int): com.senalflow.ui/SfWidth // com.senalflow.ui/sfWidth|sfWidth(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final fun com.senalflow.ui/sfWidthFor(kotlin/Int): com.senalflow.ui/SfWidth // com.senalflow.ui/sfWidthFor|sfWidthFor(kotlin.Int){}[0]

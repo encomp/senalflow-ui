@@ -239,6 +239,37 @@ public final class com/senalflow/ui/SfSnackbarKt {
 	public static final fun sfRecommendedHold (JLandroidx/compose/runtime/Composer;I)Ljava/lang/Long;
 }
 
+public final class com/senalflow/ui/SfSplashFrame {
+	public static final field $stable I
+	public final fun getDotRadiusScale ()F
+	public final fun getFade ()F
+	public final fun getHandoff ()F
+	public final fun getHome ()Z
+	public final fun getHomeScale ()F
+	public final fun getMarkAlpha ()F
+	public final fun getNod ()F
+	public final fun getRingAlpha ()F
+	public final fun getRingScale ()F
+	public final fun getTailAlpha ()F
+	public final fun getTravel ()F
+	public final fun getTravelling ()Z
+	public final fun letterAlpha (I)F
+	public final fun letterRise (I)F
+}
+
+public final class com/senalflow/ui/SfSplashLength : java/lang/Enum {
+	public static final field Full Lcom/senalflow/ui/SfSplashLength;
+	public static final field Short Lcom/senalflow/ui/SfSplashLength;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/senalflow/ui/SfSplashLength;
+	public static fun values ()[Lcom/senalflow/ui/SfSplashLength;
+}
+
+public final class com/senalflow/ui/SfSplashTimelineKt {
+	public static final fun sfSplashEnd (Lcom/senalflow/ui/SfSplashLength;Z)I
+	public static final fun sfSplashFrame (ILcom/senalflow/ui/SfSplashLength;ZI)Lcom/senalflow/ui/SfSplashFrame;
+}
+
 public final class com/senalflow/ui/SfStatusDotKt {
 	public static final fun SfStatusDot (ZLandroidx/compose/ui/Modifier;Ljava/lang/String;ZLandroidx/compose/runtime/Composer;II)V
 }
