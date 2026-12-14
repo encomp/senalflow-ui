@@ -334,6 +334,8 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
                 key(length) { SfSplash(sampleSplash(colors), length, onDone = { splash = null }) }
             }
         }
+        Text("Focus handoff", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        FocusHandoffSample()
         Text("SfDialog", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfButton("Show the confirm dialog", { showDialog = true }, variant = SfButtonVariant.Tonal)
         if (showDialog) {
