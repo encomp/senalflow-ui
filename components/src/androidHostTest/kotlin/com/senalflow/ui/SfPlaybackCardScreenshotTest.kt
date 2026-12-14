@@ -35,6 +35,9 @@ class SfPlaybackCardScreenshotTest {
     @Test fun problem_dark() = shot("problem_dark", dark = true) { PlaybackSample(OUT_OF_REACH) }
     @Test fun group_light() = shot("group_light", dark = false) { PlaybackSample(group = listOf("E", "N"), skips = false) }
     @Test fun group_dark() = shot("group_dark", dark = true) { PlaybackSample(group = listOf("E", "N"), skips = false) }
+    @Test fun badge_light() = shot("badge_light", dark = false) { PlaybackSample(badge = "Active") }
+    @Test fun badge_dark() = shot("badge_dark", dark = true) { PlaybackSample(badge = "Active") }
+    @Test fun badge_fontScale2() = shot("badge_fontScale2", dark = false) { Scaled { PlaybackSample(badge = "Active", modifier = Modifier) } }
     @Test fun ready_fontScale2() = shot("ready_fontScale2", dark = false) { Scaled { PlaybackSample(modifier = Modifier) } }
     @Test fun problem_fontScale2() =
         shot("problem_fontScale2", dark = false) { Scaled { PlaybackSample(OUT_OF_REACH, modifier = Modifier) } }

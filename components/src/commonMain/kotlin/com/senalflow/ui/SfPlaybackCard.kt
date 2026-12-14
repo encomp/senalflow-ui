@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -51,14 +52,16 @@ public sealed interface SfPlaybackState {
  * tile, [name], "[show] · [service]" with the state's line, a progress line between [positionText] and [durationText],
  * then back 10, play/pause and forward 10. Tapping the card calls [onOpen].
  * [progress], in 0..1, is read only while the line draws. [skips] false shows the skips disabled. [group] holds the
- * letters of a group's tablets, drawn as stacked dots; empty for one tablet.
+ * letters of a group's tablets, drawn as stacked dots; empty for one tablet. [badge], if set, is a chip after the name,
+ * such as "Active", read with the card.
  * The card formats nothing and holds no words of its own: [stateLabel] is TalkBack's state for the card ("Playing",
  * "Pausing", "Out of reach"), [playLabel], [backLabel] and [forwardLabel] name the buttons.
  * Motion: only a [SfPlaybackState.Waiting] card loops (its play button's halo or breathe); a confirmed one tints teal
  * and bumps its button once; a problem turns amber without a shake. Under reduced motion, states only crossfade.
  * TalkBack reads the card as one node (name, show, state line, [stateLabel]) in a polite live region, so each state
- * change is spoken once; the tile, dots and times stay out of the tree. [announceNow] makes the region assertive: set it
- * only for a problem right after the parent's own tap, so TalkBack interrupts to say the tap failed.
+ * change is spoken once; the tile, dots and times stay out of the tree, and so does a problem title equal to
+ * [stateLabel]. [announceNow] makes the region assertive: set it only for a problem right after the parent's own tap,
+ * so TalkBack interrupts to say the tap failed.
  */
 @Composable
 public fun SfPlaybackCard(
@@ -83,6 +86,7 @@ public fun SfPlaybackCard(
     skips: Boolean = true,
     group: List<String> = emptyList(),
     announceNow: Boolean = false,
+    badge: String? = null,
 ) {
     val tone = when (state) {
         is SfPlaybackState.Confirmed -> SfCardTone.Success
@@ -101,10 +105,10 @@ public fun SfPlaybackCard(
             is SfPlaybackState.Confirmed -> state.line
             else -> null
         }
-        PlaybackHeader(name, listOfNotNull(show, service, line).joinToString(" · "), group, tone)
+        PlaybackHeader(name, listOfNotNull(show, service, line).joinToString(" · "), group, badge)
         SfCrossfade(state as? SfPlaybackState.Problem) { problem ->
             if (problem != null) {
-                PlaybackProblem(problem, onTryAgain)
+                PlaybackProblem(problem, stateLabel, onTryAgain)
             } else {
                 PlaybackControls(
                     playing, progress, positionText, durationText,
@@ -128,21 +132,33 @@ private fun rememberEntryBump(confirmed: Boolean): Animatable<Float, AnimationVe
     val first = remember { booleanArrayOf(true) }
     val reduced = LocalSfReducedMotion.current
     LaunchedEffect(confirmed) {
-        if (first[0]) first[0] = false else if (confirmed && !reduced) scale.animateTo(1f, bumpSpec())
+        when {
+            first[0] -> first[0] = false
+            confirmed && !reduced -> scale.animateTo(1f, bumpSpec())
+            else -> scale.snapTo(1f) // left Confirmed mid-bump: back to rest, not frozen part-way
+        }
     }
     return scale
 }
 
-/** Show tile, then a group's dots, the name and the show line. */
+/** Show tile, then a group's dots, the name with its [badge] chip, and the show line. */
 @Composable
-private fun PlaybackHeader(name: String, line: String, group: List<String>, tone: SfCardTone) = Row(
+private fun PlaybackHeader(name: String, line: String, group: List<String>, badge: String?) = Row(
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(SfSpacing.m),
 ) {
     SfMediaTile(badge = null)
     Column(Modifier.weight(1f)) {
-        if (group.isNotEmpty()) GroupDots(group, sfCardColors(tone).first)
-        SfText(name, style = SfTextStyle.Label)
+        if (group.isNotEmpty()) GroupDots(group, LocalSfCardColor.current)
+        // The chip wraps under the name when both don't fit, so a large font never squeezes the name.
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(SfSpacing.s),
+            verticalArrangement = Arrangement.spacedBy(SfSpacing.xs),
+            itemVerticalAlignment = Alignment.CenterVertically,
+        ) {
+            SfText(name, style = SfTextStyle.Label)
+            if (badge != null) SfChip(badge)
+        }
         // A changed line crosses over; the name stays put.
         SfCrossfade(line) { SfText(it, style = SfTextStyle.Caption, tone = SfTextTone.Muted) }
     }
@@ -161,13 +177,14 @@ private fun GroupDots(letters: List<String>, cardColor: Color) = Row(
 
 /** CardsStates PROBLEM: a "!" mark, the title and reason, and one way out. Never a shake. */
 @Composable
-private fun PlaybackProblem(problem: SfPlaybackState.Problem, onTryAgain: () -> Unit) = Column(
+private fun PlaybackProblem(problem: SfPlaybackState.Problem, stateLabel: String, onTryAgain: () -> Unit) = Column(
     verticalArrangement = Arrangement.spacedBy(SfSpacing.s),
 ) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
         ProblemMark()
         Column(Modifier.weight(1f)) {
-            SfText(problem.title, style = SfTextStyle.Label)
+            // The card's state already says it; TalkBack would read "Out of reach" twice.
+            SfText(problem.title, if (problem.title == stateLabel) Modifier.clearAndSetSemantics {} else Modifier, style = SfTextStyle.Label)
             SfText(problem.reason, style = SfTextStyle.Caption)
         }
     }

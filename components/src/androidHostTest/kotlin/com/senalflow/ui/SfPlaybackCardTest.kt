@@ -8,7 +8,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.toPixelMap
+import com.senalflow.ui.tokens.SfSizes
+import com.senalflow.ui.tokens.SfSpacing
+import kotlin.math.abs
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.onNodeWithTag
@@ -102,16 +108,79 @@ class SfPlaybackCardTest {
         assertEquals(56f, playWidthAt(SfMotion.POP_MILLIS / 2L)!!, 0.5f)
     }
 
-    /** The play button's drawn width in dp [millis] later (after showing [content] with motion on), or null if absent. */
-    private fun playWidthAt(millis: Long, content: (@Composable () -> Unit)? = null): Float? {
+    // Leaving Confirmed mid-bump (a new tap) puts the button back at rest, not frozen part-way.
+    @Test fun leaving_confirmed_mid_bump_settles_at_rest() {
+        var state by mutableStateOf<SfPlaybackState>(SfPlaybackState.Ready)
+        playWidthAt(0) { PlaybackSample(state, playing = false) }
+        change { state = PAUSED }
+        assertTrue("bumping", playWidthAt(SfMotion.POP_MILLIS / 2L)!! > 56f * 1.2f)
+        change { state = SfPlaybackState.Ready }
+        assertEquals(56f, playWidthAt(0)!!, 0.5f)
+    }
+
+    @Test fun reduced_motion_skips_the_entry_bump() {
+        var state by mutableStateOf<SfPlaybackState>(SfPlaybackState.Ready)
+        playWidthAt(0, reduced = true) { PlaybackSample(state, playing = false) }
+        change { state = PAUSED }
+        assertEquals(56f, playWidthAt(SfMotion.POP_MILLIS / 2L)!!, 0.5f)
+    }
+
+    private fun change(block: () -> Unit) {
+        compose.runOnUiThread(block)
+        Snapshot.sendApplyNotifications()
+        compose.mainClock.advanceTimeByFrame()
+    }
+
+    /** The play button's drawn width in dp [millis] later (after showing [content], motion on unless [reduced]), or null if absent. */
+    private fun playWidthAt(millis: Long, reduced: Boolean = false, content: (@Composable () -> Unit)? = null): Float? {
         if (content != null) {
             compose.mainClock.autoAdvance = false
-            set(reduced = false, content)
+            set(reduced, content)
             compose.mainClock.advanceTimeByFrame()
         }
         compose.mainClock.advanceTimeBy(millis)
         val nodes = compose.onAllNodesWithContentDescription("Play The Sea Explorers on Nate's tablet").fetchSemanticsNodes()
         return nodes.firstOrNull()?.let { with(compose.density) { it.boundsInRoot.width.toDp().value } }
+    }
+
+    // TalkBack reads the card's text, then its state: a problem title equal to the state would be said twice.
+    @Test fun problem_title_equal_to_state_is_said_once() {
+        set { PlaybackSample(OUT_OF_REACH) }
+        val card = compose.onNode(hasStateDescription("Out of reach")).fetchSemanticsNode()
+        val said = card.config.getOrElse(SemanticsProperties.Text) { emptyList() }.map { it.text }
+        assertFalse(said.toString(), "Out of reach" in said)
+        assertTrue(said.toString(), "Check that it's on and nearby." in said)
+    }
+
+    @Test fun problem_title_other_than_state_is_read() {
+        set { PlaybackSample(SfPlaybackState.Problem("Not answering", "Check that it's on and nearby.", "Try again")) }
+        compose.onNode(hasText("Not answering") and hasStateDescription("Out of reach")).assertExists()
+    }
+
+    // Showtrip's "Active" chip on the free tablet's card: part of the card's one node, so TalkBack reads it with the name.
+    @Test fun badge_is_read_with_the_card() {
+        set { PlaybackSample(badge = "Active") }
+        compose.onNode(hasText("Active") and hasText("Nate's tablet") and hasStateDescription("Playing")).assertHasClickAction()
+    }
+
+    // The dots' backing hides their overlap; it must fade with the card, not jump to the new tone.
+    @Test fun group_dots_backing_fades_with_the_card() {
+        var state by mutableStateOf<SfPlaybackState>(SfPlaybackState.Ready)
+        var target = Color.Unspecified
+        compose.mainClock.autoAdvance = false
+        set(reduced = false) {
+            target = MaterialTheme.colorScheme.primaryContainer
+            PlaybackSample(state, group = listOf("E", "N"), modifier = Modifier.width(360.dp).testTag(CARD))
+        }
+        compose.mainClock.advanceTimeByFrame()
+        change { state = PAUSED }
+        compose.mainClock.advanceTimeBy(FADE_PEEK_MILLIS)
+        val px = compose.onNodeWithTag(CARD).captureToImage().toPixelMap()
+        assertFalse("card still fading", px[px.width / 2, 2].near(target))
+        val (top, badge) = with(compose.density) { SfSpacing.m.roundToPx() to SfSizes.tabletBadge.roundToPx() }
+        // The dots' row: the card's top padding, one badge high; trimmed so only the badges' insides count.
+        val atTarget = (top + badge / 4 until top + badge * 3 / 4).sumOf { y -> (0 until px.width).count { x -> px[x, y].near(target) } }
+        assertEquals("pixels at the new tone mid-fade", 0, atTarget)
     }
 
     @Test fun skips_false_disables_skips() {
@@ -151,4 +220,8 @@ class SfPlaybackCardTest {
 }
 
 private const val CARD = "card"
+private const val FADE_PEEK_MILLIS = 32L
+
+private fun Color.near(other: Color) =
+    abs(red - other.red) < 0.02f && abs(green - other.green) < 0.02f && abs(blue - other.blue) < 0.02f
 private const val FRAMES = 8 // 8 quarter cycles of 600 ms: just under 5 s

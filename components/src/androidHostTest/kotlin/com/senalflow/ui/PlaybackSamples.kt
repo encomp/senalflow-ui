@@ -14,6 +14,7 @@ internal fun PlaybackSample(
     group: List<String> = emptyList(),
     onTryAgain: () -> Unit = {},
     announceNow: Boolean = false,
+    badge: String? = null,
     modifier: Modifier = Modifier.width(360.dp),
 ) = SfPlaybackCard(
     name = if (group.isEmpty()) "Nate's tablet" else "Ethan + Nate · Started together",
@@ -41,6 +42,7 @@ internal fun PlaybackSample(
     skips = skips,
     group = group,
     announceNow = announceNow,
+    badge = badge,
 )
 
 internal val PAUSING = SfPlaybackState.Waiting("pausing…")

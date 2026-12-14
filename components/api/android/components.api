@@ -7,7 +7,7 @@ public final class com/senalflow/ui/ComposableSingletons$SfListItemKt {
 public final class com/senalflow/ui/ComposableSingletons$SfPlaybackCardKt {
 	public static final field INSTANCE Lcom/senalflow/ui/ComposableSingletons$SfPlaybackCardKt;
 	public fun <init> ()V
-	public final fun getLambda$-414966800$com_senalflow_ui_components ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$-1455898380$com_senalflow_ui_components ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class com/senalflow/ui/ComposableSingletons$SfScrollScreenKt {
@@ -208,7 +208,7 @@ public final class com/senalflow/ui/SfPlayButtonKt {
 }
 
 public final class com/senalflow/ui/SfPlaybackCardKt {
-	public static final fun SfPlaybackCard (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Ljava/lang/String;Ljava/lang/String;Lcom/senalflow/ui/SfPlaybackState;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLjava/util/List;ZLandroidx/compose/runtime/Composer;IIII)V
+	public static final fun SfPlaybackCard (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Ljava/lang/String;Ljava/lang/String;Lcom/senalflow/ui/SfPlaybackState;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLjava/util/List;ZLjava/lang/String;Landroidx/compose/runtime/Composer;IIII)V
 }
 
 public abstract interface class com/senalflow/ui/SfPlaybackState {

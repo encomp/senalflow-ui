@@ -13,6 +13,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,7 +46,7 @@ public fun SfCard(
     val spec = MaterialTheme.motionScheme.defaultEffectsSpec<Color>()
     val color by animateColorAsState(target.first, spec, label = "card")
     val onColor by animateColorAsState(target.second, spec, label = "onCard")
-    CompositionLocalProvider(LocalContentColor provides onColor) {
+    CompositionLocalProvider(LocalContentColor provides onColor, LocalSfCardColor provides color) {
         Column(
             modifier.semantics {
                 isTraversalGroup = true
@@ -57,6 +58,9 @@ public fun SfCard(
         )
     }
 }
+
+/** The card's container color as it is drawn now, mid-fade included, for parts that must match it. */
+internal val LocalSfCardColor = compositionLocalOf { Color.Unspecified }
 
 /** The container and content colors of a card in [tone]. */
 @Composable
