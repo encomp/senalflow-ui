@@ -19,11 +19,17 @@ internal actual fun rememberReaderFocus(): () -> Unit {
     val view = LocalView.current
     return remember(view) {
         {
-            if (view.context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true) {
-                // shortcut: RootForTest is Compose's test-facing root, the only way to the focused node's virtual id in Compose 1.13; move to a public API once Compose has one for accessibility focus.
-                val root = (view as? RootForTest)?.semanticsOwner?.rootSemanticsNode
-                val focused = root?.let(::findFocused)
-                if (focused != null && focused !== root) view.accessibilityNodeProvider?.performAction(focused.id, AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+            // runCatching: a screen-reader nicety must never crash the app (the root or node provider can be torn down).
+            runCatching {
+                if (view.context.getSystemService(AccessibilityManager::class.java)?.isTouchExplorationEnabled == true) {
+                    // shortcut: RootForTest is Compose's test-facing root, the only way to the focused node's virtual id
+                    // in Compose 1.13; move to a public API once Compose has one for accessibility focus.
+                    val root = (view as? RootForTest)?.semanticsOwner?.rootSemanticsNode
+                    val focused = root?.let(::findFocused)
+                    if (focused != null && focused !== root) {
+                        view.accessibilityNodeProvider?.performAction(focused.id, AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+                    }
+                }
             }
         }
     }

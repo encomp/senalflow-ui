@@ -65,5 +65,6 @@ public fun rememberSfFocusHandoff(): SfFocusHandoff {
 @Composable
 public fun Modifier.sfFocusHandoff(handoff: SfFocusHandoff, key: Any): Modifier {
     var held by remember { mutableStateOf(false) }
-    return if (handoff.pending == key || held) focusRequester(handoff.requester).onFocusChanged { held = it.isFocused }.focusable() else this
+    if (handoff.pending != key && !held) return this
+    return focusRequester(handoff.requester).onFocusChanged { held = it.isFocused }.focusable()
 }
