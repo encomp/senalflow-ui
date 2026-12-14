@@ -2,7 +2,6 @@ package com.senalflow.ui
 
 import androidx.compose.foundation.focusable
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
@@ -25,12 +24,10 @@ public class SfFocusHandoff internal constructor() {
     internal var pending: Any? by mutableStateOf(null)
     internal var reader = true
 
-    /** Keys with a target on screen now; plain set, read only by the handoff's effect. */
-    internal val targets = mutableSetOf<Any>()
-
     /**
-     * Moves input focus to the target marked with [key] at the next frame, then (when [reader] is true) the screen
-     * reader's focus. A key with no target on screen does nothing. A second call before the first ran wins.
+     * Moves input focus to the target marked with [key] at the next frame (one frame later again when the target is not
+     * attached yet, e.g. a lazy item), then (when [reader] is true) the screen reader's focus. A key with no target on
+     * screen does nothing. A second call before the first ran wins.
      */
     public fun moveTo(key: Any, reader: Boolean = true) {
         this.reader = reader
@@ -46,9 +43,13 @@ public fun rememberSfFocusHandoff(): SfFocusHandoff {
     val key = handoff.pending
     LaunchedEffect(key) {
         if (key == null) return@LaunchedEffect
-        if (key !in handoff.targets) withFrameNanos {} // e.g. a heading in a lazy grid item, composed at the next layout
-        // runCatching: the target can be gone (the screen left) by the time this runs.
-        if (runCatching { handoff.requester.requestFocus() }.getOrDefault(false) && handoff.reader) {
+        // runCatching: the target can be gone (the screen left) by the time this runs, or not attached yet.
+        var focused = runCatching { handoff.requester.requestFocus() }.getOrDefault(false)
+        if (!focused) { // e.g. a heading in a lazy grid item, composed at the next layout
+            withFrameNanos {}
+            focused = runCatching { handoff.requester.requestFocus() }.getOrDefault(false)
+        }
+        if (focused && handoff.reader) {
             withFrameNanos {} // the focus is in the semantics tree from the next frame
             readerFocus()
         }
@@ -64,9 +65,5 @@ public fun rememberSfFocusHandoff(): SfFocusHandoff {
 @Composable
 public fun Modifier.sfFocusHandoff(handoff: SfFocusHandoff, key: Any): Modifier {
     var held by remember { mutableStateOf(false) }
-    DisposableEffect(handoff, key) {
-        handoff.targets += key
-        onDispose { handoff.targets -= key }
-    }
     return if (handoff.pending == key || held) focusRequester(handoff.requester).onFocusChanged { held = it.isFocused }.focusable() else this
 }

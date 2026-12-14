@@ -3,6 +3,10 @@ package com.senalflow.ui
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
@@ -65,6 +69,21 @@ class SfFocusHandoffSemanticsTest {
                 handoff = rememberSfFocusHandoff()
                 LaunchedEffect(Unit) { handoff.moveTo("late") }
                 LazyColumn { item { SfText("late", Modifier.sfFocusHandoff(handoff, "late")) } }
+            }
+        }
+        compose.onNodeWithText("late").assertIsFocused()
+    }
+
+    // Trip's wide heading: the parent creates the modifier (the key is known at once) but the lazy item is composed at the
+    // layout of the same frame the handoff first asks, so only a retry a frame later finds it.
+    @Test fun retries_a_frame_later_when_target_not_attached() {
+        compose.setContent {
+            SfTheme(false) {
+                handoff = rememberSfFocusHandoff()
+                val mod = Modifier.sfFocusHandoff(handoff, "late")
+                var attached by remember { mutableStateOf(false) }
+                LaunchedEffect(Unit) { handoff.moveTo("late"); attached = true }
+                LazyColumn { if (attached) item { SfText("late", mod) } }
             }
         }
         compose.onNodeWithText("late").assertIsFocused()
