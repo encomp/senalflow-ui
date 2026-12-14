@@ -129,8 +129,10 @@ public fun SfSnackbar(message: String, actionLabel: String, onAction: () -> Unit
                 color = colors.inverseOnSurface,
                 style = MaterialTheme.typography.bodyMedium,
             )
-            TextButton(onAction, colors = ButtonDefaults.textButtonColors(contentColor = colors.inversePrimary)) {
-                Text(actionLabel, fontWeight = FontWeight.Bold)
+            SfContentRipple {
+                TextButton(onAction, colors = ButtonDefaults.textButtonColors(contentColor = colors.inversePrimary)) {
+                    Text(actionLabel, fontWeight = FontWeight.Bold)
+                }
             }
         }
     }

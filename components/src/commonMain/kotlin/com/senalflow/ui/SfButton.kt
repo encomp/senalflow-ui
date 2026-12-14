@@ -54,20 +54,20 @@ public fun SfButton(
         Text(text)
     }
     when (variant) {
-        SfButtonVariant.Filled -> Button(onClick, m, enabled, shape, contentPadding = padding, interactionSource = interaction) { label() }
+        SfButtonVariant.Filled -> SfContentRipple { Button(onClick, m, enabled, shape, contentPadding = padding, interactionSource = interaction) { label() } }
         SfButtonVariant.Tonal -> Button(
             onClick, m, enabled, shape,
             colors = ButtonDefaults.buttonColors(containerColor = colors.surfaceContainerHigh, contentColor = colors.onSurface),
             contentPadding = padding,
             interactionSource = interaction,
         ) { label() }
-        SfButtonVariant.Danger -> OutlinedButton(
+        SfButtonVariant.Danger -> SfContentRipple { OutlinedButton(
             onClick, m, enabled, shape,
             colors = ButtonDefaults.outlinedButtonColors(contentColor = colors.error),
             border = BorderStroke(SfSizes.border, if (enabled) colors.error else colors.outline),
             contentPadding = padding,
             interactionSource = interaction,
-        ) { label() }
+        ) { label() } }
         SfButtonVariant.Text -> TextButton(onClick, m, enabled, shape, contentPadding = padding, interactionSource = interaction) { label() }
     }
 }

@@ -130,6 +130,7 @@ private fun PlayButton(
                 if (p > 0f) drawCircle(colors.tertiary, radius = r * lerp(1f, 1.4f, p), alpha = lerp(0.6f, 0f, p), style = Stroke(SfSizes.border.toPx()))
             }
         }
+        SfContentRipple { // filled coral: a teal ripple would not read on it
         Surface(
             onClick = onClick,
             modifier = Modifier
@@ -181,6 +182,7 @@ private fun PlayButton(
                     PlayIcon(SfIcon.Pause, if (playing) contentDescription else null, visible = { shown }, turn = { 1 - turn })
                 }
             }
+        }
         }
     }
 }
