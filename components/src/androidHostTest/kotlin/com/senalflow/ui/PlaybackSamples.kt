@@ -16,13 +16,14 @@ internal fun PlaybackSample(
     announceNow: Boolean = false,
     badge: String? = null,
     modifier: Modifier = Modifier.width(360.dp),
+    position: () -> String = { "3:40" },
 ) = SfPlaybackCard(
     name = if (group.isEmpty()) "Nate's tablet" else "Ethan + Nate · Started together",
     show = "The Sea Explorers",
     service = "Video app",
     playing = playing,
     progress = { 0.16f },
-    positionText = "3:40",
+    positionText = position,
     durationText = "23:00",
     state = state,
     stateLabel = when (state) {

@@ -51,7 +51,8 @@ public sealed interface SfPlaybackState {
  * One playing tablet, or one "Start together" group, on a list (CardsSkips, CardsStates, CardsTogether boards): show
  * tile, [name], "[show] · [service]" with the state's line, a progress line between [positionText] and [durationText],
  * then back 10, play/pause and forward 10. Tapping the card calls [onOpen].
- * [progress], in 0..1, is read only while the line draws. [skips] false shows the skips disabled. [group] holds the
+ * [progress], in 0..1, and [positionText] are read only while the line and time draw, so a tick never recomposes the
+ * card, changes its layout or makes TalkBack re-read it. [skips] false shows the skips disabled. [group] holds the
  * letters of a group's tablets, drawn as stacked dots; empty for one tablet. [badge], if set, is a chip after the name,
  * such as "Active", read with the card.
  * The card formats nothing and holds no words of its own: [stateLabel] is TalkBack's state for the card ("Playing",
@@ -70,7 +71,7 @@ public fun SfPlaybackCard(
     service: String?,
     playing: Boolean,
     progress: () -> Float,
-    positionText: String,
+    positionText: () -> String,
     durationText: String?,
     state: SfPlaybackState,
     stateLabel: String,

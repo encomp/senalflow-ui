@@ -21,6 +21,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import com.senalflow.ui.tokens.SfMotion
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -34,6 +35,10 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import android.accessibilityservice.AccessibilityServiceInfo
+import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityManager
+import org.robolectric.Shadows.shadowOf
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -183,6 +188,31 @@ class SfPlaybackCardTest {
         assertEquals("pixels at the new tone mid-fade", 0, atTarget)
     }
 
+    // Check 13: the 1 s position tick must not make TalkBack re-read the card's live region.
+    @Test fun position_tick_sends_no_accessibility_event_and_keeps_the_card_node() {
+        val manager = compose.activity.getSystemService(AccessibilityManager::class.java)
+        shadowOf(manager).apply {
+            setEnabled(true)
+            setTouchExplorationEnabled(true)
+            setEnabledAccessibilityServiceList(listOf(AccessibilityServiceInfo()))
+        }
+        var position by mutableStateOf("3:40")
+        set { PlaybackSample(position = { position }) }
+        compose.mainClock.advanceTimeBy(TICK_MILLIS)
+        val card = compose.onNode(hasText("Nate's tablet", substring = true) and hasStateDescription("Playing"))
+        val said = card.said()
+        val before = shadowOf(manager).sentAccessibilityEvents.size
+        for (next in listOf("3:41", "3:42", "13:43")) {
+            change { position = next }
+            compose.mainClock.advanceTimeBy(TICK_MILLIS)
+        }
+        val events = shadowOf(manager).sentAccessibilityEvents.drop(before)
+        assertEquals(events.toString(), 0, events.count { it.eventType == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED })
+        assertEquals("card node after ticks", said, card.said())
+    }
+
+    private fun SemanticsNodeInteraction.said() = fetchSemanticsNode().config.associate { it.key.name to it.value.toString() }
+
     @Test fun skips_false_disables_skips() {
         set { PlaybackSample(skips = false) }
         compose.onNodeWithContentDescription("Back 10 seconds").assertIsNotEnabled()
@@ -221,6 +251,7 @@ class SfPlaybackCardTest {
 
 private const val CARD = "card"
 private const val FADE_PEEK_MILLIS = 32L
+private const val TICK_MILLIS = 1_000L
 
 private fun Color.near(other: Color) =
     abs(red - other.red) < 0.02f && abs(green - other.green) < 0.02f && abs(blue - other.blue) < 0.02f

@@ -208,7 +208,7 @@ public final class com/senalflow/ui/SfPlayButtonKt {
 }
 
 public final class com/senalflow/ui/SfPlaybackCardKt {
-	public static final fun SfPlaybackCard (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Ljava/lang/String;Ljava/lang/String;Lcom/senalflow/ui/SfPlaybackState;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLjava/util/List;ZLjava/lang/String;Landroidx/compose/runtime/Composer;IIII)V
+	public static final fun SfPlaybackCard (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lcom/senalflow/ui/SfPlaybackState;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;ZLjava/util/List;ZLjava/lang/String;Landroidx/compose/runtime/Composer;IIII)V
 }
 
 public abstract interface class com/senalflow/ui/SfPlaybackState {
