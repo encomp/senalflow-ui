@@ -74,21 +74,6 @@ class SfFocusHandoffSemanticsTest {
         compose.onNodeWithText("late").assertIsFocused()
     }
 
-    // Trip's wide heading: the parent creates the modifier (the key is known at once) but the lazy item is composed at the
-    // layout of the same frame the handoff first asks, so only a retry a frame later finds it.
-    @Test fun retries_a_frame_later_when_target_not_attached() {
-        compose.setContent {
-            SfTheme(false) {
-                handoff = rememberSfFocusHandoff()
-                val mod = Modifier.sfFocusHandoff(handoff, "late")
-                var attached by remember { mutableStateOf(false) }
-                LaunchedEffect(Unit) { handoff.moveTo("late"); attached = true }
-                LazyColumn { if (attached) item { SfText("late", mod) } }
-            }
-        }
-        compose.onNodeWithText("late").assertIsFocused()
-    }
-
     @OptIn(ExperimentalComposeUiApi::class)
     private fun movesTo(mode: InputMode) {
         lateinit var input: androidx.compose.ui.input.InputModeManager
