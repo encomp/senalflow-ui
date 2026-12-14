@@ -1211,7 +1211,7 @@ class MotionTest {
 
 private const val TAG = "motion"
 
-private fun ImageBitmap.same(other: ImageBitmap): Boolean {
+internal fun ImageBitmap.same(other: ImageBitmap): Boolean {
     if (width != other.width || height != other.height) return false
     val a = toPixelMap()
     val b = other.toPixelMap()
