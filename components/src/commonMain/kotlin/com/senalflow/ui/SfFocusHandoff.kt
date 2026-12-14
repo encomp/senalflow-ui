@@ -52,7 +52,7 @@ public fun rememberSfFocusHandoff(): SfFocusHandoff {
             withFrameNanos {} // the focus is in the semantics tree from the next frame
             readerFocus()
         }
-        handoff.pending = null
+        if (handoff.pending == key) handoff.pending = null // a moveTo that landed meanwhile keeps its key
     }
     return handoff
 }

@@ -52,6 +52,7 @@ class SfFocusHandoffScreenshotTest {
         compose.runOnIdle { input.requestInputMode(InputMode.Keyboard) }
         compose.runOnIdle { rows = listOf("a", "c"); handoff.moveTo("c") }
         compose.onNodeWithText("c").assertIsFocused()
+        // The golden pins layout only: the handoff draws no focus ring (as exitFocus today); the line above pins the focus.
         compose.onRoot().captureRoboImage("screenshots/sfFocusHandoff_${if (dark) "dark" else "light"}.png")
     }
 }
