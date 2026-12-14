@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
 import com.senalflow.ui.tokens.SfSizes
@@ -28,7 +29,7 @@ internal class PlaybackButtons(
 
 /**
  * The card's progress line and its back 10 / play / forward 10 row (CardsSkips board). Only the play button may loop,
- * while [waiting]; it bumps once when [confirmed].
+ * while [waiting]; [bump] is its scale, read only in its layer, held by the card so a retry's controls bump too.
  */
 @Composable
 internal fun PlaybackControls(
@@ -37,7 +38,7 @@ internal fun PlaybackControls(
     positionText: String,
     durationText: String?,
     waiting: Boolean,
-    confirmed: Boolean,
+    bump: () -> Float,
     skips: Boolean,
     buttons: PlaybackButtons,
 ) = Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
@@ -66,10 +67,12 @@ internal fun PlaybackControls(
     ) {
         val skip = Modifier.size(SfSizes.minTouchTarget)
         SfSkipButton(SfSkipDirection.Back, buttons.onSkipBack, buttons.backLabel, skip, enabled = skips)
-        SfPlayButton(
+        SfCompactPlayButton(
             playing, buttons.onTogglePlay, buttons.playLabel,
-            Modifier.sfBump(confirmed, enabled = confirmed).size(SfSizes.cardPlay),
-            progress = null,
+            Modifier.graphicsLayer {
+                scaleX = bump()
+                scaleY = bump()
+            }.size(SfSizes.cardPlay),
             still = !waiting,
         )
         SfSkipButton(SfSkipDirection.Forward, buttons.onSkipForward, buttons.forwardLabel, skip, enabled = skips)

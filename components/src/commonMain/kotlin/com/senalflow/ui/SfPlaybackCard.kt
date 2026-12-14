@@ -12,7 +12,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -53,7 +57,8 @@ public sealed interface SfPlaybackState {
  * Motion: only a [SfPlaybackState.Waiting] card loops (its play button's halo or breathe); a confirmed one tints teal
  * and bumps its button once; a problem turns amber without a shake. Under reduced motion, states only crossfade.
  * TalkBack reads the card as one node (name, show, state line, [stateLabel]) in a polite live region, so each state
- * change is spoken once; the tile, dots and times stay out of the tree.
+ * change is spoken once; the tile, dots and times stay out of the tree. [announceNow] makes the region assertive: set it
+ * only for a problem right after the parent's own tap, so TalkBack interrupts to say the tap failed.
  */
 @Composable
 public fun SfPlaybackCard(
@@ -77,6 +82,7 @@ public fun SfPlaybackCard(
     modifier: Modifier = Modifier,
     skips: Boolean = true,
     group: List<String> = emptyList(),
+    announceNow: Boolean = false,
 ) {
     val tone = when (state) {
         is SfPlaybackState.Confirmed -> SfCardTone.Success
@@ -85,8 +91,9 @@ public fun SfPlaybackCard(
     }
     val card = modifier.clip(MaterialTheme.shapes.large).clickable(onClick = onOpen).semantics {
         stateDescription = stateLabel
-        liveRegion = LiveRegionMode.Polite
+        liveRegion = if (announceNow) LiveRegionMode.Assertive else LiveRegionMode.Polite
     }
+    val bump = rememberEntryBump(state is SfPlaybackState.Confirmed)
     val buttons = PlaybackButtons(playLabel, backLabel, forwardLabel, onTogglePlay, onSkipBack, onSkipForward)
     SfCard(card, tone = tone) {
         val line = when (state) {
@@ -102,13 +109,28 @@ public fun SfPlaybackCard(
                 PlaybackControls(
                     playing, progress, positionText, durationText,
                     waiting = state is SfPlaybackState.Waiting,
-                    confirmed = state is SfPlaybackState.Confirmed,
+                    bump = { bump.value },
                     skips = skips,
                     buttons = buttons,
                 )
             }
         }
     }
+}
+
+/**
+ * The play button's bump (st-bump) each time [confirmed] turns true, but not on the first composition. Held here, not
+ * in the controls, so controls that come back from a problem still bump. Nothing under reduced motion.
+ */
+@Composable
+private fun rememberEntryBump(confirmed: Boolean): Animatable<Float, AnimationVector1D> {
+    val scale = remember { Animatable(1f) }
+    val first = remember { booleanArrayOf(true) }
+    val reduced = LocalSfReducedMotion.current
+    LaunchedEffect(confirmed) {
+        if (first[0]) first[0] = false else if (confirmed && !reduced) scale.animateTo(1f, bumpSpec())
+    }
+    return scale
 }
 
 /** Show tile, then a group's dots, the name and the show line. */

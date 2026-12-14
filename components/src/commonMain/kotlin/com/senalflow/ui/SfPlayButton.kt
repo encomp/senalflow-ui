@@ -67,6 +67,19 @@ public fun SfPlayButton(
 }
 
 /**
+ * [SfPlayButton] without its ring, for a small row (the playback card): the coral disc fills [modifier]'s size (never
+ * under [SfSizes.minTouchTarget]), and keeps its breathe, halo and press.
+ */
+@Composable
+internal fun SfCompactPlayButton(
+    playing: Boolean,
+    onClick: () -> Unit,
+    contentDescription: String,
+    modifier: Modifier,
+    still: Boolean,
+): Unit = PlayButton(playing, onClick, contentDescription, modifier, enabled = true, progress = null, count = null, still = still, compact = true)
+
+/**
  * [SfPlayButton] for a ring that moves every frame: [progress] is read only while the ring draws, so a playing show
  * redraws the ring without recomposing the caller or the button. Not nullable, so `progress = null` still means the
  * Float overload (source compatible); for an empty ring use that one.
@@ -93,6 +106,7 @@ private fun PlayButton(
     progress: (() -> Float)?,
     count: Int?,
     still: Boolean,
+    compact: Boolean = false,
 ) {
     val colors = MaterialTheme.colorScheme
     val motion = MaterialTheme.motionScheme
@@ -113,7 +127,7 @@ private fun PlayButton(
             val scale = size.minDimension / SfSizes.playRing.toPx()
             val stroke = SfSizes.playRingStroke.toPx()
             val track = SfSizes.playRingTrack.toPx() * scale / 2
-            drawCircle(colors.surfaceContainerHigh, radius = track, style = Stroke(stroke))
+            if (!compact) drawCircle(colors.surfaceContainerHigh, radius = track, style = Stroke(stroke))
             if (progress != null) {
                 // st-fill: primary, round cap, clockwise from 12 o'clock.
                 drawArc(
@@ -123,7 +137,8 @@ private fun PlayButton(
                 )
             }
             // st-halo: a 2 dp coral ring the button's size, growing to 1.4 while fading 0.6 to 0.
-            val r = max(SfSizes.playButton.toPx() * scale, SfSizes.minTouchTarget.toPx()) / 2
+            val disc = if (compact) size.minDimension else SfSizes.playButton.toPx() * scale
+            val r = max(disc, SfSizes.minTouchTarget.toPx()) / 2
             for (halo in halos) {
                 val p = halo.value
                 // 0 is also the second halo's wait (its start offset), when the board shows nothing.
@@ -135,7 +150,7 @@ private fun PlayButton(
             onClick = onClick,
             modifier = Modifier
                 .sizeIn(minWidth = SfSizes.minTouchTarget, minHeight = SfSizes.minTouchTarget)
-                .fillMaxSize(SfSizes.playButton / SfSizes.playRing)
+                .fillMaxSize(if (compact) 1f else SfSizes.playButton / SfSizes.playRing)
                 .graphicsLayer {
                     // st-breathe: 1 to 1.035 and back.
                     val s = press * lerp(1f, BREATHE_SCALE, breathe.value)
