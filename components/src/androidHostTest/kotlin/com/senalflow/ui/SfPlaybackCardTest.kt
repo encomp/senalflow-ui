@@ -85,8 +85,20 @@ class SfPlaybackCardTest {
 
     @Test fun state_line_is_polite_live_region() {
         set { PlaybackSample(PAUSING) }
-        val card = compose.onNode(hasText("pausing…", substring = true) and hasStateDescription("Pausing"))
+        val card = compose.onNode(hasText("Nate's tablet", substring = true) and hasStateDescription("Pausing"))
         assertEquals(LiveRegionMode.Polite, card.fetchSemanticsNode().config[SemanticsProperties.LiveRegion])
+    }
+
+    // A crossfading show line would give the card two lines mid-fade, and TalkBack reads each in-between text (check 13).
+    @Test fun state_change_keeps_one_show_line_in_the_card_text() {
+        var state by mutableStateOf<SfPlaybackState>(SfPlaybackState.Ready)
+        compose.mainClock.autoAdvance = false
+        set(reduced = false) { PlaybackSample(state) }
+        compose.mainClock.advanceTimeBy(1_000)
+        change { state = PAUSING }
+        compose.mainClock.advanceTimeBy(100) // mid-fade
+        val text = compose.onNode(hasStateDescription("Pausing")).fetchSemanticsNode().config[SemanticsProperties.Text]
+        assertEquals(listOf("The Sea Explorers · Video app"), text.map { it.text }.filter { "Sea Explorers" in it })
     }
 
     // Right after the parent's own tap failed, the problem interrupts (constraints: assertive only then).

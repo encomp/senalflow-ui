@@ -28,6 +28,8 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import com.senalflow.ui.tokens.SfSizes
 import com.senalflow.ui.tokens.SfSpacing
@@ -59,9 +61,9 @@ public sealed interface SfPlaybackState {
  * "Pausing", "Out of reach"), [playLabel], [backLabel] and [forwardLabel] name the buttons.
  * Motion: only a [SfPlaybackState.Waiting] card loops (its play button's halo or breathe); a confirmed one tints teal
  * and bumps its button once; a problem turns amber without a shake. Under reduced motion, states only crossfade.
- * TalkBack reads the card as one node (name, show, state line, [stateLabel]) in a polite live region, so each state
- * change is spoken once; the tile, dots and times stay out of the tree, and so does a problem title equal to
- * [stateLabel]. [announceNow] makes the region assertive: set it only for a problem right after the parent's own tap,
+ * TalkBack reads the card as one node (name, show, [stateLabel]) in a polite live region, so each state change is
+ * spoken once; the state's line is only drawn, as [stateLabel] says it. The tile, dots and times stay out of the tree,
+ * and so does a problem title equal to [stateLabel]. [announceNow] makes the region assertive: set it only for a problem right after the parent's own tap,
  * so TalkBack interrupts to say the tap failed.
  */
 @Composable
@@ -106,7 +108,7 @@ public fun SfPlaybackCard(
             is SfPlaybackState.Confirmed -> state.line
             else -> null
         }
-        PlaybackHeader(name, listOfNotNull(show, service, line).joinToString(" · "), group, badge)
+        PlaybackHeader(name, listOfNotNull(show, service).joinToString(" · "), line, group, badge)
         SfCrossfade(state as? SfPlaybackState.Problem) { problem ->
             if (problem != null) {
                 PlaybackProblem(problem, stateLabel, onTryAgain)
@@ -142,9 +144,9 @@ private fun rememberEntryBump(confirmed: Boolean): Animatable<Float, AnimationVe
     return scale
 }
 
-/** Show tile, then a group's dots, the name with its [badge] chip, and the show line. */
+/** Show tile, then a group's dots, the name with its [badge] chip, and the [show] line with the state's [line]. */
 @Composable
-private fun PlaybackHeader(name: String, line: String, group: List<String>, badge: String?) = Row(
+private fun PlaybackHeader(name: String, show: String, line: String?, group: List<String>, badge: String?) = Row(
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(SfSpacing.m),
 ) {
@@ -160,8 +162,11 @@ private fun PlaybackHeader(name: String, line: String, group: List<String>, badg
             SfText(name, style = SfTextStyle.Label)
             if (badge != null) SfChip(badge)
         }
-        // A changed line crosses over; the name stays put.
-        SfCrossfade(line) { SfText(it, style = SfTextStyle.Caption, tone = SfTextTone.Muted) }
+        // A changed line crosses over; the name stays put. TalkBack gets the show alone, once: the state is the card's
+        // stateLabel, and both lines mid-fade would each be read (check 13).
+        SfCrossfade(listOfNotNull(show, line).joinToString(" · "), Modifier.clearAndSetSemantics { text = AnnotatedString(show) }) {
+            SfText(it, style = SfTextStyle.Caption, tone = SfTextTone.Muted)
+        }
     }
 }
 

@@ -7,7 +7,7 @@ public final class com/senalflow/ui/ComposableSingletons$SfListItemKt {
 public final class com/senalflow/ui/ComposableSingletons$SfPlaybackCardKt {
 	public static final field INSTANCE Lcom/senalflow/ui/ComposableSingletons$SfPlaybackCardKt;
 	public fun <init> ()V
-	public final fun getLambda$-1455898380$com_senalflow_ui_components ()Lkotlin/jvm/functions/Function3;
+	public final fun getLambda$1907210429$com_senalflow_ui_components ()Lkotlin/jvm/functions/Function3;
 }
 
 public final class com/senalflow/ui/ComposableSingletons$SfScrollScreenKt {
