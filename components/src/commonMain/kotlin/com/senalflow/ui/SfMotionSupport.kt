@@ -299,11 +299,7 @@ private class SfBumpNode(var trigger: Any?, var enabled: Boolean) : Modifier.Nod
         if (currentValueOf(LocalSfReducedMotion)) return
         coroutineScope.launch {
             scale.snapTo(1f)
-            scale.animateTo(1f, keyframes {
-                durationMillis = SfMotion.POP_MILLIS
-                1.3f at SfMotion.POP_MILLIS / 2 using SfMotion.easing
-                1f at SfMotion.POP_MILLIS using SfMotion.easing
-            })
+            scale.animateTo(1f, bumpSpec())
         }
     }
 
@@ -316,6 +312,13 @@ private class SfBumpNode(var trigger: Any?, var enabled: Boolean) : Modifier.Nod
             }
         }
     }
+}
+
+/** st-bump's scale: 1 to 1.3 at half of [SfMotion.POP_MILLIS] and back to 1. */
+internal fun bumpSpec(): AnimationSpec<Float> = keyframes {
+    durationMillis = SfMotion.POP_MILLIS
+    1.3f at SfMotion.POP_MILLIS / 2 using SfMotion.easing
+    1f at SfMotion.POP_MILLIS using SfMotion.easing
 }
 
 internal fun lerp(a: Float, b: Float, f: Float) = a + (b - a) * f

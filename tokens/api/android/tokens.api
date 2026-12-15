@@ -56,6 +56,7 @@ public final class com/senalflow/ui/tokens/SfSizes {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/senalflow/ui/tokens/SfSizes;
 	public final fun getBorder-D9Ej5fM ()F
+	public final fun getCardPlay-D9Ej5fM ()F
 	public final fun getCheckBox-D9Ej5fM ()F
 	public final fun getCheckRowMinHeight-D9Ej5fM ()F
 	public final fun getCodeField-D9Ej5fM ()F

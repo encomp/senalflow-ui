@@ -55,6 +55,9 @@ public object SfSizes {
     public val placeholderPlay: Dp = 96.dp
     public val placeholderGap: Dp = 28.dp
 
+    /** CardsSkips board: the playback card's play button, between two [minTouchTarget] skips [placeholderGap] apart. */
+    public val cardPlay: Dp = 56.dp
+
     /** Link illustration: height with up to two tablets; three need [linkIllustrationTall]. */
     public val linkIllustration: Dp = 84.dp
     public val linkIllustrationTall: Dp = 124.dp
