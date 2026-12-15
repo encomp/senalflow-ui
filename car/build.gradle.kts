@@ -20,6 +20,9 @@ kotlin {
         androidMain.dependencies {
             api(project(":tokens"))
             api(libs.car.app)
+            api(libs.kotlinx.coroutines.core)
+            implementation(libs.androidx.lifecycle.runtime.ktx)
+            implementation(libs.androidx.core)
         }
         getByName("androidHostTest").dependencies {
             implementation(libs.car.app.testing)

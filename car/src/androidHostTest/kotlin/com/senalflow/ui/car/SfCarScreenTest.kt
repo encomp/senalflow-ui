@@ -53,4 +53,15 @@ class SfCarScreenTest {
         screen.set(2)
         assertEquals(listOf("v1", "v2"), titles())
     }
+
+    @Test
+    fun destroy_cancels_trailing_refresh() {
+        looper.idleFor(Duration.ofMillis(SfCarScreen.REFRESH_MIN_MILLIS + 1))
+        controller.reset()
+        screen.set(1)
+        screen.set(2)
+        controller.moveToState(Lifecycle.State.DESTROYED)
+        looper.idleFor(Duration.ofMillis(SfCarScreen.REFRESH_MIN_MILLIS * 2))
+        assertEquals(listOf("v1"), titles())
+    }
 }

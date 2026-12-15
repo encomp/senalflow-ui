@@ -3,6 +3,7 @@ package com.senalflow.ui.car
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import androidx.annotation.MainThread
 import androidx.car.app.CarContext
 import androidx.car.app.Screen
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -13,7 +14,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
-/** Base screen: re-renders on dark-mode change and throttles refreshes. */
+/** Base screen: throttles refreshes and collects flows while STARTED. */
 public abstract class SfCarScreen(
     context: CarContext,
     private val minRefreshMillis: Long = REFRESH_MIN_MILLIS,
@@ -21,15 +22,9 @@ public abstract class SfCarScreen(
     private val handler = Handler(Looper.getMainLooper())
     private var lastRun = Long.MIN_VALUE / 2
     private var trailing: Runnable? = null
-    private var dark = context.isDarkMode
 
     init {
-        // shortcut: the library gives screens no config callback, so dark mode is checked on each start, not live.
         lifecycle.addObserver(object : DefaultLifecycleObserver {
-            override fun onStart(owner: LifecycleOwner) {
-                if (carContext.isDarkMode != dark) { dark = carContext.isDarkMode; refresh() }
-            }
-
             override fun onDestroy(owner: LifecycleOwner) {
                 trailing?.let(handler::removeCallbacks)
                 trailing = null
@@ -38,6 +33,7 @@ public abstract class SfCarScreen(
     }
 
     /** Collects [flow] while the screen is STARTED and calls [refresh] for each value. */
+    @MainThread
     protected fun <T> invalidateOn(flow: Flow<T>, onValue: (T) -> Unit = {}) {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -47,6 +43,7 @@ public abstract class SfCarScreen(
     }
 
     /** invalidate() now, or once at the end of the current window if one ran less than [minRefreshMillis] ago. */
+    @MainThread
     protected fun refresh() {
         if (trailing != null) return // the pending run renders the latest state
         val wait = lastRun + minRefreshMillis - SystemClock.uptimeMillis()

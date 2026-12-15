@@ -6,8 +6,8 @@ Public Compose Multiplatform design system for Edgar's apps (Showtrip first). Ap
 - Material 3 under the hood; apps use only Sf* components, never Material directly.
 - :car is Android-only (Car App Library 1.7.0 exactly, no iOS targets); it takes colours from :tokens and has host tests, no screenshots.
 - Tokens (:tokens) are the only source of color, type, shape, spacing and motion. No literal colors or sizes in components.
-- Kotlin explicit API mode is on in :tokens and :components: every public declaration states its visibility.
-- Binary compatibility: the Kotlin Gradle plugin's ABI validation. checkKotlinAbi runs in ./gradlew check; whenever the public API changes, run ./gradlew updateKotlinAbi and commit the updated .api files (tokens/api, components/api) with the change. Version 0.x.
+- Kotlin explicit API mode is on in :tokens, :components and :car: every public declaration states its visibility.
+- Binary compatibility: the Kotlin Gradle plugin's ABI validation. checkKotlinAbi runs in ./gradlew check; whenever the public API changes, run ./gradlew updateKotlinAbi and commit the updated .api files (tokens/api, components/api, car/api) with the change. Version 0.x.
 - Every component is in the showcase, light and dark, and has a Roborazzi screenshot (light and dark).
 - Never product code, keys, or third-party brand names or logos.
 - iOS targets are compile-only; never put Android-only code in commonMain. -Psenalflow.ios=false skips them.
