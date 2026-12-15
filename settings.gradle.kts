@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "senalflow-ui"
 
-include(":tokens", ":components", ":testing", ":showcase")
+include(":tokens", ":components", ":car", ":testing", ":showcase")

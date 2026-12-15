@@ -6,6 +6,7 @@ A Compose Multiplatform design system (Android and iOS) for Edgar Martinez Rico'
 
 - `:tokens`: colors (Coastal palette, light and dark), type (Manrope, JetBrains Mono for codes), shapes, spacing and motion as Kotlin values.
 - `:components`: `SfTheme` and the `Sf*` components, each with Roborazzi screenshots in `components/screenshots/`.
+- `:car`: Android-only pieces for a Car App Library app (androidx.car.app 1.7.0): `SfCarColors` from the tokens, `SfCarIcon`, three-state `sfCarTile`, `SfPhoneHandoffScreen` and the refresh-throttled `SfCarScreen` base.
 - `:showcase`: Android gallery app (`com.senalflow.ui.showcase`) with every component in light and dark.
 
 ## Use
