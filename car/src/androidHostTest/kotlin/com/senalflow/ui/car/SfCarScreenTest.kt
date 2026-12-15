@@ -8,6 +8,8 @@ import androidx.car.app.model.Template
 import androidx.car.app.testing.ScreenController
 import androidx.car.app.testing.TestCarContext
 import androidx.lifecycle.Lifecycle
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -16,6 +18,14 @@ import org.robolectric.annotation.Config
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import java.time.Duration
+
+/** Renders the last value [flow] gave. */
+private class FlowScreen(context: CarContext, flow: Flow<Int>) : SfCarScreen(context) {
+    var value = 0
+    init { invalidateOn(flow) { value = it } }
+    override fun onGetTemplate(): Template =
+        PaneTemplate.Builder(Pane.Builder().addRow(Row.Builder().setTitle("v$value").build()).build()).setTitle("t").build()
+}
 
 private class CountingScreen(context: CarContext) : SfCarScreen(context) {
     var value = 0
@@ -61,7 +71,21 @@ class SfCarScreenTest {
         screen.set(1)
         screen.set(2)
         controller.moveToState(Lifecycle.State.DESTROYED)
-        looper.idleFor(Duration.ofMillis(SfCarScreen.REFRESH_MIN_MILLIS * 2))
+        assertEquals(Duration.ZERO, looper.nextScheduledTaskTime) // nothing left on the main looper
         assertEquals(listOf("v1"), titles())
+    }
+
+    @Test
+    fun equal_values_do_not_refresh() {
+        val flow = MutableSharedFlow<Int>(extraBufferCapacity = 4)
+        val flowScreen = FlowScreen(context, flow)
+        val flowController = ScreenController(flowScreen).moveToState(Lifecycle.State.STARTED)
+        looper.idleFor(Duration.ofMillis(SfCarScreen.REFRESH_MIN_MILLIS + 1))
+        flowController.reset()
+        flow.tryEmit(1)
+        looper.idleFor(Duration.ofMillis(SfCarScreen.REFRESH_MIN_MILLIS + 1))
+        flow.tryEmit(1)
+        looper.idleFor(Duration.ofMillis(SfCarScreen.REFRESH_MIN_MILLIS + 1))
+        assertEquals(1, flowController.templatesReturned.size)
     }
 }

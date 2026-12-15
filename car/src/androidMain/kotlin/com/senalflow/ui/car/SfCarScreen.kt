@@ -3,7 +3,6 @@ package com.senalflow.ui.car
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import androidx.annotation.MainThread
 import androidx.car.app.CarContext
 import androidx.car.app.Screen
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -12,6 +11,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 /** Base screen: throttles refreshes and collects flows while STARTED. */
@@ -32,18 +32,16 @@ public abstract class SfCarScreen(
         })
     }
 
-    /** Collects [flow] while the screen is STARTED and calls [refresh] for each value. */
-    @MainThread
+    /** Main thread. Collects [flow] while the screen is STARTED and calls [refresh] for each value that differs from the last. */
     protected fun <T> invalidateOn(flow: Flow<T>, onValue: (T) -> Unit = {}) {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                flow.collect { onValue(it); refresh() }
+                flow.distinctUntilChanged().collect { onValue(it); refresh() }
             }
         }
     }
 
-    /** invalidate() now, or once at the end of the current window if one ran less than [minRefreshMillis] ago. */
-    @MainThread
+    /** Main thread. invalidate() now, or once at the end of the current window if one ran less than [minRefreshMillis] ago. */
     protected fun refresh() {
         if (trailing != null) return // the pending run renders the latest state
         val wait = lastRun + minRefreshMillis - SystemClock.uptimeMillis()
