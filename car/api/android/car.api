@@ -1,0 +1,90 @@
+public final class com/senalflow/ui/car/SfCarColors {
+	public static final field INSTANCE Lcom/senalflow/ui/car/SfCarColors;
+	public final fun getPrimary ()Landroidx/car/app/model/CarColor;
+	public final fun getProblem ()Landroidx/car/app/model/CarColor;
+}
+
+public final class com/senalflow/ui/car/SfCarIcon : java/lang/Enum {
+	public static final field BACK_10 Lcom/senalflow/ui/car/SfCarIcon;
+	public static final field FORWARD_10 Lcom/senalflow/ui/car/SfCarIcon;
+	public static final field GROUP Lcom/senalflow/ui/car/SfCarIcon;
+	public static final field LINE_UP Lcom/senalflow/ui/car/SfCarIcon;
+	public static final field LIST Lcom/senalflow/ui/car/SfCarIcon;
+	public static final field PAUSE Lcom/senalflow/ui/car/SfCarIcon;
+	public static final field PHONE Lcom/senalflow/ui/car/SfCarIcon;
+	public static final field PLAY Lcom/senalflow/ui/car/SfCarIcon;
+	public static final field START Lcom/senalflow/ui/car/SfCarIcon;
+	public static final field TABLET Lcom/senalflow/ui/car/SfCarIcon;
+	public static final field WARNING Lcom/senalflow/ui/car/SfCarIcon;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/senalflow/ui/car/SfCarIcon;
+	public static fun values ()[Lcom/senalflow/ui/car/SfCarIcon;
+}
+
+public final class com/senalflow/ui/car/SfCarIconsKt {
+	public static final fun carIcon (Lcom/senalflow/ui/car/SfCarIcon;Landroidx/car/app/CarContext;Landroidx/car/app/model/CarColor;)Landroidx/car/app/model/CarIcon;
+	public static synthetic fun carIcon$default (Lcom/senalflow/ui/car/SfCarIcon;Landroidx/car/app/CarContext;Landroidx/car/app/model/CarColor;ILjava/lang/Object;)Landroidx/car/app/model/CarIcon;
+}
+
+public abstract class com/senalflow/ui/car/SfCarScreen : androidx/car/app/Screen {
+	public static final field Companion Lcom/senalflow/ui/car/SfCarScreen$Companion;
+	public static final field REFRESH_MIN_MILLIS J
+	public fun <init> (Landroidx/car/app/CarContext;J)V
+	public synthetic fun <init> (Landroidx/car/app/CarContext;JILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	protected final fun invalidateOn (Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun invalidateOn$default (Lcom/senalflow/ui/car/SfCarScreen;Lkotlinx/coroutines/flow/Flow;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+	protected final fun refresh ()V
+}
+
+public final class com/senalflow/ui/car/SfCarScreen$Companion {
+}
+
+public abstract interface class com/senalflow/ui/car/SfCarState {
+}
+
+public final class com/senalflow/ui/car/SfCarState$Confirmed : com/senalflow/ui/car/SfCarState {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/senalflow/ui/car/SfCarState$Confirmed;
+	public static synthetic fun copy$default (Lcom/senalflow/ui/car/SfCarState$Confirmed;Ljava/lang/String;ILjava/lang/Object;)Lcom/senalflow/ui/car/SfCarState$Confirmed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLine ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/senalflow/ui/car/SfCarState$Problem : com/senalflow/ui/car/SfCarState {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/senalflow/ui/car/SfCarState$Problem;
+	public static synthetic fun copy$default (Lcom/senalflow/ui/car/SfCarState$Problem;Ljava/lang/String;ILjava/lang/Object;)Lcom/senalflow/ui/car/SfCarState$Problem;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLine ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/senalflow/ui/car/SfCarState$Ready : com/senalflow/ui/car/SfCarState {
+	public static final field INSTANCE Lcom/senalflow/ui/car/SfCarState$Ready;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/senalflow/ui/car/SfCarState$Waiting : com/senalflow/ui/car/SfCarState {
+	public static final field INSTANCE Lcom/senalflow/ui/car/SfCarState$Waiting;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/senalflow/ui/car/SfCarTileKt {
+	public static final fun sfCarTile (Landroidx/car/app/CarContext;Ljava/lang/String;Lcom/senalflow/ui/car/SfCarIcon;Lcom/senalflow/ui/car/SfCarState;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;)Landroidx/car/app/model/GridItem;
+	public static synthetic fun sfCarTile$default (Landroidx/car/app/CarContext;Ljava/lang/String;Lcom/senalflow/ui/car/SfCarIcon;Lcom/senalflow/ui/car/SfCarState;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroidx/car/app/model/GridItem;
+}
+
+public final class com/senalflow/ui/car/SfPhoneHandoffScreen : androidx/car/app/Screen {
+	public fun <init> (Landroidx/car/app/CarContext;Ljava/lang/String;Ljava/lang/String;)V
+	public fun onGetTemplate ()Landroidx/car/app/model/Template;
+}
+
