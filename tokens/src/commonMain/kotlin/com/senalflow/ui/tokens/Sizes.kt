@@ -88,6 +88,9 @@ public object SfSizes {
     public val titleTileBand: Dp = 84.dp
     public val titleTileCorner: Dp = 18.dp
 
+    /** The surface chip around an app icon on a title tile's art. */
+    public val appIconChipPad: Dp = 3.dp
+
     /** Title tile's ring when selected (ShowsWide board). */
     public val titleTileRing: Dp = 3.dp
 

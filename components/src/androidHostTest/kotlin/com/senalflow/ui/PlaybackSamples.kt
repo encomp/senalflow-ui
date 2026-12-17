@@ -15,6 +15,7 @@ internal fun PlaybackSample(
     onTryAgain: () -> Unit = {},
     announceNow: Boolean = false,
     badge: String? = null,
+    appIcon: (@Composable () -> Unit)? = null,
     modifier: Modifier = Modifier.width(360.dp),
     position: () -> String = { "3:40" },
 ) = SfPlaybackCard(
@@ -44,6 +45,7 @@ internal fun PlaybackSample(
     group = group,
     announceNow = announceNow,
     badge = badge,
+    appIcon = appIcon,
 )
 
 internal val PAUSING = SfPlaybackState.Waiting("pausing…")

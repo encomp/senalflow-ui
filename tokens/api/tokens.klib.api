@@ -118,6 +118,8 @@ final object com.senalflow.ui.tokens/SfMotion { // com.senalflow.ui.tokens/SfMot
 }
 
 final object com.senalflow.ui.tokens/SfSizes { // com.senalflow.ui.tokens/SfSizes|null[0]
+    final val appIconChipPad // com.senalflow.ui.tokens/SfSizes.appIconChipPad|{}appIconChipPad[0]
+        final fun <get-appIconChipPad>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.appIconChipPad.<get-appIconChipPad>|<get-appIconChipPad>(){}[0]
     final val border // com.senalflow.ui.tokens/SfSizes.border|{}border[0]
         final fun <get-border>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.border.<get-border>|<get-border>(){}[0]
     final val cardPlay // com.senalflow.ui.tokens/SfSizes.cardPlay|{}cardPlay[0]

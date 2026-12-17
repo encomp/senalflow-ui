@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.senalflow.ui.SfButton
 import com.senalflow.ui.SfButtonVariant
 import com.senalflow.ui.SfCard
+import com.senalflow.ui.SfAppIcon
 import com.senalflow.ui.SfChip
 import com.senalflow.ui.SfDialog
 import com.senalflow.ui.SfIcon
@@ -161,6 +162,10 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfChip("Hub off", online = false)
             SfChip("+1 more")
             SfChip("PRO", leading = SfIcon.Star)
+        }
+        Text("SfAppIcon", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s), verticalAlignment = Alignment.CenterVertically) {
+            for (size in listOf(20, 24, 40, 56, 64)) SfAppIcon(null, "Netflix", size.dp)
         }
         Text("SfCard and SfLinkIllustration", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfCard(Modifier.fillMaxWidth()) {
