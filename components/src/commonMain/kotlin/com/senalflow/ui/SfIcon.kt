@@ -17,7 +17,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** The few icons the apps use, drawn from the boards' 24-unit SVGs. */
-public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More, Trip, Download, Sync, Star, BellOff, Info }
+public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More, Trip, Download, Sync, Star, BellOff, Info, ChevronDown, Remove }
 
 /** An icon in the current content color, or [tint]. Decorative when [contentDescription] is null. */
 @Composable
@@ -42,6 +42,8 @@ internal val SfIcon.vector: ImageVector
         SfIcon.Star -> star
         SfIcon.BellOff -> bellOff
         SfIcon.Info -> info
+        SfIcon.ChevronDown -> chevronDown
+        SfIcon.Remove -> remove
     }
 
 private fun icon(name: String, stroke: Float? = 2f, block: PathBuilder.() -> Unit): ImageVector =
@@ -55,6 +57,9 @@ private fun icon(name: String, stroke: Float? = 2f, block: PathBuilder.() -> Uni
     ).build()
 
 private val back = icon("Back") { moveTo(15f, 18f); lineTo(9f, 12f); lineTo(15f, 6f) }
+private val chevronDown = icon("ChevronDown") { moveTo(6f, 9f); lineToRelative(6f, 6f); lineToRelative(6f, -6f) }
+// A ring with a dash: take away.
+private val remove = icon("Remove") { circle(12f, 12f, 9f); moveTo(8f, 12f); horizontalLineTo(16f) }
 private val add = icon("Add") { moveTo(12f, 5f); verticalLineTo(19f); moveTo(5f, 12f); horizontalLineTo(19f) }
 private val check = icon("Check", 2.2f) { moveTo(5f, 12.5f); lineTo(9.5f, 17f); lineTo(19f, 7f) }
 private val play = icon("Play", null) { moveTo(8f, 5f); verticalLineTo(19f); lineTo(19f, 12f); close() }

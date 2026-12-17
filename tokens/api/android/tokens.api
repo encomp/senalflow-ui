@@ -66,6 +66,7 @@ public final class com/senalflow/ui/tokens/SfSizes {
 	public final fun getEmptyTileDash-D9Ej5fM ()F
 	public final fun getEmptyTileHeight-D9Ej5fM ()F
 	public final fun getEnterRise-D9Ej5fM ()F
+	public final fun getExpandHeaderMinHeight-D9Ej5fM ()F
 	public final fun getIcon-D9Ej5fM ()F
 	public final fun getIconTile-D9Ej5fM ()F
 	public final fun getLevelBarGap-D9Ej5fM ()F
