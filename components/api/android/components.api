@@ -463,6 +463,7 @@ public final class com/senalflow/ui/SfTextFieldKt {
 
 public final class com/senalflow/ui/SfTextKt {
 	public static final fun SfText-eMdBgDE (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lcom/senalflow/ui/SfTextStyle;Lcom/senalflow/ui/SfTextTone;IIILandroidx/compose/runtime/Composer;II)V
+	public static final fun color (Lcom/senalflow/ui/SfTextTone;Landroidx/compose/runtime/Composer;I)J
 }
 
 public final class com/senalflow/ui/SfTextStyle : java/lang/Enum {

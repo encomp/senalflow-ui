@@ -5,6 +5,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import com.senalflow.ui.tokens.SfCodeStyle
@@ -14,6 +15,18 @@ public enum class SfTextStyle { Headline, Title, Body, Caption, Label, Mono }
 
 /** Default keeps the surrounding content color; Muted is secondary copy. */
 public enum class SfTextTone { Default, Muted, Primary, Error }
+
+/** The color [SfText] draws this tone in, for an icon or mark that follows a text tone. */
+@Composable
+public fun SfTextTone.color(): Color {
+    val colors = MaterialTheme.colorScheme
+    return when (this) {
+        SfTextTone.Default -> LocalContentColor.current
+        SfTextTone.Muted -> colors.onSurfaceVariant
+        SfTextTone.Primary -> colors.primary
+        SfTextTone.Error -> colors.error
+    }
+}
 
 /**
  * Text in the theme's type. Mono (JetBrains Mono) is for the pairing secret only. [maxLines] with
@@ -29,16 +42,10 @@ public fun SfText(
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
 ) {
-    val colors = MaterialTheme.colorScheme
     Text(
         text,
         modifier,
-        color = when (tone) {
-            SfTextTone.Default -> LocalContentColor.current
-            SfTextTone.Muted -> colors.onSurfaceVariant
-            SfTextTone.Primary -> colors.primary
-            SfTextTone.Error -> colors.error
-        },
+        color = tone.color(),
         textAlign = textAlign,
         maxLines = maxLines,
         overflow = overflow,
