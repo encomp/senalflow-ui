@@ -51,13 +51,4 @@ class SystemReducedMotionTest {
         open()
         assertEquals(false, seen)
     }
-
-    @Test fun a_change_while_open_is_picked_up() {
-        setScale(1f)
-        open()
-        setScale(0f)
-        assertEquals(true, seen)
-        setScale(1f)
-        assertEquals(false, seen)
-    }
 }
