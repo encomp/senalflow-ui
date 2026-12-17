@@ -3,6 +3,7 @@ package com.senalflow.ui
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -42,16 +44,8 @@ import com.senalflow.ui.tokens.SfSpacing
  */
 @Composable
 public fun SfSheet(onDismiss: () -> Unit, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    val scrim = MaterialTheme.colorScheme.scrim
-    val fade by rememberOnce(Unit, if (LocalSfReducedMotion.current) snap() else tween(SfMotion.STATE_CHANGE_MILLIS, easing = SfMotion.easing))
     Box(modifier.fillMaxSize()) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .drawBehind { drawRect(scrim, alpha = SCRIM_ALPHA * fade) }
-                .semantics { contentDescription = "Close" }
-                .clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = onDismiss),
-        )
+        SfScrim(onDismiss)
         Surface(
             Modifier.align(Alignment.BottomCenter).widthIn(max = SfSizes.sheetMaxWidth).fillMaxWidth().sfEnter(kind = SfEnter.Sheet),
             shape = RoundedCornerShape(topStart = SfSizes.sheetCorner, topEnd = SfSizes.sheetCorner),
@@ -65,6 +59,23 @@ public fun SfSheet(onDismiss: () -> Unit, modifier: Modifier = Modifier, content
             )
         }
     }
+}
+
+/**
+ * The dim layer behind a sheet, on its own: fills its box, fades in over [SfMotion.STATE_CHANGE_MILLIS] (a snap under reduced
+ * motion) and takes every tap. A tap calls [onClick] (spoken as "Close"); with null the tap is only eaten, for a screen that
+ * must wait (an Undo window).
+ */
+@Composable
+public fun SfScrim(onClick: (() -> Unit)? = null, modifier: Modifier = Modifier) {
+    val scrim = MaterialTheme.colorScheme.scrim
+    val fade by rememberOnce(Unit, if (LocalSfReducedMotion.current) snap() else tween(SfMotion.STATE_CHANGE_MILLIS, easing = SfMotion.easing))
+    val base = modifier.fillMaxSize().drawBehind { drawRect(scrim, alpha = SCRIM_ALPHA * fade) }
+    Box(
+        if (onClick == null) base.pointerInput(Unit) { detectTapGestures() }
+        else base.semantics { contentDescription = "Close" }
+            .clickable(remember { MutableInteractionSource() }, indication = null, role = Role.Button, onClick = onClick),
+    )
 }
 
 private const val SCRIM_ALPHA = 0.32f
