@@ -21,7 +21,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.style.TextOverflow
 import com.senalflow.ui.tokens.SfMotion
 import com.senalflow.ui.tokens.SfSizes
 import com.senalflow.ui.tokens.SfSpacing
@@ -59,8 +58,8 @@ public fun SfExpandHeader(
     ) {
         leading?.invoke()
         Column(Modifier.weight(1f)) {
-            SfText(title, style = SfTextStyle.Title, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            SfText(summary, style = SfTextStyle.Caption, tone = SfTextTone.Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            SfText(title, style = SfTextStyle.Title)
+            SfText(summary, style = SfTextStyle.Caption, tone = SfTextTone.Muted)
         }
         Box(Modifier.size(SfSizes.minTouchTarget), Alignment.Center) {
             SfIconImage(SfIcon.ChevronDown, null, Modifier.size(SfSizes.icon).rotate(turn))

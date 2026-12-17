@@ -35,7 +35,7 @@ class SfExpandHeaderScreenshotTest {
         CompositionLocalProvider(LocalDensity provides if (scaled) Density(d.density, fontScale = 2f) else d) {
             SfTheme(dark) {
                 Surface(color = MaterialTheme.colorScheme.background) {
-                    Box(Modifier.padding(SfSpacing.m).width(if (scaled) 320.dp else 360.dp)) { ExpandSample(expanded) }
+                    Box(Modifier.padding(SfSpacing.m).width(if (scaled) 320.dp else 360.dp)) { ExpandSample(expanded, if (scaled) "Ethan's tablet in the living room" else "Tablets") }
                 }
             }
         }
@@ -43,7 +43,7 @@ class SfExpandHeaderScreenshotTest {
 }
 
 @Composable
-private fun ExpandSample(expanded: Boolean) = SfExpandHeader(
-    "Tablets", "3 of 4 online", expanded, {},
+private fun ExpandSample(expanded: Boolean, title: String) = SfExpandHeader(
+    title, "3 of 4 online", expanded, {},
     leading = { SfIconImage(SfIcon.Tablet, null) },
 )
