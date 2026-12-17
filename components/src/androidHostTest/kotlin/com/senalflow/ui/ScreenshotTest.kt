@@ -57,6 +57,9 @@ class ScreenshotTest {
     @Test fun sfTextField_error() = capture("sfTextField_error") {
         SfTheme(false) { OnBackground { SfTextField("K7QPM", {}, "Code from your phone", error = "That code doesn't match.") } }
     }
+    @Test fun sfTextField_error_dark() = capture("sfTextField_error_dark") {
+        SfTheme(true) { OnBackground { SfTextField("K7QPM", {}, "Code from your phone", error = "That code doesn't match.") } }
+    }
 
     @Test fun sfTextField_mono_light() = capture("sfTextField_mono_light") { SfTheme(false) { OnBackground { MonoFieldSample() } } }
     @Test fun sfTextField_mono_dark() = capture("sfTextField_mono_dark") { SfTheme(true) { OnBackground { MonoFieldSample() } } }

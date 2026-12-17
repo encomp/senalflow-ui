@@ -5,6 +5,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
@@ -25,7 +26,7 @@ import com.senalflow.ui.tokens.SfCodeFieldStyle
 import com.senalflow.ui.tokens.SfSizes
 
 /**
- * Outlined text field; a non-null [error] turns it red and shows the message under it, in a polite live region.
+ * Outlined text field; a non-null [error] turns it amber (the needs-attention colour, as problems are everywhere) and shows the message under it, in a polite live region.
  * [mono] is for typing a code: JetBrains Mono, a taller field, capitals and no autocorrect.
  * A new [error] shakes its message once (AgentSetup board st-shake); one already there when first shown does not, and with [shake] false none does.
  */
@@ -43,6 +44,7 @@ public fun SfTextField(
 ) {
     val textStyle = if (mono) SfCodeFieldStyle else LocalTextStyle.current
     val shakeOffset = rememberShake(error, shake)
+    val amber = LocalSfWarning.current.onContainer
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
@@ -62,6 +64,15 @@ public fun SfTextField(
             KeyboardOptions.Default
         },
         shape = MaterialTheme.shapes.medium,
+        colors = OutlinedTextFieldDefaults.colors(
+            errorBorderColor = amber,
+            errorLabelColor = amber,
+            errorSupportingTextColor = amber,
+            errorCursorColor = amber,
+            errorLeadingIconColor = amber,
+            errorTrailingIconColor = amber,
+            errorPlaceholderColor = amber,
+        ),
     )
 }
 
