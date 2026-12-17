@@ -117,8 +117,10 @@ public final class com/senalflow/ui/SfFocusHandoffKt {
 public final class com/senalflow/ui/SfIcon : java/lang/Enum {
 	public static final field Add Lcom/senalflow/ui/SfIcon;
 	public static final field Back Lcom/senalflow/ui/SfIcon;
+	public static final field BellOff Lcom/senalflow/ui/SfIcon;
 	public static final field Check Lcom/senalflow/ui/SfIcon;
 	public static final field Download Lcom/senalflow/ui/SfIcon;
+	public static final field Info Lcom/senalflow/ui/SfIcon;
 	public static final field More Lcom/senalflow/ui/SfIcon;
 	public static final field Pause Lcom/senalflow/ui/SfIcon;
 	public static final field Play Lcom/senalflow/ui/SfIcon;
@@ -276,6 +278,10 @@ public final class com/senalflow/ui/SfProStarState : java/lang/Enum {
 	public static fun values ()[Lcom/senalflow/ui/SfProStarState;
 }
 
+public final class com/senalflow/ui/SfRadioRowKt {
+	public static final fun SfRadioRow (Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class com/senalflow/ui/SfRouteLineKt {
 	public static final fun SfRouteLine (FZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
@@ -293,6 +299,7 @@ public final class com/senalflow/ui/SfScrollScreenKt {
 }
 
 public final class com/senalflow/ui/SfSheetKt {
+	public static final fun SfScrim (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 	public static final fun SfSheet (Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function3;Landroidx/compose/runtime/Composer;II)V
 }
 
@@ -458,6 +465,7 @@ public final class com/senalflow/ui/SfTextFieldKt {
 
 public final class com/senalflow/ui/SfTextKt {
 	public static final fun SfText-eMdBgDE (Ljava/lang/String;Landroidx/compose/ui/Modifier;Lcom/senalflow/ui/SfTextStyle;Lcom/senalflow/ui/SfTextTone;IIILandroidx/compose/runtime/Composer;II)V
+	public static final fun color (Lcom/senalflow/ui/SfTextTone;Landroidx/compose/runtime/Composer;I)J
 }
 
 public final class com/senalflow/ui/SfTextStyle : java/lang/Enum {

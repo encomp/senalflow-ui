@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -69,6 +70,7 @@ import com.senalflow.ui.SfSyncLine
 import com.senalflow.ui.SfCardTone
 import com.senalflow.ui.SfCrossfade
 import com.senalflow.ui.SfCheckRow
+import com.senalflow.ui.SfRadioRow
 import com.senalflow.ui.SfStepRow
 import com.senalflow.ui.SfStepState
 import com.senalflow.ui.SfLevelBars
@@ -247,6 +249,13 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfCheckRow("Ethan's tablet", picked, { picked = it }, supporting = "Online")
             SfCheckRow("Nate's tablet", false, null, supporting = "Out of range")
         }
+        Text("SfRadioRow", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        var chosen by remember { mutableStateOf(0) }
+        SfCard(Modifier.fillMaxWidth().selectableGroup()) {
+            SfRadioRow("Ethan's tablet", chosen == 0, { chosen = 0 }, supporting = "Online")
+            SfRadioRow("Nate's tablet", chosen == 1, { chosen = 1 }, supporting = "Online")
+            SfRadioRow("Mia's tablet", false, null, supporting = "Out of range")
+        }
         Text("SfStepRow", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfCard(Modifier.fillMaxWidth()) {
             SfStepRow(1, "Notification access", "Lets the phone play and pause", SfStepState.Done, "Allowed")
@@ -296,12 +305,14 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfLinkBadge(firstLink)
             SfButton(if (firstLink) "Wait again" else "Link", { firstLink = !firstLink }, variant = SfButtonVariant.Tonal)
         }
-        Text("SfProStar and SfIcon.Star", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        Text("SfProStar, SfIcon.Star, SfIcon.BellOff and SfIcon.Info", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         var pro by remember { mutableStateOf(SfProStarState.Idle) }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
             SfProStar(pro, pro.name)
             SfButton("Next state", { pro = SfProStarState.entries[(pro.ordinal + 1) % SfProStarState.entries.size] }, variant = SfButtonVariant.Tonal)
             SfIconImage(SfIcon.Star, null)
+            SfIconImage(SfIcon.BellOff, null)
+            SfIconImage(SfIcon.Info, null)
         }
         Text("SfScrollScreen", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfScrollScreen(Modifier.height(260.dp), bottom = { SfButton("Pair a tablet", {}, Modifier.fillMaxWidth()) }) {

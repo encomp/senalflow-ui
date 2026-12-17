@@ -30,4 +30,9 @@ class SfSheetSemanticsTest {
         scrim.performClick()
         assertEquals(1, dismissed)
     }
+
+    @Test fun scrim_without_a_click_is_not_a_button() {
+        compose.setContent { SfTheme(darkTheme = false) { Box(androidx.compose.ui.Modifier.fillMaxSize()) { SfScrim() } } }
+        compose.onNodeWithContentDescription("Close").assertDoesNotExist()
+    }
 }
