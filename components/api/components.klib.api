@@ -63,6 +63,7 @@ final enum class com.senalflow.ui/SfEnter : kotlin/Enum<com.senalflow.ui/SfEnter
 final enum class com.senalflow.ui/SfIcon : kotlin/Enum<com.senalflow.ui/SfIcon> { // com.senalflow.ui/SfIcon|null[0]
     enum entry Add // com.senalflow.ui/SfIcon.Add|null[0]
     enum entry Back // com.senalflow.ui/SfIcon.Back|null[0]
+    enum entry BellOff // com.senalflow.ui/SfIcon.BellOff|null[0]
     enum entry Check // com.senalflow.ui/SfIcon.Check|null[0]
     enum entry Download // com.senalflow.ui/SfIcon.Download|null[0]
     enum entry More // com.senalflow.ui/SfIcon.More|null[0]

@@ -17,7 +17,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** The few icons the apps use, drawn from the boards' 24-unit SVGs. */
-public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More, Trip, Download, Sync, Star }
+public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More, Trip, Download, Sync, Star, BellOff }
 
 /** An icon in the current content color, or [tint]. Decorative when [contentDescription] is null. */
 @Composable
@@ -40,6 +40,7 @@ internal val SfIcon.vector: ImageVector
         SfIcon.Download -> download
         SfIcon.Sync -> sync
         SfIcon.Star -> star
+        SfIcon.BellOff -> bellOff
     }
 
 private fun icon(name: String, stroke: Float? = 2f, block: PathBuilder.() -> Unit): ImageVector =
@@ -132,3 +133,11 @@ private val starPath: PathBuilder.() -> Unit = {
 }
 private val star = icon("Star", block = starPath)
 internal val starFilled: ImageVector = icon("StarFilled", null, starPath)
+
+// TabletNotifications board: a bell with a slash through it. The bell is open where the slash crosses it.
+private val bellOff = icon("BellOff") {
+    moveTo(9f, 4.3f); arcTo(6f, 6f, 0f, false, true, 18f, 9f); curveToRelative(0f, 2.4f, 0.2f, 4f, 0.6f, 5.2f)
+    moveTo(17f, 18f); horizontalLineTo(4f); curveToRelative(0f, 0f, 2.5f, -1.6f, 2.5f, -9f); arcToRelative(5f, 5f, 0f, false, true, 0.4f, -2f)
+    moveTo(10.3f, 21f); arcToRelative(2f, 2f, 0f, false, false, 3.4f, 0f)
+    moveTo(3f, 3f); lineTo(21f, 21f)
+}

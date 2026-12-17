@@ -117,6 +117,7 @@ public final class com/senalflow/ui/SfFocusHandoffKt {
 public final class com/senalflow/ui/SfIcon : java/lang/Enum {
 	public static final field Add Lcom/senalflow/ui/SfIcon;
 	public static final field Back Lcom/senalflow/ui/SfIcon;
+	public static final field BellOff Lcom/senalflow/ui/SfIcon;
 	public static final field Check Lcom/senalflow/ui/SfIcon;
 	public static final field Download Lcom/senalflow/ui/SfIcon;
 	public static final field More Lcom/senalflow/ui/SfIcon;
