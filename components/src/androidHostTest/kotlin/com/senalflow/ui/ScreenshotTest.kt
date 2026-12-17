@@ -74,7 +74,9 @@ class ScreenshotTest {
     @Test fun sfScreen_light() = capture("sfScreen_light") { SfTheme(false) { SfScreen(Modifier.size(200.dp, 120.dp)) { SfText("Screen") } } }
     @Test fun sfScreen_dark() = capture("sfScreen_dark") { SfTheme(true) { SfScreen(Modifier.size(200.dp, 120.dp)) { SfText("Screen") } } }
 
-    @Test fun sfListItem_fontScale2() = capture("sfListItem_fontScale2") { SfTheme(false) { OnBackground { Scaled { ListSample() } } } }
+    @Test
+    @Config(qualifiers = "w411dp-h800dp-xxhdpi") // all four rows are taller than the default window at 200 % font
+    fun sfListItem_fontScale2() = capture("sfListItem_fontScale2") { SfTheme(false) { OnBackground { Scaled { ListSample() } } } }
     @Test fun sfText_fontScale2() = capture("sfText_fontScale2") { SfTheme(false) { OnBackground { Scaled { TextSample() } } } }
     @Test fun sfTextField_fontScale2() = capture("sfTextField_fontScale2") {
         SfTheme(false) { OnBackground { Scaled { SfTextField("K7QPM", {}, "Code from your phone", error = "That code doesn't match.") } } }

@@ -26,6 +26,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.senalflow.ui.tokens.SfMotion
 import org.junit.Assert.assertEquals
@@ -162,6 +164,20 @@ class SemanticsTest {
         compose.waitForIdle()
         val text = compose.onNodeWithText("That name is too long", useUnmergedTree = true).fetchSemanticsNode()
         assertEquals(LiveRegionMode.Polite, generateSequence(text) { it.parent }.firstNotNullOfOrNull { it.config.getOrNull(SemanticsProperties.LiveRegion) })
+    }
+
+    @Test fun text_field_done_runs_onDone() {
+        var done = 0
+        set {
+            Column {
+                SfTextField("a", {}, "With", Modifier.testTag("with"), onDone = { done++ })
+                SfTextField("b", {}, "Without", Modifier.testTag("without"))
+            }
+        }
+        compose.onNodeWithTag("with").performImeAction()
+        assertEquals(1, done)
+        assertEquals(ImeAction.Done, compose.onNodeWithTag("with").fetchSemanticsNode().config.getOrNull(SemanticsProperties.ImeAction))
+        assertEquals(ImeAction.Default, compose.onNodeWithTag("without").fetchSemanticsNode().config.getOrNull(SemanticsProperties.ImeAction))
     }
 
     @Test fun warning_card_live_region() {

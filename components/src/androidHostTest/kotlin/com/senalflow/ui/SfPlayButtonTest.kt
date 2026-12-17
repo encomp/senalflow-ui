@@ -13,6 +13,7 @@ import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.unit.dp
 import com.senalflow.ui.tokens.SfSizes
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -69,6 +70,13 @@ class SfPlayButtonTest {
     @Test fun null_progress_compiles() {
         compose.setContent { SfTheme(darkTheme = false) { SfPlayButton(playing = false, onClick = {}, contentDescription = "Play", progress = null, still = true) } }
         compose.onNodeWithContentDescription("Play").assertExists()
+    }
+
+    // T1: the drop shadow caches a bitmap per distinct shadow, so its values must not follow the breathe (one bitmap a frame).
+    @Test fun shadow_params_do_not_follow_breathe() {
+        assertEquals(PlayShadow(18.dp, 6.dp, 0.28f), playShadow(PlayState.Paused))
+        assertEquals(PlayShadow(28.dp, 10.dp, 0.42f), playShadow(PlayState.Breathing))
+        assertEquals(PlayShadow(34.dp, 14.dp, 0.45f), playShadow(PlayState.Playing))
     }
 
     private fun dist(a: Color, b: Color) = abs(a.red - b.red) + abs(a.green - b.green) + abs(a.blue - b.blue)

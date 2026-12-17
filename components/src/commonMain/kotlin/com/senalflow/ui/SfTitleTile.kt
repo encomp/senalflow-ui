@@ -31,7 +31,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import com.senalflow.ui.tokens.SfColors
 import com.senalflow.ui.tokens.SfMotion
 import com.senalflow.ui.tokens.SfSizes
@@ -39,9 +38,9 @@ import com.senalflow.ui.tokens.SfSpacing
 import com.senalflow.ui.tokens.SfTextSizes
 
 /**
- * A show's tile (Main board): a card with a color band carrying the [title] (two lines at most), then [supporting]
+ * A show's tile (Main board): a card with a color band carrying the [title], then [supporting]
  * (the service) and a row of [badges] (see [SfTabletBadge]). [colorIndex] picks one of the six band colors, wrapping.
- * A press shrinks it to 0.96. [selected] draws the primary ring of the wide layout. The whole tile is one button
+ * Long text wraps and the tile grows; nothing is cut. A press shrinks it to 0.96. [selected] draws the primary ring of the wide layout. The whole tile is one button
  * for TalkBack: title, supporting text, then each badge's description.
  */
 @Composable
@@ -81,8 +80,6 @@ public fun SfTitleTile(
                     title,
                     color = tile.onContainer,
                     style = MaterialTheme.typography.titleMedium.copy(fontSize = SfTextSizes.tileTitle, fontWeight = FontWeight.ExtraBold),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
                 )
             }
             Column(Modifier.padding(SfSpacing.s + SfSpacing.xs), verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
@@ -90,8 +87,6 @@ public fun SfTitleTile(
                     supporting,
                     color = colors.onSurfaceVariant,
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = SfTextSizes.tileSupporting, fontWeight = FontWeight.SemiBold),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(SfSizes.titleTileBadgeGap), verticalAlignment = Alignment.CenterVertically, content = badges)
             }

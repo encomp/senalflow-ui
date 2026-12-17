@@ -25,6 +25,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlin.math.max
 import androidx.compose.ui.graphics.graphicsLayer
@@ -44,7 +45,7 @@ import com.senalflow.ui.tokens.SfSizes
  * (st-fill); null leaves the ring empty, for content of unknown length.
  * Its size comes from [modifier]: up to [SfSizes.playRing], shrinking ring and button together to fit the room it is
  * given, but the button never goes under [SfSizes.minTouchTarget].
- * Paused, it breathes with its shadow ([SfMotion.breathe]); playing, two halo rings leave it ([SfMotion.halo]); the
+ * Paused, it breathes ([SfMotion.breathe]) over a still shadow; playing, two halo rings leave it ([SfMotion.halo]); the
  * icons swap with a fade and a quarter turn, and a press shrinks it. Disabled is the grey, faded look of the offline
  * frame, and still.
  * [count], when not null, shows that number (the 3-2-1 before a shared start) in place of the icon; each new number pops
@@ -111,7 +112,9 @@ private fun PlayButton(
     val colors = MaterialTheme.colorScheme
     val motion = MaterialTheme.motionScheme
     val gate = rememberLoopGate()
-    val breathe = rememberLoop(SfMotion.breathe, rest = 0f, run = gate.running(enabled && !playing && !still))
+    val breathing = gate.running(enabled && !playing && !still)
+    val breathe = rememberLoop(SfMotion.breathe, rest = 0f, run = breathing)
+    val shadow = playShadow(if (playing) PlayState.Playing else if (breathing) PlayState.Breathing else PlayState.Paused)
     val halos = List(HALOS) { rememberLoop(SfMotion.halo(it), rest = 1f, run = gate.running(enabled && playing && !still)) }
     val shown by animateFloatAsState(if (playing) 1f else 0f, motion.defaultEffectsSpec(), label = "icon")
     val turn by animateFloatAsState(if (playing) 1f else 0f, motion.defaultSpatialSpec(), label = "turn")
@@ -159,16 +162,14 @@ private fun PlayButton(
                 }
                 .onSizeChanged { buttonPx = it.width }
                 .dropShadow(CircleShape) {
-                    // st-breathe's shadow, 0 6 18 at 0.28 to 0 10 28 at 0.42; playing, 0 14 34 at 0.45. Scaled with the
-                    // button, so a compact ring keeps it off its neighbours.
+                    // Scaled with the button, so a compact ring keeps it off its neighbours. Constant per state: the
+                    // shadow cache keeps a bitmap per distinct radius and alpha, so animating them leaked one a frame (T1).
                     // shortcut: DropShadow cuts its blur off at `radius` past the button, a faint 1-3/255 edge; draw our own blurred circle if it ever shows.
                     val scale = if (buttonPx == 0) 1f else buttonPx / SfSizes.playButton.toPx()
-                    val b = breathe.value
-                    fun shadow(paused: Float, breathing: Float, playing: Float) = lerp(lerp(paused, breathing, b), playing, shown)
-                    radius = shadow(18f, 28f, 34f).dp.toPx() * scale
-                    offset = Offset(0f, shadow(6f, 10f, 14f).dp.toPx() * scale)
+                    radius = shadow.radius.toPx() * scale
+                    offset = Offset(0f, shadow.offsetY.toPx() * scale)
                     color = colors.tertiaryContainer
-                    alpha = if (enabled) shadow(0.28f, 0.42f, 0.45f) else 0f
+                    alpha = if (enabled) shadow.alpha else 0f
                 },
             enabled = enabled,
             shape = CircleShape,
@@ -215,6 +216,19 @@ private fun PlayIcon(icon: SfIcon, description: String?, visible: () -> Float, t
         rotationZ = -90f * turn()
     },
 )
+
+/** The play button's look for its drop shadow: still and paused, breathing (paused), or playing. */
+internal enum class PlayState { Paused, Breathing, Playing }
+
+/** One state's drop shadow: blur [radius], downward [offsetY] and [alpha], all at the full-size button. */
+internal data class PlayShadow(val radius: Dp, val offsetY: Dp, val alpha: Float)
+
+/** st-breathe's shadow, 0 6 18 at 0.28 (still) and 0 10 28 at 0.42 (breathing); playing, 0 14 34 at 0.45. */
+internal fun playShadow(state: PlayState): PlayShadow = when (state) {
+    PlayState.Paused -> PlayShadow(18.dp, 6.dp, 0.28f)
+    PlayState.Breathing -> PlayShadow(28.dp, 10.dp, 0.42f)
+    PlayState.Playing -> PlayShadow(34.dp, 14.dp, 0.45f)
+}
 
 /** The offline frame fades its controls to 0.4. */
 internal const val DISABLED_ALPHA = 0.4f
