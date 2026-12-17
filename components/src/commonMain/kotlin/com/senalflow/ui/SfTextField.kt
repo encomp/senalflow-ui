@@ -1,6 +1,7 @@
 package com.senalflow.ui
 
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -20,6 +21,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import com.senalflow.ui.tokens.SfMotion
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import com.senalflow.ui.tokens.SfCodeFieldStyle
@@ -28,6 +30,7 @@ import com.senalflow.ui.tokens.SfSizes
 /**
  * Outlined text field; a non-null [error] turns it amber (the needs-attention colour, as problems are everywhere) and shows the message under it, in a polite live region.
  * [mono] is for typing a code: JetBrains Mono, a taller field, capitals and no autocorrect.
+ * A non-null [onDone] makes the keyboard's action key Done and runs it on press.
  * A new [error] shakes its message once (AgentSetup board st-shake); one already there when first shown does not, and with [shake] false none does.
  */
 @Composable
@@ -41,6 +44,7 @@ public fun SfTextField(
     mono: Boolean = false,
     placeholder: String? = null,
     shake: Boolean = true,
+    onDone: (() -> Unit)? = null,
 ) {
     val textStyle = if (mono) SfCodeFieldStyle else LocalTextStyle.current
     val shakeOffset = rememberShake(error, shake)
@@ -58,11 +62,12 @@ public fun SfTextField(
             { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }.graphicsLayer { translationX = shakeOffset.value * density }) }
         },
         singleLine = singleLine,
-        keyboardOptions = if (mono) {
+        keyboardOptions = (if (mono) {
             KeyboardOptions(KeyboardCapitalization.Characters, autoCorrectEnabled = false, keyboardType = KeyboardType.Ascii)
         } else {
             KeyboardOptions.Default
-        },
+        }).let { if (onDone != null) it.copy(imeAction = ImeAction.Done) else it },
+        keyboardActions = KeyboardActions(onDone = onDone?.let { { it() } }),
         shape = MaterialTheme.shapes.medium,
         colors = OutlinedTextFieldDefaults.colors(
             errorBorderColor = amber,
