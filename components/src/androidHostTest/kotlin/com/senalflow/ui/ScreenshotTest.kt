@@ -231,6 +231,8 @@ class ScreenshotTest {
     @Test fun sfIcons_star_light() = capture("sfIcons_star_light") { SfTheme(false) { OnBackground { StarIconSample() } } }
     @Test fun sfIcons_star_dark() = capture("sfIcons_star_dark") { SfTheme(true) { OnBackground { StarIconSample() } } }
     @Test fun sfIcons_bellOff_light() = capture("sfIcons_bellOff_light") { SfTheme(false) { OnBackground { BellOffIconSample() } } }
+    @Test fun sfIcons_info_light() = capture("sfIcons_info_light") { SfTheme(false) { OnBackground { InfoIconSample() } } }
+    @Test fun sfIcons_info_dark() = capture("sfIcons_info_dark") { SfTheme(true) { OnBackground { InfoIconSample() } } }
     @Test fun sfIcons_bellOff_dark() = capture("sfIcons_bellOff_dark") { SfTheme(true) { OnBackground { BellOffIconSample() } } }
 
     private fun capture(name: String, content: @Composable () -> Unit) = captureStill("screenshots/$name.png", content)
@@ -357,6 +359,12 @@ private fun StarChipSample() = Row(horizontalArrangement = Arrangement.spacedBy(
     SfChip("PRO", leading = SfIcon.Star)
     SfChip("Needs Pro", leading = SfIcon.Star)
     SfChip("Active")
+}
+
+@Composable
+private fun InfoIconSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+    SfIconImage(SfIcon.Info, null, Modifier.size(48.dp))
+    SfIconImage(SfIcon.Info, null)
 }
 
 @Composable

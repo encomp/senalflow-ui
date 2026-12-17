@@ -305,13 +305,14 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfLinkBadge(firstLink)
             SfButton(if (firstLink) "Wait again" else "Link", { firstLink = !firstLink }, variant = SfButtonVariant.Tonal)
         }
-        Text("SfProStar, SfIcon.Star and SfIcon.BellOff", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        Text("SfProStar, SfIcon.Star, SfIcon.BellOff and SfIcon.Info", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         var pro by remember { mutableStateOf(SfProStarState.Idle) }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
             SfProStar(pro, pro.name)
             SfButton("Next state", { pro = SfProStarState.entries[(pro.ordinal + 1) % SfProStarState.entries.size] }, variant = SfButtonVariant.Tonal)
             SfIconImage(SfIcon.Star, null)
             SfIconImage(SfIcon.BellOff, null)
+            SfIconImage(SfIcon.Info, null)
         }
         Text("SfScrollScreen", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfScrollScreen(Modifier.height(260.dp), bottom = { SfButton("Pair a tablet", {}, Modifier.fillMaxWidth()) }) {

@@ -66,6 +66,7 @@ final enum class com.senalflow.ui/SfIcon : kotlin/Enum<com.senalflow.ui/SfIcon> 
     enum entry BellOff // com.senalflow.ui/SfIcon.BellOff|null[0]
     enum entry Check // com.senalflow.ui/SfIcon.Check|null[0]
     enum entry Download // com.senalflow.ui/SfIcon.Download|null[0]
+    enum entry Info // com.senalflow.ui/SfIcon.Info|null[0]
     enum entry More // com.senalflow.ui/SfIcon.More|null[0]
     enum entry Pause // com.senalflow.ui/SfIcon.Pause|null[0]
     enum entry Play // com.senalflow.ui/SfIcon.Play|null[0]

@@ -17,7 +17,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** The few icons the apps use, drawn from the boards' 24-unit SVGs. */
-public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More, Trip, Download, Sync, Star, BellOff }
+public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More, Trip, Download, Sync, Star, BellOff, Info }
 
 /** An icon in the current content color, or [tint]. Decorative when [contentDescription] is null. */
 @Composable
@@ -41,6 +41,7 @@ internal val SfIcon.vector: ImageVector
         SfIcon.Sync -> sync
         SfIcon.Star -> star
         SfIcon.BellOff -> bellOff
+        SfIcon.Info -> info
     }
 
 private fun icon(name: String, stroke: Float? = 2f, block: PathBuilder.() -> Unit): ImageVector =
@@ -140,4 +141,11 @@ private val bellOff = icon("BellOff") {
     moveTo(17f, 18f); horizontalLineTo(4f); curveToRelative(0f, 0f, 2.5f, -1.6f, 2.5f, -9f); arcToRelative(5f, 5f, 0f, false, true, 0.4f, -2f)
     moveTo(10.3f, 21f); arcToRelative(2f, 2f, 0f, false, false, 3.4f, 0f)
     moveTo(3f, 3f); lineTo(21f, 21f)
+}
+
+// PlayLink board: a circle with an "i" (stem and dot), as the boards' INFO svg.
+private val info = icon("Info") {
+    moveTo(3f, 12f); arcToRelative(9f, 9f, 0f, true, true, 18f, 0f); arcToRelative(9f, 9f, 0f, true, true, -18f, 0f)
+    moveTo(12f, 11f); verticalLineToRelative(6f)
+    moveTo(12f, 7.5f); verticalLineToRelative(0.5f)
 }
