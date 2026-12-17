@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
 import com.senalflow.ui.tokens.SfSizes
 import com.senalflow.ui.tokens.SfSpacing
@@ -50,7 +51,7 @@ public fun SfRadioRow(
     ) {
         Canvas(Modifier.size(SfSizes.radio)) {
             val border = SfSizes.border.toPx()
-            drawCircle(colors.outline, (size.minDimension - border) / 2, style = Stroke(border))
+            drawCircle(lerp(colors.outline, colors.primary, on), (size.minDimension - border) / 2, style = Stroke(border))
             drawCircle(colors.primary, SfSizes.radioDot.toPx() / 2, Offset(size.width / 2, size.height / 2), alpha = on)
         }
         Column(Modifier.weight(1f)) {
