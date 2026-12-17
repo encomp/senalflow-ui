@@ -142,6 +142,9 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         SfListItem("Nate's tablet", supporting = "Seen 2 min ago", trailing = { SfStatusDot(false, contentDescription = "Offline") })
         SfListItem("Still dot (live = false)", supporting = "Online, one loop per screen", trailing = { SfStatusDot(true, contentDescription = "Online", live = false) })
         SfListItem("Mia's tablet", supporting = "Online", leading = SfIcon.Tablet, onClick = {})
+        SfListItem("Warning tone", supporting = "Needs the internet", leading = SfIcon.Alert, leadingTone = SfCardTone.Warning, trailing = { SfIconImage(SfIcon.ChevronRight, null) }, onClick = {})
+        SfListItem("Letter tile, 96 dp", supporting = "Works without Wi-Fi", leadingText = "N", minHeight = 96.dp, onClick = {})
+        SfListItem("Highlighted", supporting = "Tint, one bump, fade", leading = SfIcon.Tablet, highlight = true)
         Text("SfButton variants and SfIconButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfButton("Pair a tablet", {}, icon = SfIcon.Add)
         Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
