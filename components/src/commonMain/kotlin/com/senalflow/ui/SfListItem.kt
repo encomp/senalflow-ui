@@ -15,12 +15,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import com.senalflow.ui.tokens.SfSizes
 import com.senalflow.ui.tokens.SfSpacing
 
 /**
  * A card row: optional [leading] icon on a tile (teal when [leadingActive], grey otherwise), headline,
- * optional supporting line (crossfading when it changes), optional trailing content. Tappable when [onClick] is set.
+ * optional supporting line (crossfading when it changes), optional trailing content (under the text above 150 % font). Tappable when [onClick] is set.
  */
 @Composable
 public fun SfListItem(
@@ -32,6 +33,8 @@ public fun SfListItem(
     leading: SfIcon? = null,
     leadingActive: Boolean = true,
 ) {
+    // At large font sizes trailing content squeezes the text to a sliver: it moves under the text instead.
+    val trailingBelow = trailing != null && LocalDensity.current.fontScale > 1.5f
     val row: @Composable () -> Unit = {
         Row(
             Modifier.fillMaxWidth().heightIn(min = if (onClick != null) maxOf(SfSizes.listItemMinHeight, SfSizes.minTouchTarget) else SfSizes.listItemMinHeight).padding(horizontal = SfSpacing.m, vertical = SfSpacing.s),
@@ -53,8 +56,9 @@ public fun SfListItem(
                 SfCrossfade(supporting) { line ->
                     if (line != null) Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
+                if (trailingBelow) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { trailing?.invoke() }
             }
-            trailing?.invoke()
+            if (!trailingBelow) trailing?.invoke()
         }
     }
     val colors = MaterialTheme.colorScheme
