@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -68,7 +69,8 @@ public fun SfListItem(
                     val tile = if (leadingTone == SfCardTone.Warning) sfCardColors(leadingTone)
                     else if (leadingActive) colors.primaryContainer to colors.primary
                     else colors.surfaceContainerHigh to colors.onSurfaceVariant
-                    Box(Modifier.size(SfSizes.iconTile).background(tile.first, MaterialTheme.shapes.small), contentAlignment = Alignment.Center) {
+                    // The tile grows with a big letter (200 % font) instead of clipping it.
+                    Box(Modifier.defaultMinSize(SfSizes.iconTile, SfSizes.iconTile).background(tile.first, MaterialTheme.shapes.small), contentAlignment = Alignment.Center) {
                         if (leading != null) SfIconImage(leading, null, Modifier.size(SfSizes.icon), tile.second)
                         else Text(leadingText.orEmpty(), style = MaterialTheme.typography.titleMedium, color = tile.second)
                     }

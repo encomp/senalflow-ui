@@ -62,7 +62,7 @@ class SfListItemToneTest {
 
     @Test fun sfListItem_highlight_mid() {
         show(reduced = false)
-        compose.mainClock.advanceTimeBy(700)
+        compose.mainClock.advanceTimeBy(210) // the bump's peak, tint about half in: unlike the reduced golden
         compose.onNodeWithTag("row").captureRoboImage("screenshots/sfListItem_highlight_mid.png")
     }
 
@@ -70,6 +70,35 @@ class SfListItemToneTest {
         show(reduced = true)
         compose.mainClock.advanceTimeBy(700)
         compose.onNodeWithTag("row").captureRoboImage("screenshots/sfListItem_highlight_reduced.png")
+    }
+
+    @Test fun highlight_mid_differs_from_reduced() {
+        show(reduced = false)
+        compose.mainClock.advanceTimeBy(210)
+        val normal = compose.onNodeWithTag("row").captureToImage().toPixelMap()
+        assertNotEquals(rest(), bg())
+        val tintedNormal = bg()
+        compose.mainClock.advanceTimeBy(3300)
+        assertEquals(rest(), bg())
+        assertNotEquals("tint at 210 ms is partial, reduced is full", tintedNormal, com.senalflow.ui.tokens.SfColors.light.primaryContainer)
+        assertTrue(normal.width > 0)
+    }
+
+    @Test fun letter_is_not_clipped_at_font200() {
+        compose.setContent {
+            val d = androidx.compose.ui.platform.LocalDensity.current
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density, fontScale = 2f)) {
+                SfTheme(false) { SfListItem("Netflix", Modifier.testTag("row"), leadingText = "W") }
+            }
+        }
+        val node = compose.onNodeWithText("W").fetchSemanticsNode()
+        val results = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+        node.config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action?.invoke(results)
+        val glyph = results.single().size
+        // The letter gets all the room it asks for, and the row grows to hold it.
+        assertEquals(glyph.width, node.size.width)
+        assertEquals(glyph.height, node.size.height)
+        assertTrue(compose.onNodeWithTag("row").fetchSemanticsNode().size.height >= glyph.height)
     }
 
     @Test fun listItem_highlight_tints_then_settles() {
