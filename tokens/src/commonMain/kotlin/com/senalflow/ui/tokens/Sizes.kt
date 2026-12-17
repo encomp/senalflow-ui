@@ -18,6 +18,9 @@ public object SfSizes {
     /** The rounded square behind a row's leading icon. */
     public val iconTile: Dp = 44.dp
 
+    /** An app icon in a row's leading slot, with no tile behind it. */
+    public val listItemImageTile: Dp = 56.dp
+
     /** A field for typing a code (AgentSetup board). */
     public val codeField: Dp = 64.dp
 
@@ -84,6 +87,9 @@ public object SfSizes {
     public val titleTileMin: Dp = 160.dp
     public val titleTileBand: Dp = 84.dp
     public val titleTileCorner: Dp = 18.dp
+
+    /** The surface chip around an app icon on a title tile's art. */
+    public val appIconChipPad: Dp = 3.dp
 
     /** Title tile's ring when selected (ShowsWide board). */
     public val titleTileRing: Dp = 3.dp

@@ -17,7 +17,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** The few icons the apps use, drawn from the boards' 24-unit SVGs. */
-public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More, Trip, Download, Sync, Star, BellOff, Info }
+public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More, Trip, Download, Sync, Star, BellOff, Info, Alert, ChevronRight }
 
 /** An icon in the current content color, or [tint]. Decorative when [contentDescription] is null. */
 @Composable
@@ -42,6 +42,8 @@ internal val SfIcon.vector: ImageVector
         SfIcon.Star -> star
         SfIcon.BellOff -> bellOff
         SfIcon.Info -> info
+        SfIcon.Alert -> alert
+        SfIcon.ChevronRight -> chevronRight
     }
 
 private fun icon(name: String, stroke: Float? = 2f, block: PathBuilder.() -> Unit): ImageVector =
@@ -149,3 +151,12 @@ private val info = icon("Info") {
     moveTo(12f, 11f); verticalLineToRelative(6f)
     moveTo(12f, 7.5f); verticalLineToRelative(0.5f)
 }
+
+// A circle with a "!" (a line from y 8 to 13 and a dot at y 16.5): trouble that is not an error.
+private val alert = icon("Alert") {
+    moveTo(3f, 12f); arcToRelative(9f, 9f, 0f, true, true, 18f, 0f); arcToRelative(9f, 9f, 0f, true, true, -18f, 0f)
+    moveTo(12f, 8f); verticalLineTo(13f)
+    moveTo(12f, 16.5f); verticalLineToRelative(0.5f)
+}
+
+private val chevronRight = icon("ChevronRight") { moveTo(9f, 6f); lineToRelative(6f, 6f); lineToRelative(-6f, 6f) }
