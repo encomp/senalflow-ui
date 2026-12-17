@@ -66,6 +66,10 @@ public object SfSizes {
     public val checkRowMinHeight: Dp = 64.dp
     public val checkBox: Dp = 26.dp
 
+    /** PlayLinkAttach board: a one-of row's ring and the dot inside it. */
+    public val radio: Dp = 22.dp
+    public val radioDot: Dp = 10.dp
+
     /** TabletAccess board: the numbered circle of a step, and the check inside it once done. */
     public val stepBadge: Dp = 36.dp
     public val stepCheck: Dp = 20.dp

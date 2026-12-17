@@ -276,6 +276,10 @@ public final class com/senalflow/ui/SfProStarState : java/lang/Enum {
 	public static fun values ()[Lcom/senalflow/ui/SfProStarState;
 }
 
+public final class com/senalflow/ui/SfRadioRowKt {
+	public static final fun SfRadioRow (Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class com/senalflow/ui/SfRouteLineKt {
 	public static final fun SfRouteLine (FZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
