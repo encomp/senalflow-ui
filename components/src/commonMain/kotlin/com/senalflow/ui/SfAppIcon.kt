@@ -34,7 +34,7 @@ public fun SfAppIcon(image: ImageBitmap?, name: String, size: Dp, modifier: Modi
         val font = with(LocalDensity.current) { (size * LETTER).toSp() }
         Box(box.background(colors.primaryContainer), contentAlignment = Alignment.Center) {
             Text(
-                name.trim().take(1).uppercase().ifEmpty { "?" },
+                firstChar(name),
                 color = colors.primary, fontSize = font, lineHeight = font, fontWeight = FontWeight.ExtraBold,
             )
         }
@@ -43,3 +43,9 @@ public fun SfAppIcon(image: ImageBitmap?, name: String, size: Dp, modifier: Modi
 
 private const val CORNER = 0.28f
 private const val LETTER = 0.5f
+
+/** The first character, uppercased; both halves of a surrogate pair (an emoji), "?" for a blank name. */
+private fun firstChar(name: String): String {
+    val n = name.trim()
+    return n.take(if (n.firstOrNull()?.isHighSurrogate() == true) 2 else 1).uppercase().ifEmpty { "?" }
+}

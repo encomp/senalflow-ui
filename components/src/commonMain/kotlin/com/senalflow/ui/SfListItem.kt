@@ -1,6 +1,5 @@
 package com.senalflow.ui
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,17 +10,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import com.senalflow.ui.tokens.SfSizes
@@ -31,8 +29,11 @@ import com.senalflow.ui.tokens.SfSpacing
  * A card row: optional [leading] icon on a tile (teal when [leadingActive], grey otherwise), headline,
  * optional supporting line (crossfading when it changes), optional trailing content (under the text above 150 % font). Tappable when [onClick] is set.
  * [leadingTone] Warning paints the tile amber. [leadingText] draws a letter on the tile when [leading] is null; [leadingImage]
- * (an app icon, no tile) wins over both. [highlight] tints the row, bumps it once and fades the tint (see [rememberListItemHighlight]).
- * [minHeight] is the row's least height.
+ * (an app icon) wins over both. [highlight] tints the row, bumps it once and fades the tint (see [rememberListItemHighlight]).
+ * [minHeight] is the row's least height. [leadingImageSize] is the side of the app icon or letter tile (an [SfAppIcon]); Warning also
+ * puts a small amber "!" on its corner (decoration: the supporting line says why).
+ * The highlight plays once each time [highlight] turns true, and again if the row leaves and re-enters composition while it is still
+ * true (a scrolled list item): callers clear it after the hold.
  */
 @Composable
 public fun SfListItem(
@@ -48,6 +49,7 @@ public fun SfListItem(
     leadingText: String? = null,
     leadingImage: ImageBitmap? = null,
     minHeight: Dp = SfSizes.listItemMinHeight,
+    leadingImageSize: Dp = SfSizes.listItemImageTile,
 ) {
     val colors = MaterialTheme.colorScheme
     val hl = rememberListItemHighlight(highlight)
@@ -60,19 +62,19 @@ public fun SfListItem(
             horizontalArrangement = Arrangement.spacedBy(SfSpacing.m),
         ) {
             when {
-                leadingImage != null -> Image(
-                    leadingImage, null,
-                    Modifier.size(SfSizes.listItemImageTile).clip(MaterialTheme.shapes.large),
-                    contentScale = ContentScale.Crop,
-                )
-                leading != null || leadingText != null -> {
+                leadingImage != null || (leading == null && leadingText != null) -> {
+                    // The real icon and its letter fallback are one size, so the row does not jump when the icon loads.
+                    Box {
+                        SfAppIcon(leadingImage, leadingText.orEmpty(), leadingImageSize)
+                        if (leadingTone == SfCardTone.Warning) WarningBadge(leadingImageSize, Modifier.align(Alignment.BottomEnd))
+                    }
+                }
+                leading != null -> {
                     val tile = if (leadingTone == SfCardTone.Warning) sfCardColors(leadingTone)
                     else if (leadingActive) colors.primaryContainer to colors.primary
                     else colors.surfaceContainerHigh to colors.onSurfaceVariant
-                    // The tile grows with a big letter (200 % font) instead of clipping it.
                     Box(Modifier.defaultMinSize(SfSizes.iconTile, SfSizes.iconTile).background(tile.first, MaterialTheme.shapes.small), contentAlignment = Alignment.Center) {
-                        if (leading != null) SfIconImage(leading, null, Modifier.size(SfSizes.icon), tile.second)
-                        else Text(leadingText.orEmpty(), style = MaterialTheme.typography.titleMedium, color = tile.second)
+                        SfIconImage(leading, null, Modifier.size(SfSizes.icon), tile.second)
                     }
                 }
             }
@@ -90,8 +92,21 @@ public fun SfListItem(
     val bumped = modifier.graphicsLayer { scaleX = hl.scale; scaleY = hl.scale }
     val container = lerp(colors.surfaceContainer, colors.primaryContainer, hl.tint)
     if (onClick != null) {
-        Surface(onClick, bumped, shape = MaterialTheme.shapes.large, color = container, content = row)
+        Surface(onClick, bumped, shape = MaterialTheme.shapes.large, color = container, contentColor = colors.onSurface, content = row)
     } else {
-        Surface(bumped, shape = MaterialTheme.shapes.large, color = container, content = row)
+        Surface(bumped, shape = MaterialTheme.shapes.large, color = container, contentColor = colors.onSurface, content = row)
     }
 }
+
+/** A small amber "!" disc on an app icon's corner; sized from the icon so it reads at 40 and 56 dp. */
+@Composable
+private fun WarningBadge(iconSize: Dp, modifier: Modifier) {
+    val (fill, ink) = sfCardColors(SfCardTone.Warning)
+    val side = iconSize * BADGE
+    Box(modifier.size(side).background(fill, CircleShape), contentAlignment = Alignment.Center) {
+        SfIconImage(SfIcon.Alert, null, Modifier.size(side * BADGE_GLYPH), ink)
+    }
+}
+
+private const val BADGE = 0.4f
+private const val BADGE_GLYPH = 0.7f

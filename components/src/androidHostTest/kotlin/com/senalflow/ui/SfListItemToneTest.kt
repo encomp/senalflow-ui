@@ -19,6 +19,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
+import androidx.compose.ui.layout.boundsInRoot
 import com.senalflow.ui.testing.captureStill
 import com.senalflow.ui.tokens.SfSpacing
 import org.junit.Assert.assertEquals
@@ -84,21 +85,69 @@ class SfListItemToneTest {
         assertTrue(normal.width > 0)
     }
 
+    // Letter tile is an SfAppIcon: a fixed square whose letter is sized in dp. If the letter were sized in sp it would
+    // grow with the font (fontScale 2) and overflow the tile; its bounds must stay inside the tile's.
     @Test fun letter_is_not_clipped_at_font200() {
         compose.setContent {
             val d = androidx.compose.ui.platform.LocalDensity.current
             androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(d.density, fontScale = 2f)) {
-                SfTheme(false) { SfListItem("Netflix", Modifier.testTag("row"), leadingText = "W") }
+                SfTheme(false) { SfListItem("Netflix", Modifier.testTag("row"), leadingText = "W", leadingImageSize = 24.dp) }
             }
         }
-        val node = compose.onNodeWithText("W").fetchSemanticsNode()
+        val tile = compose.onNode(androidx.compose.ui.test.hasText("W"), useUnmergedTree = true).fetchSemanticsNode().layoutInfo.coordinates.parentLayoutCoordinates!!.boundsInRoot()
+        val letter = compose.onNode(androidx.compose.ui.test.hasText("W"), useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val side = with(compose.density) { 24.dp.toPx() }
+        assertEquals(side, tile.width, 0.5f)
+        // Robolectric's text metrics are fake, so also check the resolved size: half the tile in px, whatever the font scale.
         val results = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
-        node.config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action?.invoke(results)
-        val glyph = results.single().size
-        // The letter gets all the room it asks for, and the row grows to hold it.
-        assertEquals(glyph.width, node.size.width)
-        assertEquals(glyph.height, node.size.height)
-        assertTrue(compose.onNodeWithTag("row").fetchSemanticsNode().size.height >= glyph.height)
+        compose.onNode(androidx.compose.ui.test.hasText("W"), useUnmergedTree = true).fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult].action?.invoke(results)
+        val input = results.single().layoutInput
+        assertEquals(side / 2, input.style.fontSize.value * input.density.fontScale * input.density.density, 0.5f)
+        assertTrue("letter $letter outside tile $tile", letter.left >= tile.left - 0.5f && letter.right <= tile.right + 0.5f && letter.top >= tile.top - 0.5f && letter.bottom <= tile.bottom + 0.5f)
+    }
+
+    // The tile sets the row's height (100 dp tile + 16 dp padding), so equal heights mean equal tiles: no jump when the icon loads.
+    @Test fun letter_and_image_leading_have_equal_size() {
+        compose.setContent {
+            SfTheme(false) {
+                androidx.compose.foundation.layout.Column {
+                    SfListItem("A", Modifier.testTag("letter"), leadingText = "A", leadingImageSize = 100.dp)
+                    SfListItem("A", Modifier.testTag("image"), leadingImage = swatch(), leadingImageSize = 100.dp)
+                }
+            }
+        }
+        val letter = compose.onNodeWithTag("letter").fetchSemanticsNode().size.height
+        val image = compose.onNodeWithTag("image").fetchSemanticsNode().size.height
+        assertEquals(letter, image)
+        assertTrue(letter >= with(compose.density) { 116.dp.roundToPx() })
+    }
+
+    @Test fun sfListItem_image_warning() = captureStill("screenshots/sfListItem_image_warning.png") {
+        SfTheme(false) { OnBg { SfListItem("Netflix", supporting = "Needs the internet", leadingImage = swatch(), leadingTone = SfCardTone.Warning, onClick = {}) } }
+    }
+    @Test fun sfListItem_image_warning_dark() = captureStill("screenshots/sfListItem_image_warning_dark.png") {
+        SfTheme(true) { OnBg { SfListItem("Netflix", supporting = "Needs the internet", leadingText = "N", leadingTone = SfCardTone.Warning, onClick = {}) } }
+    }
+
+    @Test fun sfListItem_highlight_mid_dark() {
+        show(reduced = false, dark = true)
+        compose.mainClock.advanceTimeBy(210)
+        compose.onNodeWithTag("row").captureRoboImage("screenshots/sfListItem_highlight_mid_dark.png")
+    }
+
+    // At the 500 ms mark the headline must still be onSurface, not a colour that snaps with the container's content colour.
+    @Test fun headline_color_is_steady_through_highlight() {
+        show(reduced = false, dark = true)
+        fun ink(): Int {
+            val img = compose.onNodeWithTag("row").captureToImage().toPixelMap()
+            var best = 0f; var out = 0
+            for (x in 0 until img.width / 2) for (y in 0 until img.height / 2) { val c = img[x, y]; val l = c.red + c.green + c.blue; if (l > best) { best = l; out = c.hashCode() } }
+            return out
+        }
+        compose.mainClock.advanceTimeBy(300)
+        val before = ink()
+        compose.mainClock.advanceTimeBy(600)
+        assertEquals("headline ink changed mid-tint", before, ink())
     }
 
     @Test fun listItem_highlight_tints_then_settles() {
@@ -144,10 +193,10 @@ class SfListItemToneTest {
         return n
     }
 
-    private fun show(reduced: Boolean) {
+    private fun show(reduced: Boolean, dark: Boolean = false) {
         compose.mainClock.autoAdvance = false
         compose.setContent {
-            SfTheme(false, reducedMotion = reduced) {
+            SfTheme(dark, reducedMotion = reduced) {
                 Surface(color = MaterialTheme.colorScheme.background) {
                     Box(Modifier.padding(SfSpacing.xl)) { SfListItem("Netflix", Modifier.testTag("row"), supporting = "Works without Wi-Fi", highlight = true) }
                 }

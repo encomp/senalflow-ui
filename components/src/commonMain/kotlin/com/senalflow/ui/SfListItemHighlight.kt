@@ -29,13 +29,13 @@ internal fun rememberListItemHighlight(highlight: Boolean): SfListItemHighlight 
             return@LaunchedEffect
         }
         coroutineScope {
-            launch { if (reduced) tint.snapTo(1f) else tint.animateTo(1f, tween(SfMotion.STATE_CHANGE_LONG_MILLIS)) }
+            launch { if (reduced) tint.snapTo(1f) else tint.animateTo(1f, tween(SfMotion.STATE_CHANGE_LONG_MILLIS, easing = SfMotion.easing)) }
             if (!reduced) launch {
-                scale.animateTo(BUMP, tween(SfMotion.POP_MILLIS / 2))
-                scale.animateTo(1f, tween(SfMotion.POP_MILLIS / 2))
+                scale.animateTo(BUMP, tween(SfMotion.POP_MILLIS / 2, easing = SfMotion.easing))
+                scale.animateTo(1f, tween(SfMotion.POP_MILLIS / 2, easing = SfMotion.easing))
             }
             delay(SfMotion.SUCCESS_HOLD_MILLIS.toLong())
-            tint.animateTo(0f, tween(SfMotion.STATE_CHANGE_LONG_MILLIS))
+            tint.animateTo(0f, tween(SfMotion.STATE_CHANGE_LONG_MILLIS, easing = SfMotion.easing))
         }
     }
     return SfListItemHighlight(tint.value, scale.value)

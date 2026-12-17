@@ -42,8 +42,8 @@ import com.senalflow.ui.tokens.SfTextSizes
  * A show's tile (Main board): a card with a color band carrying the [title], then [supporting]
  * (the service) and a row of [badges] (see [SfTabletBadge]). [colorIndex] picks one of the six band colors, wrapping.
  * Long text wraps and the tile grows; nothing is cut. A press shrinks it to 0.96. [selected] draws the primary ring of the wide layout. The whole tile is one button
- * for TalkBack: title, supporting text, then each badge's description. [appIcon], if set, sits at the art's top left on a
- * small surface chip (an [SfAppIcon]); it is decoration and adds nothing to what TalkBack reads.
+ * for TalkBack: title, supporting text, then each badge's description. [appIcon], if set, sits on a small surface chip at the top of the
+ * art, above the title (an [SfAppIcon]); it is decoration and adds nothing to what TalkBack reads.
  */
 @Composable
 public fun SfTitleTile(
@@ -78,21 +78,20 @@ public fun SfTitleTile(
         interactionSource = interaction,
     ) {
         Column {
-            Box {
-                SfTitleBand(colorIndex) {
-                    Text(
-                        title,
-                        color = tile.onContainer,
-                        style = MaterialTheme.typography.titleMedium.copy(fontSize = SfTextSizes.tileTitle, fontWeight = FontWeight.ExtraBold),
-                    )
-                }
+            SfTitleBand(colorIndex) {
+                // First in the band, so a longer title pushes the band taller instead of sliding under the chip.
                 if (appIcon != null) {
                     Box(
-                        Modifier.align(Alignment.TopStart).padding(SfSpacing.s)
+                        Modifier.padding(bottom = SfSpacing.s)
                             .background(colors.surface, RoundedCornerShape(SfSizes.titleTileCorner / 3))
                             .padding(SfSizes.appIconChipPad),
                     ) { appIcon() }
                 }
+                Text(
+                    title,
+                    color = tile.onContainer,
+                    style = MaterialTheme.typography.titleMedium.copy(fontSize = SfTextSizes.tileTitle, fontWeight = FontWeight.ExtraBold),
+                )
             }
             Column(Modifier.padding(SfSpacing.s + SfSpacing.xs), verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
                 Text(

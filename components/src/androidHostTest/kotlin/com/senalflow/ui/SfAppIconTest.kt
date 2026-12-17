@@ -110,6 +110,40 @@ class SfAppIconTest {
         compose.onNode(hasText("+"), useUnmergedTree = true).assertExists()
     }
 
+    @Test fun emoji_name_keeps_whole_emoji() {
+        compose.setContent { SfTheme(false) { SfAppIcon(null, "\uD83C\uDFAC Movies", 24.dp) } }
+        compose.onNode(hasText("\uD83C\uDFAC"), useUnmergedTree = true).assertExists()
+    }
+
+    @Test fun title_tile_chip_does_not_cover_two_line_title_at_font200() {
+        compose.setContent {
+            val d = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = 2f)) {
+                SfTheme(false) {
+                    SfTitleTile("Moon Bakery Adventures", "Netflix", 0, {}, Modifier.width(170.dp),
+                        appIcon = { Box(Modifier.testTag("chipIcon")) { SfAppIcon(null, "Netflix", 24.dp) } }) {}
+                }
+            }
+        }
+        val icon = compose.onNodeWithTag("chipIcon", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        val title = compose.onNode(hasText("Moon Bakery", substring = true), useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        assertTrue("icon $icon overlaps title $title", icon.bottom <= title.top + 0.5f || icon.intersect(title).let { it.width <= 0f || it.height <= 0f })
+    }
+
+    @Test fun playback_card_reads_same_with_icon() {
+        var withIcon by mutableStateOf(false)
+        compose.setContent {
+            SfTheme(false) { PlaybackSample(appIcon = if (withIcon) ({ SfAppIcon(null, "Netflix", 20.dp) }) else null) }
+        }
+        fun read(): String = compose.onAllNodes(SemanticsMatcher("any") { true }).fetchSemanticsNodes().joinToString("|") {
+            it.config.getOrNull(SemanticsProperties.Text).orEmpty().joinToString { t -> t.text } + it.config.getOrNull(SemanticsProperties.ContentDescription)
+        }
+        val without = read()
+        withIcon = true
+        compose.waitForIdle()
+        assertEquals(without, read())
+    }
+
     private fun shot(name: String, dark: Boolean, content: @Composable () -> Unit) = captureStill("screenshots/$name.png") {
         SfTheme(dark) { Surface(color = MaterialTheme.colorScheme.background) { Box(Modifier.padding(SfSpacing.m)) { content() } } }
     }
