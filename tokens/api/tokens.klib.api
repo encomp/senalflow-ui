@@ -118,6 +118,8 @@ final object com.senalflow.ui.tokens/SfMotion { // com.senalflow.ui.tokens/SfMot
 }
 
 final object com.senalflow.ui.tokens/SfSizes { // com.senalflow.ui.tokens/SfSizes|null[0]
+    final val appIconChipPad // com.senalflow.ui.tokens/SfSizes.appIconChipPad|{}appIconChipPad[0]
+        final fun <get-appIconChipPad>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.appIconChipPad.<get-appIconChipPad>|<get-appIconChipPad>(){}[0]
     final val border // com.senalflow.ui.tokens/SfSizes.border|{}border[0]
         final fun <get-border>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.border.<get-border>|<get-border>(){}[0]
     final val cardPlay // com.senalflow.ui.tokens/SfSizes.cardPlay|{}cardPlay[0]
@@ -156,6 +158,8 @@ final object com.senalflow.ui.tokens/SfSizes { // com.senalflow.ui.tokens/SfSize
         final fun <get-linkIllustration>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.linkIllustration.<get-linkIllustration>|<get-linkIllustration>(){}[0]
     final val linkIllustrationTall // com.senalflow.ui.tokens/SfSizes.linkIllustrationTall|{}linkIllustrationTall[0]
         final fun <get-linkIllustrationTall>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.linkIllustrationTall.<get-linkIllustrationTall>|<get-linkIllustrationTall>(){}[0]
+    final val listItemImageTile // com.senalflow.ui.tokens/SfSizes.listItemImageTile|{}listItemImageTile[0]
+        final fun <get-listItemImageTile>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.listItemImageTile.<get-listItemImageTile>|<get-listItemImageTile>(){}[0]
     final val listItemMinHeight // com.senalflow.ui.tokens/SfSizes.listItemMinHeight|{}listItemMinHeight[0]
         final fun <get-listItemMinHeight>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.listItemMinHeight.<get-listItemMinHeight>|<get-listItemMinHeight>(){}[0]
     final val mediaTileCorner // com.senalflow.ui.tokens/SfSizes.mediaTileCorner|{}mediaTileCorner[0]
@@ -210,6 +214,10 @@ final object com.senalflow.ui.tokens/SfSizes { // com.senalflow.ui.tokens/SfSize
         final fun <get-radioDot>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.radioDot.<get-radioDot>|<get-radioDot>(){}[0]
     final val readableWidth // com.senalflow.ui.tokens/SfSizes.readableWidth|{}readableWidth[0]
         final fun <get-readableWidth>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.readableWidth.<get-readableWidth>|<get-readableWidth>(){}[0]
+    final val scrollFade // com.senalflow.ui.tokens/SfSizes.scrollFade|{}scrollFade[0]
+        final fun <get-scrollFade>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.scrollFade.<get-scrollFade>|<get-scrollFade>(){}[0]
+    final val scrollThumbWidth // com.senalflow.ui.tokens/SfSizes.scrollThumbWidth|{}scrollThumbWidth[0]
+        final fun <get-scrollThumbWidth>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.scrollThumbWidth.<get-scrollThumbWidth>|<get-scrollThumbWidth>(){}[0]
     final val sheetCorner // com.senalflow.ui.tokens/SfSizes.sheetCorner|{}sheetCorner[0]
         final fun <get-sheetCorner>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.sheetCorner.<get-sheetCorner>|<get-sheetCorner>(){}[0]
     final val sheetMaxWidth // com.senalflow.ui.tokens/SfSizes.sheetMaxWidth|{}sheetMaxWidth[0]

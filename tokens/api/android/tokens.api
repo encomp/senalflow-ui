@@ -55,6 +55,7 @@ public final class com/senalflow/ui/tokens/SfMotion {
 public final class com/senalflow/ui/tokens/SfSizes {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/senalflow/ui/tokens/SfSizes;
+	public final fun getAppIconChipPad-D9Ej5fM ()F
 	public final fun getBorder-D9Ej5fM ()F
 	public final fun getCardPlay-D9Ej5fM ()F
 	public final fun getCheckBox-D9Ej5fM ()F
@@ -74,6 +75,7 @@ public final class com/senalflow/ui/tokens/SfSizes {
 	public final fun getLevelBarWidth-D9Ej5fM ()F
 	public final fun getLinkIllustration-D9Ej5fM ()F
 	public final fun getLinkIllustrationTall-D9Ej5fM ()F
+	public final fun getListItemImageTile-D9Ej5fM ()F
 	public final fun getListItemMinHeight-D9Ej5fM ()F
 	public final fun getMediaTileCorner-D9Ej5fM ()F
 	public final fun getMediaTileHeight-D9Ej5fM ()F
@@ -101,6 +103,8 @@ public final class com/senalflow/ui/tokens/SfSizes {
 	public final fun getRadio-D9Ej5fM ()F
 	public final fun getRadioDot-D9Ej5fM ()F
 	public final fun getReadableWidth-D9Ej5fM ()F
+	public final fun getScrollFade-D9Ej5fM ()F
+	public final fun getScrollThumbWidth-D9Ej5fM ()F
 	public final fun getSheetCorner-D9Ej5fM ()F
 	public final fun getSheetMaxWidth-D9Ej5fM ()F
 	public final fun getSkipButton-D9Ej5fM ()F

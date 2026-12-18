@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.senalflow.ui.SfButton
 import com.senalflow.ui.SfButtonVariant
 import com.senalflow.ui.SfCard
+import com.senalflow.ui.SfAppIcon
 import com.senalflow.ui.SfChip
 import com.senalflow.ui.SfDialog
 import com.senalflow.ui.SfIcon
@@ -137,17 +138,22 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         SfTextField("K7QPM", {}, "Code from your phone", Modifier.fillMaxWidth())
         SfTextField("K7QPM", {}, "Code from your phone", Modifier.fillMaxWidth(), error = "That code doesn't match.")
         SfTextField("K7QPM-W3XRA-5TBCE-H4N2Z-Q", {}, "Code from your phone", Modifier.fillMaxWidth(), mono = true)
+        SfTextField("Moon", {}, "Tablet name", Modifier.fillMaxWidth(), onDone = {})
         Text("SfListItem and SfStatusDot", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfListItem("Ethan's tablet", supporting = "Playing The Sea Explorers", trailing = { SfStatusDot(true, contentDescription = "Online") }, onClick = {})
         SfListItem("Nate's tablet", supporting = "Seen 2 min ago", trailing = { SfStatusDot(false, contentDescription = "Offline") })
         SfListItem("Still dot (live = false)", supporting = "Online, one loop per screen", trailing = { SfStatusDot(true, contentDescription = "Online", live = false) })
         SfListItem("Mia's tablet", supporting = "Online", leading = SfIcon.Tablet, onClick = {})
+        SfListItem("Warning tone", supporting = "Needs the internet", leading = SfIcon.Alert, leadingTone = SfCardTone.Warning, trailing = { SfIconImage(SfIcon.ChevronRight, null) }, onClick = {})
+        SfListItem("Letter tile, 96 dp", supporting = "Works without Wi-Fi", leadingText = "N", minHeight = 96.dp, onClick = {}, onClickLabel = "Show the shows")
+        SfListItem("Highlighted", supporting = "Tint, one bump, fade", leading = SfIcon.Tablet, highlight = true)
         Text("SfButton variants and SfIconButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfButton("Pair a tablet", {}, icon = SfIcon.Add)
         Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
             SfButton("Cancel", {}, variant = SfButtonVariant.Tonal)
             SfButton("Remove", {}, variant = SfButtonVariant.Danger)
         }
+        SfButton("Open Netflix", {}, Modifier.fillMaxWidth(), icon = SfIcon.OpenIn)
         Row(verticalAlignment = Alignment.CenterVertically) {
             SfButton("Tablets", {}, variant = SfButtonVariant.Text, icon = SfIcon.Back)
             SfIconButton(SfIcon.Settings, "Tablet settings", {})
@@ -158,6 +164,10 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfChip("Hub off", online = false)
             SfChip("+1 more")
             SfChip("PRO", leading = SfIcon.Star)
+        }
+        Text("SfAppIcon", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s), verticalAlignment = Alignment.CenterVertically) {
+            for (size in listOf(20, 24, 40, 56, 64)) SfAppIcon(null, "Netflix", size.dp)
         }
         Text("SfCard and SfLinkIllustration", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfCard(Modifier.fillMaxWidth()) {
