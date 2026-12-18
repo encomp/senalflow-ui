@@ -72,6 +72,7 @@ import com.senalflow.ui.SfSyncLine
 import com.senalflow.ui.SfCardTone
 import com.senalflow.ui.SfCrossfade
 import com.senalflow.ui.SfCheckRow
+import com.senalflow.ui.SfAppCheckRow
 import com.senalflow.ui.SfRadioRow
 import com.senalflow.ui.SfDivider
 import com.senalflow.ui.SfExpandHeader
@@ -265,6 +266,16 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         SfCard(Modifier.fillMaxWidth()) {
             SfCheckRow("Ethan's tablet", picked, { picked = it }, supporting = "Online")
             SfCheckRow("Nate's tablet", false, null, supporting = "Out of range")
+        }
+        Text("SfAppCheckRow", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        var netflixDone by remember { mutableStateOf(false) }
+        SfCard(Modifier.fillMaxWidth()) {
+            SfAppCheckRow(
+                "Netflix", "Profile icon, top right.\nPick the Kids profile.", netflixDone, { netflixDone = it },
+                { SfButton("Open Netflix", {}, variant = SfButtonVariant.Tonal) },
+                leading = { SfAppIcon(null, "Netflix", 40.dp) }, tag = "New",
+                problem = if (netflixDone) null else "No Kids profile yet",
+            )
         }
         Text("SfRadioRow", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         var chosen by remember { mutableStateOf(0) }
