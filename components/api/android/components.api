@@ -176,6 +176,10 @@ public final class com/senalflow/ui/SfLinkLineKt {
 	public static final fun SfLinkLine (Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/senalflow/ui/SfListItemHighlightKt {
+	public static final fun sfHighlight (Landroidx/compose/ui/Modifier;ZLandroidx/compose/ui/graphics/Shape;Landroidx/compose/runtime/Composer;II)Landroidx/compose/ui/Modifier;
+}
+
 public final class com/senalflow/ui/SfListItemKt {
 	public static final fun SfListItem-wzuqKr0 (Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Lkotlin/jvm/functions/Function0;Lcom/senalflow/ui/SfIcon;ZLcom/senalflow/ui/SfCardTone;ZLjava/lang/String;Landroidx/compose/ui/graphics/ImageBitmap;FFLjava/lang/String;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;III)V
 }

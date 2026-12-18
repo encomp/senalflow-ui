@@ -96,6 +96,7 @@ import com.senalflow.ui.SfNavBar
 import com.senalflow.ui.SfNavItem
 import com.senalflow.ui.SfIconImage
 import com.senalflow.ui.SfText
+import com.senalflow.ui.sfHighlight
 import com.senalflow.ui.SfTextField
 import com.senalflow.ui.SfTextStyle
 import com.senalflow.ui.SfTheme
@@ -149,6 +150,7 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         SfListItem("Warning tone", supporting = "Needs the internet", leading = SfIcon.Alert, leadingTone = SfCardTone.Warning, trailing = { SfIconImage(SfIcon.ChevronRight, null) }, onClick = {})
         SfListItem("Letter tile, 96 dp", supporting = "Works without Wi-Fi", leadingText = "N", minHeight = 96.dp, onClick = {}, onClickLabel = "Show the shows")
         SfListItem("Highlighted", supporting = "Tint, one bump, fade", leading = SfIcon.Tablet, highlight = true)
+        Box(Modifier.fillMaxWidth().sfHighlight(true).padding(SfSpacing.m)) { SfText("sfHighlight: any row, tint, one bump, fade") }
         Text("SfButton variants and SfIconButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfButton("Pair a tablet", {}, icon = SfIcon.Add)
         Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
