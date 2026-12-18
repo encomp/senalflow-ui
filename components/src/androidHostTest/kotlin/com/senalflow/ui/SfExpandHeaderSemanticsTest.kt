@@ -1,6 +1,7 @@
 package com.senalflow.ui
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -9,10 +10,12 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertHeightIsAtLeast
+import androidx.compose.ui.test.assertLeftPositionInRootIsEqualTo
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
+import com.senalflow.ui.tokens.SfSpacing
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -44,5 +47,18 @@ class SfExpandHeaderSemanticsTest {
     @Test fun expandHeader_is_48dp() {
         compose.setContent { SfTheme(darkTheme = false) { SfExpandHeader("Tablets", "3 online", false, {}) } }
         compose.onNodeWithText("Tablets").assertHeightIsAtLeast(48.dp)
+    }
+
+    @Test fun expandHeader_contentPadding_defaults_to_16dp_and_can_be_changed() {
+        var padding by mutableStateOf<PaddingValues?>(null)
+        compose.setContent {
+            SfTheme(darkTheme = false) {
+                val p = padding
+                if (p == null) SfExpandHeader("Tablets", "3 online", false, {}) else SfExpandHeader("Tablets", "3 online", false, {}, contentPadding = p)
+            }
+        }
+        compose.onNodeWithText("Tablets", useUnmergedTree = true).assertLeftPositionInRootIsEqualTo(SfSpacing.m)
+        compose.runOnIdle { padding = PaddingValues(0.dp) }
+        compose.onNodeWithText("Tablets", useUnmergedTree = true).assertLeftPositionInRootIsEqualTo(0.dp)
     }
 }

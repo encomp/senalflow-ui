@@ -134,6 +134,8 @@ final object com.senalflow.ui.tokens/SfSizes { // com.senalflow.ui.tokens/SfSize
         final fun <get-countdownRing>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.countdownRing.<get-countdownRing>|<get-countdownRing>(){}[0]
     final val countdownStroke // com.senalflow.ui.tokens/SfSizes.countdownStroke|{}countdownStroke[0]
         final fun <get-countdownStroke>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.countdownStroke.<get-countdownStroke>|<get-countdownStroke>(){}[0]
+    final val divider // com.senalflow.ui.tokens/SfSizes.divider|{}divider[0]
+        final fun <get-divider>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.divider.<get-divider>|<get-divider>(){}[0]
     final val dropOffset // com.senalflow.ui.tokens/SfSizes.dropOffset|{}dropOffset[0]
         final fun <get-dropOffset>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.dropOffset.<get-dropOffset>|<get-dropOffset>(){}[0]
     final val emptyTileDash // com.senalflow.ui.tokens/SfSizes.emptyTileDash|{}emptyTileDash[0]

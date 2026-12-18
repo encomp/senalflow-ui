@@ -27,6 +27,9 @@ public object SfSizes {
     /** Outlined button and field borders. */
     public val border: Dp = 2.dp
 
+    /** The hairline of a divider. */
+    public val divider: Dp = 1.dp
+
     /** Remote board: the coral button, its ring and its icon. */
     public val playButton: Dp = 152.dp
     public val playRing: Dp = 208.dp

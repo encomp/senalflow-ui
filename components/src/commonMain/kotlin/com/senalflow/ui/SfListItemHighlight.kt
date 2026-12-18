@@ -2,9 +2,15 @@ package com.senalflow.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.drawOutline
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
 import com.senalflow.ui.tokens.SfMotion
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -42,3 +48,17 @@ internal fun rememberListItemHighlight(highlight: Boolean): SfListItemHighlight 
 }
 
 private const val BUMP = 1.03f
+
+/**
+ * [SfListItem]'s highlight for a row that is not an SfListItem: tints this element toward the primary container in [shape],
+ * bumps it once and fades the tint, each time [highlight] turns true (see [rememberListItemHighlight]). Reduced motion: the
+ * tint shows at once and fades, no bump. Adds no semantics.
+ */
+@Composable
+public fun Modifier.sfHighlight(highlight: Boolean, shape: Shape = MaterialTheme.shapes.medium): Modifier {
+    val hl = rememberListItemHighlight(highlight)
+    val tint = MaterialTheme.colorScheme.primaryContainer
+    // drawBehind, not background: background adds Shape and BackgroundColor semantics.
+    return graphicsLayer { scaleX = hl.scale; scaleY = hl.scale }
+        .drawBehind { drawOutline(shape.createOutline(size, layoutDirection, this), tint.copy(alpha = hl.tint)) }
+}
