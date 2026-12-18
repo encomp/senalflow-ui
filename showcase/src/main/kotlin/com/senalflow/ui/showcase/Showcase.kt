@@ -102,6 +102,7 @@ import com.senalflow.ui.SfTextField
 import com.senalflow.ui.SfTextStyle
 import com.senalflow.ui.SfTheme
 import com.senalflow.ui.tokens.SfCodeStyle
+import com.senalflow.ui.tokens.SfSizes
 import com.senalflow.ui.tokens.SfSpacing
 
 /** Every component, light then dark, with the palette roles to check against the Palette board. */
@@ -273,7 +274,7 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfAppCheckRow(
                 "Netflix", "Profile icon, top right.\nPick the Kids profile.", netflixDone, { netflixDone = it },
                 { SfButton("Open Netflix", {}, variant = SfButtonVariant.Tonal) },
-                leading = { SfAppIcon(null, "Netflix", 40.dp) }, tag = "New",
+                leading = { SfAppIcon(null, "Netflix", SfSizes.listItemImageTile) }, tag = "New",
                 problem = if (netflixDone) null else "No Kids profile yet",
             )
         }

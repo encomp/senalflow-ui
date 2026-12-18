@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
@@ -28,6 +29,10 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import com.senalflow.ui.tokens.SfColors
+import com.senalflow.ui.tokens.SfMotion
 import com.senalflow.ui.tokens.SfSizes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -78,10 +83,66 @@ class SfAppCheckRowSemanticsTest {
         assertTrue("tick before action: $tickBounds $action", comesAfter(tickBounds, action))
     }
 
+    // Only the problem is announced: the name and steps around it are not re-read when it appears.
     @Test fun problem_is_a_polite_live_region() {
         row(problem = PROBLEM)
-        compose.onNode(hasText(PROBLEM), useUnmergedTree = true)
+        compose.onNode(hasText(PROBLEM))
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.LiveRegion, LiveRegionMode.Polite))
+            .assert(SemanticsMatcher("not the name block") { STEPS !in it.config.getOrNull(SemanticsProperties.Text).orEmpty().map { t -> t.text } })
+        compose.onNode(hasText("Netflix") and hasText(STEPS)).assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.LiveRegion))
+    }
+
+    // Reduced motion: the problem and the tag fade (still there mid-way out), and the problem never grows or moves.
+    @Test fun reduced_motion_fades_problem_and_tag() {
+        var problem by mutableStateOf<String?>(null)
+        var done by mutableStateOf(false)
+        compose.setContent {
+            SfTheme(false, reducedMotion = true) {
+                SfAppCheckRow("Netflix", STEPS, done, { done = it }, { SfButton("Open Netflix", {}) }, tag = "New", problem = problem)
+            }
+        }
+        val half = SfMotion.STATE_CHANGE_MILLIS / 2L
+        fun bounds() = compose.onNode(hasText(PROBLEM), useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+        problem = PROBLEM
+        compose.waitForIdle()
+        val settled = bounds()
+        problem = null
+        compose.waitForIdle()
+        compose.mainClock.autoAdvance = false
+        // The clock is held, so each change is applied by hand and its first frame run before timing starts.
+        fun change(block: () -> Unit) {
+            block()
+            Snapshot.sendApplyNotifications()
+            compose.mainClock.advanceTimeByFrame()
+        }
+        change { problem = PROBLEM }
+        compose.mainClock.advanceTimeBy(half)
+        assertEquals("problem grew or moved on the way in", settled, bounds())
+        compose.mainClock.advanceTimeBy(SfMotion.STATE_CHANGE_MILLIS.toLong())
+        change { problem = null }
+        compose.mainClock.advanceTimeBy(half)
+        assertEquals("problem left at once or shrank or moved on the way out", settled, bounds())
+        change { done = true }
+        compose.mainClock.advanceTimeBy(half)
+        compose.onNode(hasText("New"), useUnmergedTree = true).assertExists("tag left at once, no fade")
+        compose.mainClock.advanceTimeBy(SfMotion.STATE_CHANGE_MILLIS.toLong())
+        compose.onNode(hasText("New"), useUnmergedTree = true).assertDoesNotExist()
+        compose.onNode(hasText(PROBLEM), useUnmergedTree = true).assertDoesNotExist()
+    }
+
+    // WCAG 2 body-text contrast, from the colours the component paints: amber ink on the card and the screen, and on the tag's pill.
+    @Test fun amber_text_meets_4_5_to_1() {
+        for ((scheme, warning) in listOf(SfColors.light to SfColors.warningLight, SfColors.dark to SfColors.warningDark)) {
+            for ((what, bg) in listOf("problem on card" to scheme.surfaceContainer, "problem on screen" to scheme.background, "tag" to warning.container)) {
+                val ratio = contrast(warning.onContainer, bg)
+                assertTrue("$what: $ratio", ratio >= 4.5)
+            }
+        }
+    }
+
+    private fun contrast(a: Color, b: Color): Double {
+        val (hi, lo) = listOf(a.luminance(), b.luminance()).sortedDescending()
+        return (hi + 0.05) / (lo + 0.05)
     }
 
     @Test fun targets_are_48dp() {

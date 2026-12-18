@@ -1,10 +1,7 @@
 package com.senalflow.ui
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -53,10 +50,12 @@ import com.senalflow.ui.tokens.SfSpacing
  * One app to set up: an optional [leading] app icon, the app's name ([headline]) with an optional amber [tag] ("New"),
  * two lines of steps ([supporting]), an optional amber [problem] line, then the [action] (an "Open" [SfButton]) and a
  * separate 48 dp Done tick. Only the tick toggles, as the row holds a button; TalkBack hears it as "[headline] done".
- * The text is one focus stop, then the action, then the tick. Above 150 % font the action and tick move under the text.
+ * The text is one focus stop (the problem line a second, read alone when it appears), then the action, then the tick.
+ * Made for tablet widths: below 150 % font the text shares its line with the action and tick; above, they move under it.
  * Checking fills and draws the tick over [SfMotion.STATE_CHANGE_MILLIS] and scales it from 1.15 to 1 over
  * [SfMotion.POP_MILLIS]; unchecking reverses the fill without the scale. A ticked row fades its tag out. The problem
- * slides open and is read politely when it appears. Reduced motion: every change jumps.
+ * slides open and is read politely when it appears. Reduced motion: no pop and the tick fills at once;
+ * the problem fades in place instead of sliding, and the tag still fades.
  * It has no background of its own; put the rows on a card.
  */
 @Composable
@@ -72,7 +71,8 @@ public fun SfAppCheckRow(
     problem: String? = null,
 ) {
     val reduced = sfReducedMotion()
-    val change: FiniteAnimationSpec<Float> = if (reduced) snap() else tween(SfMotion.STATE_CHANGE_MILLIS, easing = SfMotion.easing)
+    // Fades stay under reduced motion (only bumps and slides go): the tag fades either way.
+    val fade = tween<Float>(SfMotion.STATE_CHANGE_MILLIS, easing = SfMotion.easing)
     // As SfListItem: at large font the text would be squeezed to a sliver, so it takes the whole line and the rest wraps.
     val wrap = LocalDensity.current.fontScale > 1.5f
     FlowRow(
@@ -90,7 +90,7 @@ public fun SfAppCheckRow(
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
                     Text(headline, Modifier.weight(1f, fill = false), style = MaterialTheme.typography.titleMedium)
-                    AnimatedVisibility(tag != null && !checked, enter = fadeIn(change), exit = fadeOut(change)) {
+                    AnimatedVisibility(tag != null && !checked, enter = fadeIn(fade), exit = fadeOut(fade)) {
                         // Keeps the last tag while it fades out.
                         val last = remember { Holder(tag) }.also { if (tag != null) it.value = tag }
                         AmberTag(last.value.orEmpty())
@@ -116,12 +116,18 @@ private fun ProblemLine(problem: String?, reduced: Boolean) {
     val ms = SfMotion.STATE_CHANGE_MILLIS
     AnimatedVisibility(
         problem != null,
-        enter = if (reduced) EnterTransition.None else expandVertically(tween(ms, easing = SfMotion.easing)) + fadeIn(tween(ms)),
-        exit = if (reduced) ExitTransition.None else shrinkVertically(tween(ms, easing = SfMotion.easing)) + fadeOut(tween(ms)),
+        // Reduced motion: a fade in place instead of the slide.
+        enter = if (reduced) fadeIn(tween(ms)) else expandVertically(tween(ms, easing = SfMotion.easing)) + fadeIn(tween(ms)),
+        exit = if (reduced) fadeOut(tween(ms)) else shrinkVertically(tween(ms, easing = SfMotion.easing)) + fadeOut(tween(ms)),
     ) {
-        Row(Modifier.padding(top = SfSpacing.xs), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+        // Its own merged node, so the live region announces the problem alone, not the name and steps around it.
+        Row(
+            Modifier.padding(top = SfSpacing.xs).semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(SfSpacing.s),
+        ) {
             SfIconImage(SfIcon.Alert, null, Modifier.size(SfSizes.icon), amber)
-            Text(last.value.orEmpty(), Modifier.semantics { liveRegion = LiveRegionMode.Polite }, style = MaterialTheme.typography.bodyMedium, color = amber)
+            Text(last.value.orEmpty(), style = MaterialTheme.typography.bodyMedium, color = amber)
         }
     }
 }

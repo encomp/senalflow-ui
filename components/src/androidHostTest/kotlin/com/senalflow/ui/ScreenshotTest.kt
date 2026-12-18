@@ -139,6 +139,8 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "w640dp-h480dp-xxhdpi") fun sfAppCheckRow_checked() = capture("sfAppCheckRow_checked") { SfTheme(false) { OnBackground { AppCheckSample(checked = true, tag = "New") } } }
     @Test @Config(qualifiers = "w640dp-h480dp-xxhdpi") fun sfAppCheckRow_tag() = capture("sfAppCheckRow_tag") { SfTheme(false) { OnBackground { AppCheckSample(tag = "Reinstalled") } } }
     @Test @Config(qualifiers = "w640dp-h480dp-xxhdpi") fun sfAppCheckRow_problem() = capture("sfAppCheckRow_problem") { SfTheme(false) { OnBackground { AppCheckSample(problem = "No Kids profile yet") } } }
+    @Test @Config(qualifiers = "w640dp-h480dp-xxhdpi") fun sfAppCheckRow_tag_dark() = capture("sfAppCheckRow_tag_dark") { SfTheme(true) { OnBackground { AppCheckSample(tag = "Reinstalled") } } }
+    @Test @Config(qualifiers = "w640dp-h480dp-xxhdpi") fun sfAppCheckRow_problem_dark() = capture("sfAppCheckRow_problem_dark") { SfTheme(true) { OnBackground { AppCheckSample(problem = "No Kids profile yet") } } }
     @Test @Config(qualifiers = "w640dp-h800dp-xxhdpi") fun sfAppCheckRow_font200() = capture("sfAppCheckRow_font200") {
         SfTheme(false) { OnBackground { CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 2f)) { AppCheckSample(tag = "New", problem = "No Kids profile yet") } } }
     }
