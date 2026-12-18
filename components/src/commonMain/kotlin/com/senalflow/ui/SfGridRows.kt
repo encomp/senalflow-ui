@@ -25,6 +25,9 @@ import androidx.compose.ui.unit.constrainHeight
  * measures every item on its own, so IntrinsicSize can't reach across a row: pass [cells] (adaptive columns of at least
  * minSize) to the grid and give every item [sfSameRowHeight]. Each item reports its own height and takes its row's
  * tallest; the extra space falls at the item's bottom. Items keep the grid's own item animations.
+ *
+ * Contract: an item's index is its position in the grid, and every item spans one cell. No header or full-span item may
+ * come before or among the items, or the rows are counted wrong.
  */
 @Stable
 public class SfGridRows(minSize: Dp) {
@@ -44,7 +47,10 @@ public class SfGridRows(minSize: Dp) {
 @Composable
 public fun rememberSfGridRows(minSize: Dp): SfGridRows = remember(minSize) { SfGridRows(minSize) }
 
-/** Makes this grid item, with its lazy [key] and [index], as tall as the tallest item in its row of [rows]. */
+/**
+ * Makes this grid item, with its lazy [key] and its grid position [index] (see [SfGridRows]'s contract), as tall as the
+ * tallest item in its row of [rows].
+ */
 public fun Modifier.sfSameRowHeight(rows: SfGridRows, key: Any, index: Int): Modifier = this then SameRowHeightElement(rows, key, index)
 
 internal data class RowHeight(val row: Int, val height: Int)
@@ -62,6 +68,8 @@ private data class SameRowHeightElement(val rows: SfGridRows, val key: Any, val 
 }
 
 private class SameRowHeightNode(var rows: SfGridRows, var key: Any, var index: Int) : Modifier.Node(), LayoutModifierNode {
+    // shortcut: a new row's first frame can be uneven (the taller row-mate writes its height after the first tile measured);
+    // hidden by the Rise entry. Upgrade: measure the row in a SubcomposeLayout if it shows.
     override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
         val own = RowHeight(index / rows.columns, measurable.maxIntrinsicHeight(constraints.maxWidth))
         if (rows.heights[key] != own) rows.heights[key] = own // the row's other items read it and measure again
