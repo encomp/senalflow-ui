@@ -215,15 +215,17 @@ class SemanticsTest {
     @Test @Config(sdk = [30, 34]) fun done_with_keys_closes_keyboard() {
         lateinit var mode: InputModeManager
         var focusGains = 0
+        var done = 0
         set {
             mode = LocalInputModeManager.current
-            SfTextField("a", {}, "With", Modifier.testTag("with").onFocusChanged { if (it.isFocused) focusGains++ }, onDone = {})
+            SfTextField("a", {}, "With", Modifier.testTag("with").onFocusChanged { if (it.isFocused) focusGains++ }, onDone = { done++ })
         }
         compose.onNodeWithTag("with").performClick()
         compose.runOnUiThread { mode.requestInputMode(InputMode.Keyboard) } // as after typing on a hardware keyboard or with adb input
         val imm = shadowOf(compose.activity.getSystemService(InputMethodManager::class.java))
         compose.onNodeWithTag("with").performImeAction()
         compose.waitForIdle()
+        assertEquals(1, done)
         assertFalse(imm.isSoftInputVisible)
         assertEquals(1, focusGains) // focus did not leave and come back
     }

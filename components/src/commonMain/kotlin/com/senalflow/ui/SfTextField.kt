@@ -34,7 +34,8 @@ import com.senalflow.ui.tokens.SfSizes
 /**
  * Outlined text field; a non-null [error] turns it amber (the needs-attention colour, as problems are everywhere) and shows the message under it, in a polite live region.
  * [mono] is for typing a code: JetBrains Mono, a taller field, capitals and no autocorrect.
- * A non-null [onDone] makes the keyboard's action key Done and runs it on press, then closes the keyboard and drops focus (keeps it when typing with keys).
+ * A non-null [onDone] makes the keyboard's action key Done and runs it on press, then closes the keyboard and drops focus
+ * (keeps it when typing with keys).
  * A new [error] shakes its message once (AgentSetup board st-shake); one already there when first shown does not, and with [shake] false none does.
  */
 @Composable
