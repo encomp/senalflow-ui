@@ -63,12 +63,15 @@ internal val LocalSfPlayed = staticCompositionLocalOf { false }
  * One-shot motion inside (entry, pop, success burst, a link drawing in) plays once per [key]. After a configuration
  * change or a restored state it shows its end state instead of playing again; loops keep running.
  * Limit: anything attached inside it after its first frame gets no entry motion, so do not wrap a list that grows.
+ * Something that arrives later (the rows of a newly opened app, a new tile, a card after the screen's first frame)
+ * wraps itself in its own block with [inherit] false: it then ignores the played state of the blocks around it and
+ * plays its own arrival once.
  */
 @Composable
-public fun SfPlayOnce(key: Any?, content: @Composable () -> Unit) {
+public fun SfPlayOnce(key: Any?, inherit: Boolean = true, content: @Composable () -> Unit) {
     var played by rememberSaveable(key) { mutableStateOf(false) }
     LaunchedEffect(key) { played = true }
-    CompositionLocalProvider(LocalSfPlayed provides (played || LocalSfPlayed.current), content = content)
+    CompositionLocalProvider(LocalSfPlayed provides (played || (inherit && LocalSfPlayed.current)), content = content)
 }
 
 /** Every one-shot spec is a jump. */
@@ -345,62 +348,3 @@ public fun sfFadeThrough(reduced: Boolean = false): ContentTransform =
     }
 
 private const val FADE_THROUGH_SCALE = 0.98f
-
-/**
- * A tile or row leaving after a confirmed delete (J29, st-out): when [exiting] turns true it shrinks to 0.85 and fades
- * out over [SfMotion.EXIT_MILLIS], then calls [onGone] once. Keep the item until then, then drop it, so the list or
- * grid's item animation closes the gap. Under reduced motion [onGone] is called at once. Phone only.
- */
-public fun Modifier.sfExit(exiting: Boolean, onGone: () -> Unit): Modifier = this then SfExitElement(exiting, onGone)
-
-private data class SfExitElement(val exiting: Boolean, val onGone: () -> Unit) : ModifierNodeElement<SfExitNode>() {
-    override fun create() = SfExitNode(exiting, onGone)
-    override fun update(node: SfExitNode) {
-        node.onGone = onGone
-        node.update(exiting)
-    }
-}
-
-private class SfExitNode(var exiting: Boolean, var onGone: () -> Unit) : Modifier.Node(), LayoutModifierNode, CompositionLocalConsumerModifierNode {
-    private val progress = Animatable(0f)
-    private var job: Job? = null
-
-    override fun onAttach() {
-        if (exiting) start()
-    }
-
-    fun update(now: Boolean) {
-        val was = exiting
-        exiting = now
-        if (now && !was) start()
-        if (!now && was) {
-            job?.cancel()
-            coroutineScope.launch { progress.snapTo(0f) }
-        }
-    }
-
-    private fun start() {
-        if (currentValueOf(LocalSfReducedMotion)) {
-            onGone()
-            return
-        }
-        job = coroutineScope.launch {
-            progress.animateTo(1f, tween(SfMotion.EXIT_MILLIS, easing = SfMotion.easing))
-            onGone()
-        }
-    }
-
-    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
-        val placeable = measurable.measure(constraints)
-        return layout(placeable.width, placeable.height) {
-            placeable.placeWithLayer(0, 0) {
-                val p = progress.value
-                scaleX = lerp(1f, EXIT_SCALE, p)
-                scaleY = scaleX
-                alpha = 1f - p
-            }
-        }
-    }
-}
-
-private const val EXIT_SCALE = 0.85f

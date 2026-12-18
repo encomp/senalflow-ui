@@ -17,7 +17,7 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** The few icons the apps use, drawn from the boards' 24-unit SVGs. */
-public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More, Trip, Download, Sync, Star, BellOff, Info, Alert, ChevronRight }
+public enum class SfIcon { Back, Settings, Add, Tablet, Play, Pause, Check, Shows, More, Trip, Download, Sync, Star, BellOff, Info, Alert, ChevronRight, OpenIn }
 
 /** An icon in the current content color, or [tint]. Decorative when [contentDescription] is null. */
 @Composable
@@ -44,6 +44,7 @@ internal val SfIcon.vector: ImageVector
         SfIcon.Info -> info
         SfIcon.Alert -> alert
         SfIcon.ChevronRight -> chevronRight
+        SfIcon.OpenIn -> openIn
     }
 
 private fun icon(name: String, stroke: Float? = 2f, block: PathBuilder.() -> Unit): ImageVector =
@@ -160,3 +161,11 @@ private val alert = icon("Alert") {
 }
 
 private val chevronRight = icon("ChevronRight") { moveTo(9f, 6f); lineToRelative(6f, 6f); lineToRelative(-6f, 6f) }
+
+// A square open at its top-right corner, with an arrow leaving through the gap.
+private val openIn = icon("OpenIn") {
+    moveTo(18f, 13f); verticalLineToRelative(6f); arcToRelative(2f, 2f, 0f, false, true, -2f, 2f); horizontalLineTo(5f)
+    arcToRelative(2f, 2f, 0f, false, true, -2f, -2f); verticalLineTo(8f); arcToRelative(2f, 2f, 0f, false, true, 2f, -2f); horizontalLineToRelative(6f)
+    moveTo(15f, 3f); horizontalLineToRelative(6f); verticalLineToRelative(6f)
+    moveTo(10f, 14f); lineTo(21f, 3f)
+}
