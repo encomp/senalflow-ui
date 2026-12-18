@@ -106,6 +106,10 @@ public final class com/senalflow/ui/SfExitKt {
 	public static synthetic fun sfExit$default (Landroidx/compose/ui/Modifier;ZZLkotlin/jvm/functions/Function0;ILjava/lang/Object;)Landroidx/compose/ui/Modifier;
 }
 
+public final class com/senalflow/ui/SfExpandHeaderKt {
+	public static final fun SfExpandHeader (Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class com/senalflow/ui/SfFocusHandoff {
 	public static final field $stable I
 	public final fun moveTo (Ljava/lang/Object;Z)V
@@ -123,6 +127,7 @@ public final class com/senalflow/ui/SfIcon : java/lang/Enum {
 	public static final field Back Lcom/senalflow/ui/SfIcon;
 	public static final field BellOff Lcom/senalflow/ui/SfIcon;
 	public static final field Check Lcom/senalflow/ui/SfIcon;
+	public static final field ChevronDown Lcom/senalflow/ui/SfIcon;
 	public static final field ChevronRight Lcom/senalflow/ui/SfIcon;
 	public static final field Download Lcom/senalflow/ui/SfIcon;
 	public static final field Info Lcom/senalflow/ui/SfIcon;
@@ -130,6 +135,7 @@ public final class com/senalflow/ui/SfIcon : java/lang/Enum {
 	public static final field OpenIn Lcom/senalflow/ui/SfIcon;
 	public static final field Pause Lcom/senalflow/ui/SfIcon;
 	public static final field Play Lcom/senalflow/ui/SfIcon;
+	public static final field Remove Lcom/senalflow/ui/SfIcon;
 	public static final field Settings Lcom/senalflow/ui/SfIcon;
 	public static final field Shows Lcom/senalflow/ui/SfIcon;
 	public static final field Star Lcom/senalflow/ui/SfIcon;

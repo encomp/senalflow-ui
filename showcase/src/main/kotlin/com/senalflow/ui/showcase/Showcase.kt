@@ -72,6 +72,7 @@ import com.senalflow.ui.SfCardTone
 import com.senalflow.ui.SfCrossfade
 import com.senalflow.ui.SfCheckRow
 import com.senalflow.ui.SfRadioRow
+import com.senalflow.ui.SfExpandHeader
 import com.senalflow.ui.SfStepRow
 import com.senalflow.ui.SfStepState
 import com.senalflow.ui.SfLevelBars
@@ -265,6 +266,12 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfRadioRow("Ethan's tablet", chosen == 0, { chosen = 0 }, supporting = "Online")
             SfRadioRow("Nate's tablet", chosen == 1, { chosen = 1 }, supporting = "Online")
             SfRadioRow("Mia's tablet", false, null, supporting = "Out of range")
+        }
+        Text("SfExpandHeader, SfIcon.ChevronDown and SfIcon.Remove", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        var open by remember { mutableStateOf(false) }
+        SfCard(Modifier.fillMaxWidth()) {
+            SfExpandHeader("Tablets", "3 of 4 online", open, { open = !open }, leading = { SfIconImage(SfIcon.Tablet, null) })
+            if (open) Row(Modifier.padding(SfSpacing.m)) { SfIconImage(SfIcon.Remove, null) }
         }
         Text("SfStepRow", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfCard(Modifier.fillMaxWidth()) {

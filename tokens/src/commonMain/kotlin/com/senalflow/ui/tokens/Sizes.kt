@@ -65,6 +65,9 @@ public object SfSizes {
     public val linkIllustration: Dp = 84.dp
     public val linkIllustrationTall: Dp = 124.dp
 
+    /** Trip tab: a card header that opens and closes the card. */
+    public val expandHeaderMinHeight: Dp = 64.dp
+
     /** StartTitle board: a "Play on" row and its check box. */
     public val checkRowMinHeight: Dp = 64.dp
     public val checkBox: Dp = 26.dp

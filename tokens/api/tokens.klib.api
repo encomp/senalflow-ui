@@ -142,6 +142,8 @@ final object com.senalflow.ui.tokens/SfSizes { // com.senalflow.ui.tokens/SfSize
         final fun <get-emptyTileHeight>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.emptyTileHeight.<get-emptyTileHeight>|<get-emptyTileHeight>(){}[0]
     final val enterRise // com.senalflow.ui.tokens/SfSizes.enterRise|{}enterRise[0]
         final fun <get-enterRise>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.enterRise.<get-enterRise>|<get-enterRise>(){}[0]
+    final val expandHeaderMinHeight // com.senalflow.ui.tokens/SfSizes.expandHeaderMinHeight|{}expandHeaderMinHeight[0]
+        final fun <get-expandHeaderMinHeight>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.expandHeaderMinHeight.<get-expandHeaderMinHeight>|<get-expandHeaderMinHeight>(){}[0]
     final val icon // com.senalflow.ui.tokens/SfSizes.icon|{}icon[0]
         final fun <get-icon>(): androidx.compose.ui.unit/Dp // com.senalflow.ui.tokens/SfSizes.icon.<get-icon>|<get-icon>(){}[0]
     final val iconTile // com.senalflow.ui.tokens/SfSizes.iconTile|{}iconTile[0]
