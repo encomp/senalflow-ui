@@ -9,6 +9,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.InputModeManager
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.focus.onFocusChanged
+import android.view.inputmethod.InputMethodManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.SoftwareKeyboardController
 import androidx.compose.ui.test.assertIsFocused
@@ -36,6 +41,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.senalflow.ui.tokens.SfMotion
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -202,6 +208,24 @@ class SemanticsTest {
         assertEquals(1, done)
         assertEquals(1, hidden)
         compose.onNodeWithTag("with").assertIsNotFocused()
+    }
+
+    // Off touch mode (keys typed) Android gives focus straight back to the first focusable after clearFocus; on a screen whose
+    // first focusable is this field that reopened the keyboard (Showtrip #74).
+    @Test @Config(sdk = [30, 34]) fun done_with_keys_closes_keyboard() {
+        lateinit var mode: InputModeManager
+        var focusGains = 0
+        set {
+            mode = LocalInputModeManager.current
+            SfTextField("a", {}, "With", Modifier.testTag("with").onFocusChanged { if (it.isFocused) focusGains++ }, onDone = {})
+        }
+        compose.onNodeWithTag("with").performClick()
+        compose.runOnUiThread { mode.requestInputMode(InputMode.Keyboard) } // as after typing on a hardware keyboard or with adb input
+        val imm = shadowOf(compose.activity.getSystemService(InputMethodManager::class.java))
+        compose.onNodeWithTag("with").performImeAction()
+        compose.waitForIdle()
+        assertFalse(imm.isSoftInputVisible)
+        assertEquals(1, focusGains) // focus did not leave and come back
     }
 
     @Test fun warning_card_live_region() {
