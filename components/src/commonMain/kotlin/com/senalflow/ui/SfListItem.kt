@@ -1,5 +1,8 @@
 package com.senalflow.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -23,8 +27,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
@@ -106,17 +110,21 @@ public fun SfListItem(
     }
 }
 
-/** The supporting line, with an optional decorative icon before it (kept outside the crossfade, so only the text changes). */
+/** The supporting line, with an optional decorative icon before it. The icon fades in and out with the line's presence only, so it stays put when the text changes. */
 @Composable
 private fun SupportingLine(supporting: String?, icon: (@Composable () -> Unit)?) {
     val style = MaterialTheme.typography.bodyMedium
     val text: @Composable () -> Unit = {
         SfCrossfade(supporting) { line -> if (line != null) Text(line, style = style, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
-    if (icon == null || supporting == null) return text()
+    if (icon == null) return text()
     Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
-        // The slot is as tall as the first line (which grows with the font), so the icon sits mid-line however the text wraps.
-        Box(Modifier.height(with(LocalDensity.current) { style.lineHeight.toDp() }).clearAndSetSemantics {}, contentAlignment = Alignment.Center) { icon() }
+        // The slot is one first line tall (it grows with the font), so the icon sits mid-line however the text wraps; a bigger icon overflows it, not squeezed.
+        val lineHeight = with(LocalDensity.current) { style.lineHeight.toDp() }
+        val fade = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
+        AnimatedVisibility(supporting != null, enter = fadeIn(fade), exit = fadeOut(fade)) {
+            Box(Modifier.height(lineHeight).wrapContentHeight(Alignment.CenterVertically, unbounded = true).clearAndSetSemantics {}) { icon() }
+        }
         Box(Modifier.weight(1f)) { text() }
     }
 }
