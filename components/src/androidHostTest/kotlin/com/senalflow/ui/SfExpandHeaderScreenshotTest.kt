@@ -1,6 +1,7 @@
 package com.senalflow.ui
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
@@ -30,12 +31,14 @@ class SfExpandHeaderScreenshotTest {
     @Test fun sfExpandHeader_dark() = shot("sf_expand_header_dark", expanded = true, dark = true)
     @Test fun sfExpandHeader_font200() = shot("sf_expand_header_font200", expanded = false, scaled = true)
 
-    private fun shot(name: String, expanded: Boolean, dark: Boolean = false, scaled: Boolean = false) = captureStill("screenshots/$name.png") {
+    @Test fun sfExpandHeader_noStartPadding() = shot("sf_expand_header_noStartPadding", expanded = false, padding = PaddingValues(0.dp))
+
+    private fun shot(name: String, expanded: Boolean, dark: Boolean = false, scaled: Boolean = false, padding: PaddingValues = PaddingValues(start = SfSpacing.m)) = captureStill("screenshots/$name.png") {
         val d = LocalDensity.current
         CompositionLocalProvider(LocalDensity provides if (scaled) Density(d.density, fontScale = 2f) else d) {
             SfTheme(dark) {
                 Surface(color = MaterialTheme.colorScheme.background) {
-                    Box(Modifier.padding(SfSpacing.m).width(if (scaled) 320.dp else 360.dp)) { ExpandSample(expanded, if (scaled) "Ethan's tablet in the living room" else "Tablets") }
+                    Box(Modifier.padding(SfSpacing.m).width(if (scaled) 320.dp else 360.dp)) { ExpandSample(expanded, if (scaled) "Ethan's tablet in the living room" else "Tablets", padding) }
                 }
             }
         }
@@ -43,7 +46,8 @@ class SfExpandHeaderScreenshotTest {
 }
 
 @Composable
-private fun ExpandSample(expanded: Boolean, title: String) = SfExpandHeader(
+private fun ExpandSample(expanded: Boolean, title: String, padding: PaddingValues) = SfExpandHeader(
     title, "3 of 4 online", expanded, {},
     leading = { SfIconImage(SfIcon.Tablet, null) },
+    contentPadding = padding,
 )

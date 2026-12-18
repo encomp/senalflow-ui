@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -28,7 +29,8 @@ import com.senalflow.ui.tokens.SfSpacing
 /**
  * The header of a card that opens and closes: optional [leading], [title], a muted [summary] and a chevron that
  * turns over when [expanded]. The whole row is the button. TalkBack hears [expandedLabel] or [collapsedLabel]; pass
- * the app's own strings. It has no background of its own; put it on a card.
+ * the app's own strings. [contentPadding] sits inside the tap area, so the ripple still
+ * fills the row. It has no background of its own; put it on a card.
  */
 @Composable
 public fun SfExpandHeader(
@@ -40,6 +42,7 @@ public fun SfExpandHeader(
     leading: (@Composable () -> Unit)? = null,
     expandedLabel: String = "Expanded",
     collapsedLabel: String = "Collapsed",
+    contentPadding: PaddingValues = PaddingValues(start = SfSpacing.m),
 ) {
     val turn by animateFloatAsState(
         if (expanded) 180f else 0f,
@@ -52,7 +55,7 @@ public fun SfExpandHeader(
             .heightIn(min = SfSizes.expandHeaderMinHeight)
             .clickable(role = Role.Button, onClick = onToggle)
             .semantics(mergeDescendants = true) { stateDescription = if (expanded) expandedLabel else collapsedLabel }
-            .padding(start = SfSpacing.m),
+            .padding(contentPadding),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SfSpacing.m),
     ) {
