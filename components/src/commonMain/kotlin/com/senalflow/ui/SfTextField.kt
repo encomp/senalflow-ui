@@ -15,7 +15,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -30,7 +32,7 @@ import com.senalflow.ui.tokens.SfSizes
 /**
  * Outlined text field; a non-null [error] turns it amber (the needs-attention colour, as problems are everywhere) and shows the message under it, in a polite live region.
  * [mono] is for typing a code: JetBrains Mono, a taller field, capitals and no autocorrect.
- * A non-null [onDone] makes the keyboard's action key Done and runs it on press.
+ * A non-null [onDone] makes the keyboard's action key Done and runs it on press, then closes the keyboard and drops focus.
  * A new [error] shakes its message once (AgentSetup board st-shake); one already there when first shown does not, and with [shake] false none does.
  */
 @Composable
@@ -49,6 +51,8 @@ public fun SfTextField(
     val textStyle = if (mono) SfCodeFieldStyle else LocalTextStyle.current
     val shakeOffset = rememberShake(error, shake)
     val amber = LocalSfWarning.current.onContainer
+    val keyboard = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
@@ -67,7 +71,8 @@ public fun SfTextField(
         } else {
             KeyboardOptions.Default
         }).let { if (onDone != null) it.copy(imeAction = ImeAction.Done) else it },
-        keyboardActions = KeyboardActions(onDone = onDone?.let { { it() } }),
+        // A custom onDone replaces the default Done (hide keyboard), so do both here.
+        keyboardActions = KeyboardActions(onDone = onDone?.let { { it(); keyboard?.hide(); focusManager.clearFocus() } }),
         shape = MaterialTheme.shapes.medium,
         colors = OutlinedTextFieldDefaults.colors(
             errorBorderColor = amber,

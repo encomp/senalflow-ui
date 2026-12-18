@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import com.senalflow.ui.tokens.SfColors
 import com.senalflow.ui.tokens.SfMotion
 import com.senalflow.ui.tokens.SfSizes
@@ -41,7 +42,8 @@ import com.senalflow.ui.tokens.SfTextSizes
 /**
  * A show's tile (Main board): a card with a color band carrying the [title], then [supporting]
  * (the service) and a row of [badges] (see [SfTabletBadge]). [colorIndex] picks one of the six band colors, wrapping.
- * Long text wraps and the tile grows; nothing is cut. A press shrinks it to 0.96. [selected] draws the primary ring of the wide layout. The whole tile is one button
+ * Long text wraps and the tile grows; nothing is cut, except a title past 4 lines (an 80-character name
+ * at 200 % font), which ends in an ellipsis so the tile stays shorter than a phone screen; TalkBack still reads all of it. A press shrinks it to 0.96. [selected] draws the primary ring of the wide layout. The whole tile is one button
  * for TalkBack: title, supporting text, then each badge's description. [appIcon], if set, sits on a small surface chip at the top of the
  * art, above the title (an [SfAppIcon]); it is decoration and adds nothing to what TalkBack reads.
  */
@@ -90,6 +92,8 @@ public fun SfTitleTile(
                 Text(
                     title,
                     color = tile.onContainer,
+                    overflow = TextOverflow.Ellipsis,
+                    maxLines = TITLE_MAX_LINES,
                     style = MaterialTheme.typography.titleMedium.copy(fontSize = SfTextSizes.tileTitle, fontWeight = FontWeight.ExtraBold),
                 )
             }
@@ -106,6 +110,7 @@ public fun SfTitleTile(
 }
 
 private const val PRESSED_SCALE = 0.96f
+private const val TITLE_MAX_LINES = 4
 
 /**
  * The colored band of [SfTitleTile], for screens that draw the same band (the Show detail header). Fills with

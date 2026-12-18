@@ -213,6 +213,8 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
                 SfTabletBadge("M", SfBadgeKind.Unknown, "Mia: not checked yet")
             }
         }
+        Text("SfGridRows", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        GridRowsSample()
         Text("SfTitleBand", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfTitleBand(3) { SfText("Moon Bakery", style = SfTextStyle.Title) }
         Text("SfEmptyTile and SfNavBar", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)

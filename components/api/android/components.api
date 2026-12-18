@@ -125,6 +125,17 @@ public final class com/senalflow/ui/SfFocusHandoffKt {
 	public static final fun sfFocusHandoff (Landroidx/compose/ui/Modifier;Lcom/senalflow/ui/SfFocusHandoff;Ljava/lang/Object;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
 }
 
+public final class com/senalflow/ui/SfGridRows {
+	public static final field $stable I
+	public synthetic fun <init> (FLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCells ()Landroidx/compose/foundation/lazy/grid/GridCells;
+}
+
+public final class com/senalflow/ui/SfGridRowsKt {
+	public static final fun rememberSfGridRows-8Feqmps (FLandroidx/compose/runtime/Composer;I)Lcom/senalflow/ui/SfGridRows;
+	public static final fun sfSameRowHeight (Landroidx/compose/ui/Modifier;Lcom/senalflow/ui/SfGridRows;Ljava/lang/Object;I)Landroidx/compose/ui/Modifier;
+}
+
 public final class com/senalflow/ui/SfIcon : java/lang/Enum {
 	public static final field Add Lcom/senalflow/ui/SfIcon;
 	public static final field Alert Lcom/senalflow/ui/SfIcon;
