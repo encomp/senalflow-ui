@@ -8,6 +8,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.SoftwareKeyboardController
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -178,6 +183,25 @@ class SemanticsTest {
         assertEquals(1, done)
         assertEquals(ImeAction.Done, compose.onNodeWithTag("with").fetchSemanticsNode().config.getOrNull(SemanticsProperties.ImeAction))
         assertEquals(ImeAction.Default, compose.onNodeWithTag("without").fetchSemanticsNode().config.getOrNull(SemanticsProperties.ImeAction))
+    }
+
+    @Test fun done_runs_callback_and_hides_keyboard() {
+        var done = 0
+        var hidden = 0
+        val keyboard = object : SoftwareKeyboardController {
+            override fun show() {}
+            override fun hide() { hidden++ }
+        }
+        compose.setContent {
+            CompositionLocalProvider(LocalSoftwareKeyboardController provides keyboard) {
+                SfTheme(darkTheme = false) { SfTextField("a", {}, "With", Modifier.testTag("with"), onDone = { done++ }) }
+            }
+        }
+        compose.onNodeWithTag("with").performClick().assertIsFocused()
+        compose.onNodeWithTag("with").performImeAction()
+        assertEquals(1, done)
+        assertEquals(1, hidden)
+        compose.onNodeWithTag("with").assertIsNotFocused()
     }
 
     @Test fun warning_card_live_region() {
