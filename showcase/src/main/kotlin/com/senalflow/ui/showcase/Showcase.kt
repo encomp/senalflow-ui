@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextOverflow
 import com.senalflow.ui.SfButton
@@ -72,6 +73,7 @@ import com.senalflow.ui.SfCardTone
 import com.senalflow.ui.SfCrossfade
 import com.senalflow.ui.SfCheckRow
 import com.senalflow.ui.SfRadioRow
+import com.senalflow.ui.SfDivider
 import com.senalflow.ui.SfExpandHeader
 import com.senalflow.ui.SfStepRow
 import com.senalflow.ui.SfStepState
@@ -272,6 +274,12 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         SfCard(Modifier.fillMaxWidth()) {
             SfExpandHeader("Tablets", "3 of 4 online", open, { open = !open }, leading = { SfIconImage(SfIcon.Tablet, null) })
             if (open) Row(Modifier.padding(SfSpacing.m)) { SfIconImage(SfIcon.Remove, null) }
+        }
+        Text("SfDivider and SfExpandHeader contentPadding", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        SfCard(Modifier.fillMaxWidth()) {
+            SfExpandHeader("Tablets", "3 of 4 online", false, {}, contentPadding = PaddingValues(0.dp))
+            SfDivider()
+            SfExpandHeader("Phones", "1 online", false, {})
         }
         Text("SfStepRow", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfCard(Modifier.fillMaxWidth()) {

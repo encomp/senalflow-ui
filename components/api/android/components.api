@@ -77,6 +77,10 @@ public final class com/senalflow/ui/SfDialogKt {
 	public static final fun SfDialog (Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function0;Ljava/lang/String;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 }
 
+public final class com/senalflow/ui/SfDividerKt {
+	public static final fun SfDivider (Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+
 public final class com/senalflow/ui/SfDownloadArrowKt {
 	public static final fun SfDownloadArrow (ZLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
 }
@@ -107,7 +111,7 @@ public final class com/senalflow/ui/SfExitKt {
 }
 
 public final class com/senalflow/ui/SfExpandHeaderKt {
-	public static final fun SfExpandHeader (Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SfExpandHeader (Ljava/lang/String;Ljava/lang/String;ZLkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function2;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/foundation/layout/PaddingValues;Landroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfFocusHandoff {
