@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -23,6 +24,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
@@ -37,6 +39,7 @@ import com.senalflow.ui.tokens.SfSpacing
  * [minHeight] is the row's least height. [leadingImageSize] is the side of the app icon or letter tile (an [SfAppIcon]); Warning also
  * puts a small amber "!" on its corner (decoration: the supporting line says why).
  * A tappable row is a button for screen readers; [onClickLabel] is what TalkBack offers as its action ("Show the shows").
+ * [supportingIcon] (decoration, size it yourself, 20 dp) sits before the supporting line, centred on its first line; it stays put when the line crossfades.
  * The highlight plays once each time [highlight] turns true, and again if the row leaves and re-enters composition while it is still
  * true (a scrolled list item): callers clear it after the hold.
  */
@@ -56,6 +59,7 @@ public fun SfListItem(
     minHeight: Dp = SfSizes.listItemMinHeight,
     leadingImageSize: Dp = SfSizes.listItemImageTile,
     onClickLabel: String? = null,
+    supportingIcon: (@Composable () -> Unit)? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     val hl = rememberListItemHighlight(highlight)
@@ -87,9 +91,7 @@ public fun SfListItem(
             Column(Modifier.weight(1f)) {
                 Text(headline, style = MaterialTheme.typography.titleMedium)
                 // A changed line crosses over; the headline stays put.
-                SfCrossfade(supporting) { line ->
-                    if (line != null) Text(line, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+                SupportingLine(supporting, supportingIcon)
                 if (trailingBelow) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { trailing?.invoke() }
             }
             if (!trailingBelow) trailing?.invoke()
@@ -101,6 +103,21 @@ public fun SfListItem(
         Surface(onClick, bumped.semantics { role = Role.Button; onClick(onClickLabel, null) }, shape = MaterialTheme.shapes.large, color = container, contentColor = colors.onSurface, content = row)
     } else {
         Surface(bumped, shape = MaterialTheme.shapes.large, color = container, contentColor = colors.onSurface, content = row)
+    }
+}
+
+/** The supporting line, with an optional decorative icon before it (kept outside the crossfade, so only the text changes). */
+@Composable
+private fun SupportingLine(supporting: String?, icon: (@Composable () -> Unit)?) {
+    val style = MaterialTheme.typography.bodyMedium
+    val text: @Composable () -> Unit = {
+        SfCrossfade(supporting) { line -> if (line != null) Text(line, style = style, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+    }
+    if (icon == null || supporting == null) return text()
+    Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+        // The slot is as tall as the first line (which grows with the font), so the icon sits mid-line however the text wraps.
+        Box(Modifier.height(with(LocalDensity.current) { style.lineHeight.toDp() }).clearAndSetSemantics {}, contentAlignment = Alignment.Center) { icon() }
+        Box(Modifier.weight(1f)) { text() }
     }
 }
 
