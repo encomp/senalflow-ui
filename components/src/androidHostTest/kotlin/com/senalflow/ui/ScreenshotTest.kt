@@ -152,6 +152,8 @@ class ScreenshotTest {
     @Test fun sfDialog_content_dark() = capture("sfDialog_content_dark") { SfTheme(true) { OnBackground { ContentDialogSample() } } }
     @Test fun sfDialog_one_button_light() = capture("sfDialog_one_button_light") { SfTheme(false) { OnBackground { OneButtonDialogSample() } } }
     @Test fun sfDialog_one_button_dark() = capture("sfDialog_one_button_dark") { SfTheme(true) { OnBackground { OneButtonDialogSample() } } }
+    @Test fun sfDialog_menu_light() = capture("sfDialog_menu_light") { SfTheme(false) { OnBackground { MenuDialogSample() } } }
+    @Test fun sfDialog_menu_dark() = capture("sfDialog_menu_dark") { SfTheme(true) { OnBackground { MenuDialogSample() } } }
 
     @Test fun sfText_ellipsis_light() = capture("sfText_ellipsis_light") { SfTheme(false) { OnBackground { EllipsisSample() } } }
     @Test fun sfText_ellipsis_dark() = capture("sfText_ellipsis_dark") { SfTheme(true) { OnBackground { EllipsisSample() } } }
@@ -423,6 +425,16 @@ private fun ContentDialogSample() = Box(Modifier.width(320.dp)) {
 private fun OneButtonDialogSample() = Box(Modifier.width(320.dp)) {
     SfDialogCard("Can't play this yet", "OK", {}, null, {}, destructive = false) {
         SfText("This app's links can't be started from here yet.", tone = SfTextTone.Muted)
+    }
+}
+
+@Composable
+private fun MenuDialogSample() = Box(Modifier.width(320.dp)) {
+    SfDialogCard("Grown-ups", null, {}, "Cancel", {}, destructive = false) {
+        Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+            SfButton("Kids profiles", {}, Modifier.fillMaxWidth())
+            SfButton("Pair with a new phone", {}, Modifier.fillMaxWidth(), variant = SfButtonVariant.Tonal)
+        }
     }
 }
 

@@ -402,6 +402,14 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
                 SfText("This app's links can't be started from here yet.", tone = SfTextTone.Muted)
             }
         }
+        var showMenuDialog by remember { mutableStateOf(false) }
+        SfButton("Show a menu dialog", { showMenuDialog = true }, variant = SfButtonVariant.Tonal)
+        if (showMenuDialog) {
+            SfDialog("Grown-ups", { showMenuDialog = false }, confirmLabel = null, dismissLabel = "Cancel") {
+                SfButton("Kids profiles", { showMenuDialog = false }, Modifier.fillMaxWidth())
+                SfButton("Pair with a new phone", { showMenuDialog = false }, Modifier.fillMaxWidth(), variant = SfButtonVariant.Tonal)
+            }
+        }
     }
 }
 
