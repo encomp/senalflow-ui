@@ -144,7 +144,7 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         SfListItem("Still dot (live = false)", supporting = "Online, one loop per screen", trailing = { SfStatusDot(true, contentDescription = "Online", live = false) })
         SfListItem("Mia's tablet", supporting = "Online", leading = SfIcon.Tablet, onClick = {})
         SfListItem("Warning tone", supporting = "Needs the internet", leading = SfIcon.Alert, leadingTone = SfCardTone.Warning, trailing = { SfIconImage(SfIcon.ChevronRight, null) }, onClick = {})
-        SfListItem("Letter tile, 96 dp", supporting = "Works without Wi-Fi", leadingText = "N", minHeight = 96.dp, onClick = {})
+        SfListItem("Letter tile, 96 dp", supporting = "Works without Wi-Fi", leadingText = "N", minHeight = 96.dp, onClick = {}, onClickLabel = "Show the shows")
         SfListItem("Highlighted", supporting = "Tint, one bump, fade", leading = SfIcon.Tablet, highlight = true)
         Text("SfButton variants and SfIconButton", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         SfButton("Pair a tablet", {}, icon = SfIcon.Add)
@@ -152,6 +152,7 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfButton("Cancel", {}, variant = SfButtonVariant.Tonal)
             SfButton("Remove", {}, variant = SfButtonVariant.Danger)
         }
+        SfButton("Open Netflix", {}, Modifier.fillMaxWidth(), icon = SfIcon.OpenIn)
         Row(verticalAlignment = Alignment.CenterVertically) {
             SfButton("Tablets", {}, variant = SfButtonVariant.Text, icon = SfIcon.Back)
             SfIconButton(SfIcon.Settings, "Tablet settings", {})

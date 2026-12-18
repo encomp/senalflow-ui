@@ -21,6 +21,10 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import com.senalflow.ui.tokens.SfSizes
 import com.senalflow.ui.tokens.SfSpacing
@@ -32,6 +36,7 @@ import com.senalflow.ui.tokens.SfSpacing
  * (an app icon) wins over both. [highlight] tints the row, bumps it once and fades the tint (see [rememberListItemHighlight]).
  * [minHeight] is the row's least height. [leadingImageSize] is the side of the app icon or letter tile (an [SfAppIcon]); Warning also
  * puts a small amber "!" on its corner (decoration: the supporting line says why).
+ * A tappable row is a button for screen readers; [onClickLabel] is what TalkBack offers as its action ("Show the shows").
  * The highlight plays once each time [highlight] turns true, and again if the row leaves and re-enters composition while it is still
  * true (a scrolled list item): callers clear it after the hold.
  */
@@ -50,6 +55,7 @@ public fun SfListItem(
     leadingImage: ImageBitmap? = null,
     minHeight: Dp = SfSizes.listItemMinHeight,
     leadingImageSize: Dp = SfSizes.listItemImageTile,
+    onClickLabel: String? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     val hl = rememberListItemHighlight(highlight)
@@ -92,7 +98,7 @@ public fun SfListItem(
     val bumped = modifier.graphicsLayer { scaleX = hl.scale; scaleY = hl.scale }
     val container = lerp(colors.surfaceContainer, colors.primaryContainer, hl.tint)
     if (onClick != null) {
-        Surface(onClick, bumped, shape = MaterialTheme.shapes.large, color = container, contentColor = colors.onSurface, content = row)
+        Surface(onClick, bumped.semantics { role = Role.Button; onClick(onClickLabel, null) }, shape = MaterialTheme.shapes.large, color = container, contentColor = colors.onSurface, content = row)
     } else {
         Surface(bumped, shape = MaterialTheme.shapes.large, color = container, contentColor = colors.onSurface, content = row)
     }

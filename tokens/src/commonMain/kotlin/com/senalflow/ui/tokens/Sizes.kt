@@ -161,4 +161,10 @@ public object SfSizes {
 
     /** How far a splash name's letters rise as they arrive. */
     public val splashLetterRise: Dp = 14.dp
+
+    /** The fade at a cut edge of a scrolling column (sfVerticalScroll). */
+    public val scrollFade: Dp = 24.dp
+
+    /** The scrollbar thumb of sfVerticalScroll. */
+    public val scrollThumbWidth: Dp = 4.dp
 }
