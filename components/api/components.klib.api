@@ -264,6 +264,13 @@ final class com.senalflow.ui/SfFocusHandoff { // com.senalflow.ui/SfFocusHandoff
     final fun moveTo(kotlin/Any, kotlin/Boolean = ...) // com.senalflow.ui/SfFocusHandoff.moveTo|moveTo(kotlin.Any;kotlin.Boolean){}[0]
 }
 
+final class com.senalflow.ui/SfGridRows { // com.senalflow.ui/SfGridRows|null[0]
+    constructor <init>(androidx.compose.ui.unit/Dp) // com.senalflow.ui/SfGridRows.<init>|<init>(androidx.compose.ui.unit.Dp){}[0]
+
+    final val cells // com.senalflow.ui/SfGridRows.cells|{}cells[0]
+        final fun <get-cells>(): androidx.compose.foundation.lazy.grid/GridCells // com.senalflow.ui/SfGridRows.cells.<get-cells>|<get-cells>(){}[0]
+}
+
 final class com.senalflow.ui/SfLoopGate { // com.senalflow.ui/SfLoopGate|null[0]
     final val modifier // com.senalflow.ui/SfLoopGate.modifier|{}modifier[0]
         final fun <get-modifier>(): androidx.compose.ui/Modifier // com.senalflow.ui/SfLoopGate.modifier.<get-modifier>|<get-modifier>(){}[0]
@@ -362,6 +369,7 @@ final val com.senalflow.ui/LocalSfSplashTarget // com.senalflow.ui/LocalSfSplash
 final val com.senalflow.ui/SfNavBarRailInsets // com.senalflow.ui/SfNavBarRailInsets|{}SfNavBarRailInsets[0]
     final fun <get-SfNavBarRailInsets>(androidx.compose.runtime/Composer?, kotlin/Int): androidx.compose.foundation.layout/WindowInsets // com.senalflow.ui/SfNavBarRailInsets.<get-SfNavBarRailInsets>|<get-SfNavBarRailInsets>(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final val com.senalflow.ui/com_senalflow_ui_SfFocusHandoff$stableprop // com.senalflow.ui/com_senalflow_ui_SfFocusHandoff$stableprop|#static{}com_senalflow_ui_SfFocusHandoff$stableprop[0]
+final val com.senalflow.ui/com_senalflow_ui_SfGridRows$stableprop // com.senalflow.ui/com_senalflow_ui_SfGridRows$stableprop|#static{}com_senalflow_ui_SfGridRows$stableprop[0]
 final val com.senalflow.ui/com_senalflow_ui_SfLoopGate$stableprop // com.senalflow.ui/com_senalflow_ui_SfLoopGate$stableprop|#static{}com_senalflow_ui_SfLoopGate$stableprop[0]
 final val com.senalflow.ui/com_senalflow_ui_SfNavItem$stableprop // com.senalflow.ui/com_senalflow_ui_SfNavItem$stableprop|#static{}com_senalflow_ui_SfNavItem$stableprop[0]
 final val com.senalflow.ui/com_senalflow_ui_SfPlaybackState_Confirmed$stableprop // com.senalflow.ui/com_senalflow_ui_SfPlaybackState_Confirmed$stableprop|#static{}com_senalflow_ui_SfPlaybackState_Confirmed$stableprop[0]
@@ -380,6 +388,7 @@ final fun (androidx.compose.ui/Modifier).com.senalflow.ui/sfBump(kotlin/Any?, ko
 final fun (androidx.compose.ui/Modifier).com.senalflow.ui/sfEnter(kotlin/Int = ..., com.senalflow.ui/SfEnter = ...): androidx.compose.ui/Modifier // com.senalflow.ui/sfEnter|sfEnter@androidx.compose.ui.Modifier(kotlin.Int;com.senalflow.ui.SfEnter){}[0]
 final fun (androidx.compose.ui/Modifier).com.senalflow.ui/sfExit(kotlin/Boolean, kotlin/Boolean = ..., kotlin/Function0<kotlin/Unit>): androidx.compose.ui/Modifier // com.senalflow.ui/sfExit|sfExit@androidx.compose.ui.Modifier(kotlin.Boolean;kotlin.Boolean;kotlin.Function0<kotlin.Unit>){}[0]
 final fun (androidx.compose.ui/Modifier).com.senalflow.ui/sfFocusHandoff(com.senalflow.ui/SfFocusHandoff, kotlin/Any, androidx.compose.runtime/Composer?, kotlin/Int): androidx.compose.ui/Modifier // com.senalflow.ui/sfFocusHandoff|sfFocusHandoff@androidx.compose.ui.Modifier(com.senalflow.ui.SfFocusHandoff;kotlin.Any;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun (androidx.compose.ui/Modifier).com.senalflow.ui/sfSameRowHeight(com.senalflow.ui/SfGridRows, kotlin/Any, kotlin/Int): androidx.compose.ui/Modifier // com.senalflow.ui/sfSameRowHeight|sfSameRowHeight@androidx.compose.ui.Modifier(com.senalflow.ui.SfGridRows;kotlin.Any;kotlin.Int){}[0]
 final fun (androidx.compose.ui/Modifier).com.senalflow.ui/sfSplashTarget(): androidx.compose.ui/Modifier // com.senalflow.ui/sfSplashTarget|sfSplashTarget@androidx.compose.ui.Modifier(){}[0]
 final fun (androidx.compose.ui/Modifier).com.senalflow.ui/sfVerticalScroll(androidx.compose.foundation/ScrollState): androidx.compose.ui/Modifier // com.senalflow.ui/sfVerticalScroll|sfVerticalScroll@androidx.compose.ui.Modifier(androidx.compose.foundation.ScrollState){}[0]
 final fun (com.senalflow.ui/SfLoopGate).com.senalflow.ui/loop(androidx.compose.animation.core/InfiniteRepeatableSpec<kotlin/Float>, kotlin/Float, kotlin/Boolean, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int): androidx.compose.runtime/State<kotlin/Float> // com.senalflow.ui/loop|loop@com.senalflow.ui.SfLoopGate(androidx.compose.animation.core.InfiniteRepeatableSpec<kotlin.Float>;kotlin.Float;kotlin.Boolean;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
@@ -436,6 +445,7 @@ final fun com.senalflow.ui/SfTheme(kotlin/Boolean, androidx.compose.material3/Mo
 final fun com.senalflow.ui/SfTitleBand(kotlin/Int, androidx.compose.ui/Modifier?, kotlin/Function3<androidx.compose.foundation.layout/ColumnScope, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfTitleBand|SfTitleBand(kotlin.Int;androidx.compose.ui.Modifier?;kotlin.Function3<androidx.compose.foundation.layout.ColumnScope,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun com.senalflow.ui/SfTitleTile(kotlin/String, kotlin/String, kotlin/Int, kotlin/Function0<kotlin/Unit>, androidx.compose.ui/Modifier?, kotlin/Boolean, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>?, kotlin/Function3<androidx.compose.foundation.layout/RowScope, androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.senalflow.ui/SfTitleTile|SfTitleTile(kotlin.String;kotlin.String;kotlin.Int;kotlin.Function0<kotlin.Unit>;androidx.compose.ui.Modifier?;kotlin.Boolean;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>?;kotlin.Function3<androidx.compose.foundation.layout.RowScope,androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun com.senalflow.ui/com_senalflow_ui_SfFocusHandoff$stableprop_getter(): kotlin/Int // com.senalflow.ui/com_senalflow_ui_SfFocusHandoff$stableprop_getter|com_senalflow_ui_SfFocusHandoff$stableprop_getter(){}[0]
+final fun com.senalflow.ui/com_senalflow_ui_SfGridRows$stableprop_getter(): kotlin/Int // com.senalflow.ui/com_senalflow_ui_SfGridRows$stableprop_getter|com_senalflow_ui_SfGridRows$stableprop_getter(){}[0]
 final fun com.senalflow.ui/com_senalflow_ui_SfLoopGate$stableprop_getter(): kotlin/Int // com.senalflow.ui/com_senalflow_ui_SfLoopGate$stableprop_getter|com_senalflow_ui_SfLoopGate$stableprop_getter(){}[0]
 final fun com.senalflow.ui/com_senalflow_ui_SfNavItem$stableprop_getter(): kotlin/Int // com.senalflow.ui/com_senalflow_ui_SfNavItem$stableprop_getter|com_senalflow_ui_SfNavItem$stableprop_getter(){}[0]
 final fun com.senalflow.ui/com_senalflow_ui_SfPlaybackState_Confirmed$stableprop_getter(): kotlin/Int // com.senalflow.ui/com_senalflow_ui_SfPlaybackState_Confirmed$stableprop_getter|com_senalflow_ui_SfPlaybackState_Confirmed$stableprop_getter(){}[0]
@@ -450,6 +460,7 @@ final fun com.senalflow.ui/com_senalflow_ui_SfSplashStyle$stableprop_getter(): k
 final fun com.senalflow.ui/com_senalflow_ui_SfSplashTarget$stableprop_getter(): kotlin/Int // com.senalflow.ui/com_senalflow_ui_SfSplashTarget$stableprop_getter|com_senalflow_ui_SfSplashTarget$stableprop_getter(){}[0]
 final fun com.senalflow.ui/com_senalflow_ui_SfSyncDot$stableprop_getter(): kotlin/Int // com.senalflow.ui/com_senalflow_ui_SfSyncDot$stableprop_getter|com_senalflow_ui_SfSyncDot$stableprop_getter(){}[0]
 final fun com.senalflow.ui/rememberSfFocusHandoff(androidx.compose.runtime/Composer?, kotlin/Int): com.senalflow.ui/SfFocusHandoff // com.senalflow.ui/rememberSfFocusHandoff|rememberSfFocusHandoff(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun com.senalflow.ui/rememberSfGridRows(androidx.compose.ui.unit/Dp, androidx.compose.runtime/Composer?, kotlin/Int): com.senalflow.ui/SfGridRows // com.senalflow.ui/rememberSfGridRows|rememberSfGridRows(androidx.compose.ui.unit.Dp;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final fun com.senalflow.ui/rememberSfLoopGate(androidx.compose.runtime/Composer?, kotlin/Int): com.senalflow.ui/SfLoopGate // com.senalflow.ui/rememberSfLoopGate|rememberSfLoopGate(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final fun com.senalflow.ui/sfFadeThrough(kotlin/Boolean = ...): androidx.compose.animation/ContentTransform // com.senalflow.ui/sfFadeThrough|sfFadeThrough(kotlin.Boolean){}[0]
 final fun com.senalflow.ui/sfPlayed(androidx.compose.runtime/Composer?, kotlin/Int): kotlin/Boolean // com.senalflow.ui/sfPlayed|sfPlayed(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
