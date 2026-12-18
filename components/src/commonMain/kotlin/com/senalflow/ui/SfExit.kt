@@ -25,7 +25,8 @@ import kotlin.math.roundToInt
  * With [fold] the item fades and collapses its height over the same [SfMotion.EXIT_MILLIS] (260 ms) instead of
  * shrinking, so the items after it in a Column move up and close the gap; nothing else moves. Use the shrink on phone
  * tiles (J29, faster than the tablet's 300 ms floor, so phone only); the fold is for the Player's list, where the
- * 260 ms leave is spec-mandated. Either way: set [exiting], let [onGone] remove the item from the list.
+ * 260 ms leave is spec-mandated. Either way: set [exiting], let [onGone] remove the item from the list, and wrap
+ * each item in `key(id)` so the slot of the item that left is not reused by the next one.
  */
 public fun Modifier.sfExit(exiting: Boolean, fold: Boolean = false, onGone: () -> Unit): Modifier =
     this then (if (fold) Modifier.clipToBounds() else Modifier) then SfExitElement(exiting, onGone, fold)
@@ -70,10 +71,12 @@ private class SfExitNode(var exiting: Boolean, var onGone: () -> Unit, var fold:
 
     override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
         val placeable = measurable.measure(constraints)
-        val height = if (fold) (placeable.height * (1f - progress.value)).roundToInt() else placeable.height
+        // Only while exiting: in an unkeyed Column a slot's node can be handed to the next item with progress still 1.
+        val p0 = if (exiting) progress.value else 0f
+        val height = if (fold) (placeable.height * (1f - p0)).roundToInt() else placeable.height
         return layout(placeable.width, height) {
             placeable.placeWithLayer(0, 0) {
-                val p = progress.value
+                val p = p0
                 if (fold) {
                     alpha = 1f - p
                     return@placeWithLayer

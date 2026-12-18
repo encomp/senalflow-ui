@@ -3,8 +3,10 @@ package com.senalflow.ui
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -23,6 +25,7 @@ import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
@@ -69,10 +72,10 @@ class SfOfflineListPartsTest {
     private lateinit var scroll: ScrollState
     private lateinit var scope: CoroutineScope
 
-    private fun scrollColumn(reduced: Boolean = false) {
+    private fun scrollColumn(reduced: Boolean = false, dark: Boolean = false) {
         compose.mainClock.autoAdvance = false
         compose.setContent {
-            SfTheme(darkTheme = false, reducedMotion = reduced) {
+            SfTheme(darkTheme = dark, reducedMotion = reduced) {
                 scroll = rememberScrollState()
                 scope = rememberCoroutineScope()
                 Surface(Modifier.testTag("box").size(100.dp, 120.dp), color = MaterialTheme.colorScheme.background) {
@@ -109,6 +112,7 @@ class SfOfflineListPartsTest {
 
     @Test fun scroll_golden_top() { scrollColumn(); compose.onNodeWithTag("box").captureRoboImage("screenshots/sfVerticalScroll_top.png") }
     @Test fun scroll_golden_middle() { scrollColumn(); scrollTo(0.5f); compose.onNodeWithTag("box").captureRoboImage("screenshots/sfVerticalScroll_middle.png") }
+    @Test fun scroll_golden_middle_dark() { scrollColumn(dark = true); scrollTo(0.5f); compose.onNodeWithTag("box").captureRoboImage("screenshots/sfVerticalScroll_middle_dark.png") }
     @Test fun scroll_golden_bottom() { scrollColumn(); scrollTo(1f); compose.onNodeWithTag("box").captureRoboImage("screenshots/sfVerticalScroll_bottom.png") }
 
     @Test fun scroll_fades_only_edges_that_can_scroll() {
@@ -201,6 +205,7 @@ class SfOfflineListPartsTest {
     }
 
     // ---- sfExit fold
+    private val sizesAfterRemoval = mutableListOf<Int>()
     private val keys = mutableStateListOf("a", "b", "c")
     private var leaving by mutableStateOf<String?>(null)
 
@@ -211,7 +216,7 @@ class SfOfflineListPartsTest {
             SfTheme(darkTheme = false, reducedMotion = reduced) {
                 Column {
                     keys.toList().forEach { k ->
-                        Box(Modifier.testTag(k).fillMaxWidth().sfExit(leaving == k, fold = true) { keys.remove(k) }) { Box(Modifier.fillMaxWidth().height(50.dp).background(Color.Red)) }
+                        Box(Modifier.testTag(k).fillMaxWidth().layout { m, c -> m.measure(c).let { p -> if (keys.size == 2) sizesAfterRemoval += p.height; layout(p.width, p.height) { p.place(0, 0) } } }.sfExit(leaving == k, fold = true) { keys.remove(k) }) { Box(Modifier.fillMaxWidth().height(50.dp).background(Color.Red)) }
                     }
                 }
             }
@@ -241,6 +246,15 @@ class SfOfflineListPartsTest {
         assertEquals(cTop - full, top("c"), 0.5f)
     }
 
+    // An unkeyed Column hands b's slot (and its finished progress) to c: c must not be laid out collapsed, even for a frame.
+    @Test fun fold_unkeyed_next_item_is_never_collapsed() {
+        foldList(reduced = false)
+        leave("b")
+        while (keys.size == 3) compose.mainClock.advanceTimeByFrame()
+        repeat(4) { compose.mainClock.advanceTimeByFrame() }
+        assertTrue("laid out collapsed after removal: $sizesAfterRemoval", sizesAfterRemoval.isNotEmpty() && sizesAfterRemoval.all { it > 0 })
+    }
+
     @Test fun fold_reduced_motion_is_gone_at_once() {
         foldList(reduced = true)
         leave("b")
@@ -254,7 +268,7 @@ private fun OnBg(content: @Composable () -> Unit) =
     Surface(color = MaterialTheme.colorScheme.background) { Box(Modifier.padding(SfSpacing.m)) { content() } }
 
 @Composable
-private fun OpenInSample() = androidx.compose.foundation.layout.Row(horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(SfSpacing.m)) {
+private fun OpenInSample() = Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
     SfIconImage(SfIcon.OpenIn, null, Modifier.size(48.dp))
     SfIconImage(SfIcon.OpenIn, null)
 }

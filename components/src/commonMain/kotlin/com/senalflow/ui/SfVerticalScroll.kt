@@ -6,6 +6,7 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
@@ -30,7 +31,7 @@ import com.senalflow.ui.tokens.SfSpacing
 public fun Modifier.sfVerticalScroll(state: ScrollState): Modifier = composed {
     val reduced = LocalSfReducedMotion.current
     val thumb = MaterialTheme.colorScheme.onSurfaceVariant
-    val thumbAlpha = androidx.compose.runtime.remember { Animatable(0f) }
+    val thumbAlpha = remember { Animatable(0f) }
     val scrolling = state.isScrollInProgress
     LaunchedEffect(scrolling, reduced) {
         if (scrolling || reduced) thumbAlpha.snapTo(if (scrolling) 1f else 0f) else thumbAlpha.animateTo(0f, tween(SfMotion.STATE_CHANGE_MILLIS, easing = SfMotion.easing))
@@ -62,4 +63,4 @@ public fun Modifier.sfVerticalScroll(state: ScrollState): Modifier = composed {
         .verticalScroll(state)
 }
 
-private const val THUMB_ALPHA = 0.6f
+private const val THUMB_ALPHA = 0.8f
