@@ -494,7 +494,7 @@ public final class com/senalflow/ui/SfTabletBadgeKt {
 }
 
 public final class com/senalflow/ui/SfTextFieldKt {
-	public static final fun SfTextField (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZZLjava/lang/String;ZLkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
+	public static final fun SfTextField-bbpajE8 (Ljava/lang/String;Lkotlin/jvm/functions/Function1;Ljava/lang/String;Landroidx/compose/ui/Modifier;Ljava/lang/String;ZZLjava/lang/String;ZLkotlin/jvm/functions/Function0;ILandroidx/compose/runtime/Composer;III)V
 }
 
 public final class com/senalflow/ui/SfTextKt {

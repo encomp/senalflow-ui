@@ -42,6 +42,7 @@ import com.senalflow.ui.tokens.SfSpacing
  * [mono] is for typing a code: JetBrains Mono, a taller field, capitals and no autocorrect.
  * A non-null [onDone] makes the keyboard's action key Done and runs it on press, then closes the keyboard and drops focus
  * (keeps it when typing with keys).
+ * [capitalization] sets the keyboard's capitals, such as Words for a name; [mono] always uses Characters.
  * A new [error] shakes its message once (AgentSetup board st-shake); one already there when first shown does not, and with [shake] false none does.
  */
 @Composable
@@ -56,6 +57,7 @@ public fun SfTextField(
     placeholder: String? = null,
     shake: Boolean = true,
     onDone: (() -> Unit)? = null,
+    capitalization: KeyboardCapitalization = KeyboardCapitalization.Unspecified,
 ) {
     val textStyle = if (mono) SfCodeFieldStyle else LocalTextStyle.current
     val shakeOffset = rememberShake(error, shake)
@@ -89,7 +91,7 @@ public fun SfTextField(
         keyboardOptions = (if (mono) {
             KeyboardOptions(KeyboardCapitalization.Characters, autoCorrectEnabled = false, keyboardType = KeyboardType.Ascii)
         } else {
-            KeyboardOptions.Default
+            KeyboardOptions(capitalization = capitalization)
         }).let { if (onDone != null) it.copy(imeAction = ImeAction.Done) else it },
         // A custom onDone replaces the default Done (hide keyboard), so do both here. With keys (not touch mode) Android hands
         // focus straight back to the first focusable after clearFocus, which can be this field, reopening the keyboard: keep it.
