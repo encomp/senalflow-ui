@@ -8,8 +8,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.ui.layout.layout
-import androidx.compose.ui.unit.Constraints
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateMapOf
@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -201,11 +202,11 @@ private fun NavItem(item: SfNavItem, selected: Boolean, onClick: () -> Unit, mod
             // A little inset, so at large font scales neighbouring labels and the screen edges never touch (#82).
             Modifier.padding(horizontal = SfSpacing.xs).testTag(NAV_LABEL_TAG).clearBadgeSemantics(item.badge != null),
             color = tint,
-            // One line, shrunk to fit the item (#82): at 200 % text a long label like "Settings" may go down to 6 sp, which at 200 % is still
-            // the normal label size, so it never breaks inside a word or runs past its slot.
+            // One line, shrunk to fit the item (#82): never below 8 sp, nor below the 100 % label size once text is scaled up
+            // (6 sp at 200 %), so a long label like "Settings" never breaks inside a word or runs past its slot.
             softWrap = false,
             maxLines = 1,
-            autoSize = TextAutoSize.StepBased(minFontSize = 6.sp, maxFontSize = MaterialTheme.typography.labelMedium.fontSize),
+            autoSize = TextAutoSize.StepBased(minFontSize = minOf(8f, 12f / LocalDensity.current.fontScale).sp, maxFontSize = MaterialTheme.typography.labelMedium.fontSize),
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium),
         )
     }
@@ -223,14 +224,12 @@ internal const val NAV_LABEL_TAG = "sfNavLabel"
 
 /**
  * The count's start edge sits [SfSizes.navBadgeOutX] short of the pill's old far edge: where a one-digit pill always
- * started. A wider pill (two digits, "99+", large font) grows to the end and down, away from the icon, never over it (#82).
+ * started. A wider pill (two digits, "99+", large font) grows to the end and down, away from the icon, never over it
+ * (#82). offset and the alignment mirror in right-to-left layouts.
  */
-private fun Modifier.growingAwayFromIcon() = layout { measurable, constraints ->
-    val p = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0, maxWidth = Constraints.Infinity, maxHeight = Constraints.Infinity))
-    layout(0, 0) {
-        p.place((SfSizes.icon + SfSizes.navBadgeOutX - SfSizes.navBadgeMin).roundToPx(), -SfSizes.navBadgeOutY.roundToPx())
-    }
-}
+private fun Modifier.growingAwayFromIcon() =
+    offset(SfSizes.icon + SfSizes.navBadgeOutX - SfSizes.navBadgeMin, -SfSizes.navBadgeOutY)
+        .wrapContentSize(Alignment.TopStart, unbounded = true)
 
 private fun badgeText(count: Int) = if (count > 99) "99+" else count.toString()
 

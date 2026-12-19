@@ -10,6 +10,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -56,6 +58,18 @@ class SfNavBarLargeFontTest {
         }
     }
 
+    // Right-to-left: the pill mirrors to the icon's left side and grows away from it, to the start.
+    @Test fun badge_stays_off_the_icon_rtl() {
+        rtl = true
+        for (scale in listOf(1f, 2f)) for (badge in listOf(3, 120)) {
+            set(scale, badge)
+            val icon = bounds(NAV_ICON_TAG, 2)
+            val pill = bounds(NAV_BADGE_TAG, 0)
+            assertTrue("rtl scale $scale badge $badge: pill $pill covers icon $icon", pill.right <= icon.left + dp(OVERLAP_DP))
+            assertTrue("rtl scale $scale badge $badge: pill $pill is far from icon $icon", icon.left - pill.right <= dp(OVERLAP_DP))
+        }
+    }
+
     @Test fun labels_keep_off_the_edges_and_each_other() {
         for (scale in listOf(1f, 2f)) {
             set(scale, badge = 3)
@@ -70,12 +84,16 @@ class SfNavBarLargeFontTest {
     // One composition per test (the rule allows one setContent); each case swaps the scale and count in place.
     private val case = mutableStateOf(1f to 3)
     private var placed = false
+    private var rtl = false
 
     private fun set(scale: Float, badge: Int) {
         case.value = scale to badge
         if (!placed) {
             placed = true
-            compose.setContent { val (s, b) = case.value; SfTheme(false) { Bar(s, b) } }
+            compose.setContent {
+                val (s, b) = case.value
+                CompositionLocalProvider(LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) { SfTheme(false) { Bar(s, b) } }
+            }
         }
         compose.waitForIdle()
     }
