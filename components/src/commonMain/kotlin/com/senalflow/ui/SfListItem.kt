@@ -75,13 +75,13 @@ public fun SfListItem(
     val colors = MaterialTheme.colorScheme
     val hl = rememberListItemHighlight(highlight)
     // At large font sizes, or in a narrow cell, trailing content squeezes the text to a sliver: it moves under the text instead.
-    // The widths come from the last layout; the text's width beside the trailing is the same whichever place it is in now.
-    var besidePx by remember { mutableIntStateOf(0) } // the text's width with the trailing beside it; 0 until measured
+    // Both widths come from the last layout and do not depend on where the trailing sits, so either one changing re-decides.
+    var roomPx by remember { mutableIntStateOf(0) } // the text and the trailing together; 0 until measured
     var trailingPx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
-    val narrow = besidePx in 1 until with(density) { MIN_TEXT_BESIDE_TRAILING.roundToPx() }
+    val besidePx = roomPx - trailingPx - with(density) { SfSpacing.m.roundToPx() } // the text's width with the trailing beside it
+    val narrow = roomPx > 0 && trailingPx > 0 && besidePx < with(density) { MIN_TEXT_BESIDE_TRAILING.roundToPx() }
     val trailingBelow = trailing != null && (density.fontScale > 1.5f || narrow)
-    val gapPx = with(density) { SfSpacing.m.roundToPx() }
     val measuredTrailing: @Composable () -> Unit = { Box(Modifier.onSizeChanged { trailingPx = it.width }) { trailing?.invoke() } }
     val row: @Composable () -> Unit = {
         Row(
@@ -106,13 +106,19 @@ public fun SfListItem(
                     }
                 }
             }
-            Column(Modifier.weight(1f).onSizeChanged { besidePx = if (trailingBelow) it.width - trailingPx - gapPx else it.width }) {
-                Text(headline, style = MaterialTheme.typography.titleMedium)
-                // A changed line crosses over; the headline stays put.
-                SupportingLine(supporting, supportingIcon)
-                if (trailingBelow) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { measuredTrailing() }
+            Row(
+                Modifier.weight(1f).onSizeChanged { roomPx = it.width },
+                horizontalArrangement = Arrangement.spacedBy(SfSpacing.m),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(headline, style = MaterialTheme.typography.titleMedium)
+                    // A changed line crosses over; the headline stays put.
+                    SupportingLine(supporting, supportingIcon)
+                    if (trailingBelow) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { measuredTrailing() }
+                }
+                if (!trailingBelow && trailing != null) measuredTrailing()
             }
-            if (!trailingBelow && trailing != null) measuredTrailing()
         }
     }
     val bumped = modifier.graphicsLayer { scaleX = hl.scale; scaleY = hl.scale }

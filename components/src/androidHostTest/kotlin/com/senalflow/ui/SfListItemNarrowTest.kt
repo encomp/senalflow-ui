@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -27,7 +30,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** SfListItem in a narrow cell: when the text would get under 120 dp, the trailing content moves under the text. */
+/** SfListItem in a narrow cell: when the text would get under 108 dp, the trailing content moves under the text. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 // shortcut: Robolectric needs Java 21 for SDK 35+, and the build runs on JDK 17; move to 36 with JDK 21.
@@ -49,6 +52,26 @@ class SfListItemNarrowTest {
         assertTrue("trailing left ${trailing.left} is not right of the headline ${headline.right}", trailing.left >= headline.right)
     }
 
+    // The trailing word changes (a status updates): the place follows the new width both ways, not the first one it saw.
+    @Test fun trailing_follows_its_own_width() {
+        var word by mutableStateOf(LONG_WORD)
+        compose.setContent { SfTheme(false) { Box(Modifier.width(340.dp)) { Sample(word) } } }
+        assertTrue("a long word is under the text", trailingUnder())
+        word = "On"
+        compose.waitForIdle()
+        assertTrue("a short word is beside the text", !trailingUnder())
+        word = LONG_WORD
+        compose.waitForIdle()
+        assertTrue("a long word is under the text again", trailingUnder())
+    }
+
+    /** Under the text, which keeps its width; a beside trailing that squeezed the text to nothing is not "beside" either. */
+    private fun trailingUnder(): Boolean {
+        val supporting = compose.onNodeWithText(SUPPORTING).fetchSemanticsNode().boundsInRoot
+        assertTrue("the supporting line has no width", supporting.width > 0f)
+        return compose.onNodeWithTag("trailing").fetchSemanticsNode().boundsInRoot.top >= supporting.bottom
+    }
+
     @Test fun narrow_light() = shot("sfListItem_narrow_light", dark = false, width = 276.dp)
     @Test fun narrow_dark() = shot("sfListItem_narrow_dark", dark = true, width = 276.dp)
 
@@ -65,17 +88,18 @@ class SfListItemNarrowTest {
     }
 }
 
+private const val LONG_WORD = "Offline since this morning"
 private const val SUPPORTING = "Seen 2 min ago. Keep the tablet charging overnight to stay linked."
 
 @Composable
-private fun Sample() = SfListItem(
+private fun Sample(word: String = "Offline") = SfListItem(
     "Nate's tablet",
     supporting = SUPPORTING,
     leading = SfIcon.Tablet,
     trailing = {
         Row(Modifier.testTag("trailing"), Arrangement.spacedBy(SfSpacing.s), Alignment.CenterVertically) {
             SfStatusDot(false, contentDescription = "Offline")
-            SfText("Offline")
+            SfText(word)
             SfIconButton(SfIcon.More, "More for Nate's tablet", {})
         }
     },
