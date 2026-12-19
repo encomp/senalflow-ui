@@ -203,6 +203,9 @@ class ScreenshotTest {
     @Test fun sfLinkIllustration_light() = capture("sfLinkIllustration_light") { SfTheme(false) { OnBackground { LinkSample() } } }
     @Test fun sfLinkIllustration_dark() = capture("sfLinkIllustration_dark") { SfTheme(true) { OnBackground { LinkSample() } } }
 
+    @Test fun linkIllustration_snapped_light() = capture("linkIllustration_snapped_light") { SfTheme(false) { OnBackground { Box(Modifier.width(340.dp)) { SfLinkIllustration(listOf(true), snapped = setOf(0)) } } } }
+    @Test fun linkIllustration_snapped_dark() = capture("linkIllustration_snapped_dark") { SfTheme(true) { OnBackground { Box(Modifier.width(340.dp)) { SfLinkIllustration(listOf(true), snapped = setOf(0)) } } } }
+
     @Test fun linkIllustrationCompact_linked_light() = capture("linkIllustrationCompact_linked_light") { SfTheme(false) { OnBackground { Box(Modifier.width(340.dp)) { SfLinkIllustration(listOf(true, true), compact = true) } } } }
     @Test fun linkIllustrationCompact_linked_dark() = capture("linkIllustrationCompact_linked_dark") { SfTheme(true) { OnBackground { Box(Modifier.width(340.dp)) { SfLinkIllustration(listOf(true, true), compact = true) } } } }
     @Test fun linkIllustrationCompact_waiting_light() = capture("linkIllustrationCompact_waiting_light") { SfTheme(false) { OnBackground { Box(Modifier.width(340.dp)) { SfLinkIllustration(emptyList(), compact = true) } } } }

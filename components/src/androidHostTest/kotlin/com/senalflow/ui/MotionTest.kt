@@ -260,6 +260,15 @@ class MotionTest {
         at(1000, "link_in_1500ms")
     }
 
+    // R2/R8 (showtrip Pair): a line that snapped shut morphs once, then holds still: no travelling dots.
+    @Test fun snapped_line_morphs_once_then_holds() {
+        show { Box(Modifier.width(340.dp)) { SfLinkIllustration(listOf(true), snapped = setOf(0)) } }
+        val mid = at(350, "link_snap_350ms")
+        val done = at(1500, "link_snap_1500ms")
+        assertFalse("the line morphs", mid.same(done))
+        assertTrue("then holds still", done.same(at(2100)))
+    }
+
     @Test fun status_dot_still_when_not_live() {
         show { SfStatusDot(true, contentDescription = "Online", live = false) }
         assertTrue(at(100).same(at(2200)))

@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -37,18 +38,23 @@ public const val SF_LINK_MAX_TABLETS: Int = 3
  * The dots travel phone to tablet ([SfMotion.linkDot]) while on screen; under reduced motion they sit still on the line.
  * [linkingIn] are the drawn tablets that just linked: their line draws from the phone, the tablet pops in, then the
  * dots start. With [moving] false the dots rest at their quarter positions. It plays when an index joins the set, so pass it from a real state change, not on every screen visit.
+ * [snapped] are linked tablets whose line snapped shut (a pairing just succeeded): the line turns solid over
+ * [SfMotion.MORPH_MILLIS], then a check bumps in once (1.3 to 1 over [SfMotion.POP_MILLIS]); no dots travel on it. Reduced
+ * motion shows the end state.
  */
 @Composable
-public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifier, linkingIn: Set<Int> = emptySet(), moving: Boolean = true, compact: Boolean = false) {
+public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifier, linkingIn: Set<Int> = emptySet(), moving: Boolean = true, compact: Boolean = false, snapped: Set<Int> = emptySet()) {
     val tablets = linked.take(SF_LINK_MAX_TABLETS)
     val colors = MaterialTheme.colorScheme
     val height = if (compact) SfSizes.linkIllustrationCompact else if (tablets.size > 2) SfSizes.linkIllustrationTall else SfSizes.linkIllustration
     val gate = rememberLoopGate()
-    val run = gate.running(moving && tablets.any { it })
+    val run = gate.running(moving && tablets.indices.any { tablets[it] && it !in snapped })
     // One loop per dot, shared by every linked line; at rest the dots sit at a quarter, half and three quarters.
     val dots = List(DOTS) { rememberLoop(SfMotion.linkDot(it), rest = (it + 1f) / (DOTS + 1), run = run) }
     val line = rememberOnce(linkingIn, tween(SfMotion.STATE_CHANGE_LONG_MILLIS, easing = SfMotion.easing))
     val popIn = rememberOnce(linkingIn, tween(SfMotion.POP_MILLIS, easing = LinearEasing), delayMillis = SfMotion.STATE_CHANGE_MILLIS)
+    val morph = rememberOnce(snapped, tween(SfMotion.MORPH_MILLIS, easing = SfMotion.easing))
+    val bump = rememberOnce(snapped, tween(SfMotion.POP_MILLIS, easing = SfMotion.easing), delayMillis = SfMotion.MORPH_MILLIS)
     Canvas(modifier.then(gate.modifier).then(if (compact) Modifier.widthIn(max = 210.dp) else Modifier).fillMaxWidth().height(height).clearAndSetSemantics {}) {
         // Board units are dp: the phone is 36x64 at x 4, each tablet 62x38 at the right edge, 42 apart.
         val count = maxOf(tablets.size, 1)
@@ -66,7 +72,9 @@ public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifi
             val lineColor = if (isLinked || tablets.isEmpty()) colors.outline else colors.surfaceVariant
             val drawnTo = if (entering) lineStart + (end - lineStart) * line.value else end
             drawLine(lineColor, lineStart, drawnTo, 2 * u, StrokeCap.Round, PathEffect.dashPathEffect(floatArrayOf(3 * u, 6 * u)))
-            if (isLinked && (!entering || popIn.value >= 1f)) {
+            val shut = isLinked && i in snapped
+            if (shut) snapShut(lineStart, end, u, morph.value, bump.value, colors.primary, colors.onPrimary)
+            if (isLinked && !shut && (!entering || popIn.value >= 1f)) {
                 for (dot in dots) {
                     val p = dot.value
                     // st-link: fades in over the first 15 %, out over the last 15 %.
@@ -111,6 +119,18 @@ public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifi
 
 private const val DOTS = 3
 private const val DOT_FADE = 0.15f
+
+/** R2/R8: a solid line drawn to [progress], then a check on its middle that shrinks from 1.3 to 1 as [bump] goes to 1. */
+private fun DrawScope.snapShut(start: Offset, end: Offset, u: Float, progress: Float, bump: Float, line: Color, mark: Color) {
+    drawLine(line, start, start + (end - start) * progress, 4 * u, StrokeCap.Round)
+    if (progress < 1f) return
+    val c = start + (end - start) * 0.5f
+    scale(1.3f - 0.3f * bump, c) {
+        drawCircle(line, 15 * u, c)
+        val check = Path().apply { moveTo(c.x - 7 * u, c.y + 0.5f * u); relativeLineTo(5 * u, 5 * u); relativeLineTo(9 * u, -10 * u) }
+        drawPath(check, mark, style = Stroke(3 * u, cap = StrokeCap.Round, join = StrokeJoin.Round))
+    }
+}
 
 private fun DrawScope.device(topLeft: Offset, size: Size, radius: Float, stroke: Color, fill: Color) {
     drawRoundRect(fill, topLeft, size, CornerRadius(radius))
