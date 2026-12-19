@@ -30,7 +30,10 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** SfListItem in a narrow cell: when the text would get under 108 dp, the trailing content moves under the text. */
+/**
+ * SfListItem in a narrow cell: the trailing content moves under the text when the text beside it would get under 80 dp, or
+ * under 108 dp with a title that would wrap.
+ */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 // shortcut: Robolectric needs Java 21 for SDK 35+, and the build runs on JDK 17; move to 36 with JDK 21.
@@ -50,6 +53,16 @@ class SfListItemNarrowTest {
         val headline = compose.onNodeWithText("Nate's tablet").fetchSemanticsNode().boundsInRoot
         val trailing = compose.onNodeWithTag("trailing").fetchSemanticsNode().boundsInRoot
         assertTrue("trailing left ${trailing.left} is not right of the headline ${headline.right}", trailing.left >= headline.right)
+    }
+
+    // 88 dp beside the trailing (a 360 dp phone's row): a title that fits keeps it beside; a title that would wrap puts it under.
+    @Test fun tight_row_keeps_trailing_beside_a_title_that_fits() {
+        var title by mutableStateOf("Mia")
+        compose.setContent { SfTheme(false) { Box(Modifier.width(320.dp)) { Sample(headline = title) } } }
+        assertTrue("beside a short title", !trailingUnder())
+        title = "Nate's tablet in the car"
+        compose.waitForIdle()
+        assertTrue("under a title that would wrap", trailingUnder())
     }
 
     // The trailing word changes (a status updates): the place follows the new width both ways, not the first one it saw.
@@ -92,8 +105,8 @@ private const val LONG_WORD = "Offline since this morning"
 private const val SUPPORTING = "Seen 2 min ago. Keep the tablet charging overnight to stay linked."
 
 @Composable
-private fun Sample(word: String = "Offline") = SfListItem(
-    "Nate's tablet",
+private fun Sample(word: String = "Offline", headline: String = "Nate's tablet") = SfListItem(
+    headline,
     supporting = SUPPORTING,
     leading = SfIcon.Tablet,
     trailing = {

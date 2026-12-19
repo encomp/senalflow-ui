@@ -37,6 +37,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import com.senalflow.ui.tokens.SfSizes
 import com.senalflow.ui.tokens.SfSpacing
@@ -44,7 +45,8 @@ import com.senalflow.ui.tokens.SfSpacing
 /**
  * A card row: optional [leading] icon on a tile (teal when [leadingActive], grey otherwise), headline,
  * optional supporting line (crossfading when it changes), optional trailing content (under the text above 150 % font, or when
- * the text beside it would get under 108 dp, as in a narrow grid cell). Tappable when [onClick] is set.
+ * the text beside it would get under 80 dp, as in a narrow grid cell, or under 108 dp with a headline that would wrap).
+ * Tappable when [onClick] is set.
  * [leadingTone] Warning paints the tile amber. [leadingText] draws a letter on the tile when [leading] is null; [leadingImage]
  * (an app icon) wins over both. [highlight] tints the row, bumps it once and fades the tint (see [rememberListItemHighlight]).
  * [minHeight] is the row's least height. [leadingImageSize] is the side of the app icon or letter tile (an [SfAppIcon]); Warning also
@@ -80,7 +82,12 @@ public fun SfListItem(
     var trailingPx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
     val besidePx = roomPx - trailingPx - with(density) { SfSpacing.m.roundToPx() } // the text's width with the trailing beside it
-    val narrow = roomPx > 0 && trailingPx > 0 && besidePx < with(density) { MIN_TEXT_BESIDE_TRAILING.roundToPx() }
+    val titleStyle = MaterialTheme.typography.titleMedium
+    val measurer = rememberTextMeasurer()
+    val titlePx = remember(headline, titleStyle, density) { measurer.measure(headline, titleStyle, softWrap = false).size.width }
+    val narrow = roomPx > 0 && trailingPx > 0 && with(density) {
+        besidePx < MIN_TEXT_BESIDE_TRAILING.roundToPx() || (besidePx < TIGHT_TEXT_BESIDE_TRAILING.roundToPx() && titlePx > besidePx)
+    }
     val trailingBelow = trailing != null && (density.fontScale > 1.5f || narrow)
     val measuredTrailing: @Composable () -> Unit = { Box(Modifier.onSizeChanged { trailingPx = it.width }) { trailing?.invoke() } }
     val row: @Composable () -> Unit = {
@@ -112,7 +119,7 @@ public fun SfListItem(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text(headline, style = MaterialTheme.typography.titleMedium)
+                    Text(headline, style = titleStyle)
                     // A changed line crosses over; the headline stays put.
                     SupportingLine(supporting, supportingIcon)
                     if (trailingBelow) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { measuredTrailing() }
@@ -159,11 +166,14 @@ private fun WarningBadge(iconSize: Dp, modifier: Modifier) {
     }
 }
 
+/** Least width the headline and supporting line keep beside the trailing content (a 268 dp cell's "Offline ⋮" leaves 51 dp). */
+private val MIN_TEXT_BESIDE_TRAILING = 80.dp
+
 /**
- * Least width the headline and supporting line keep beside the trailing content before it moves under them. A 268 dp grid cell
- * leaves its text 100 dp (moves under); a phone row with a Play button leaves 113 dp (stays beside).
+ * Below this the trailing content also moves under a headline that would wrap beside it, and stays beside one that fits: a
+ * 360 dp phone's Play leaves 96 dp ("Bluey" keeps it beside), a 393 dp phone's 113 dp (beside, the title wraps by words).
  */
-private val MIN_TEXT_BESIDE_TRAILING = 108.dp
+private val TIGHT_TEXT_BESIDE_TRAILING = 108.dp
 
 private const val BADGE = 0.4f
 private const val BADGE_GLYPH = 0.7f
