@@ -281,4 +281,4 @@ class SemanticsTest {
     }
 }
 
-private val TEST_ONLY = setOf("Shape", "BackgroundColor", "TestTag")
+internal val TEST_ONLY = setOf("Shape", "BackgroundColor", "TestTag")

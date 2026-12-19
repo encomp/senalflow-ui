@@ -1,6 +1,9 @@
 package com.senalflow.ui
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.LocalTextStyle
@@ -16,6 +19,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.graphics.graphicsLayer
@@ -30,9 +34,11 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import com.senalflow.ui.tokens.SfCodeFieldStyle
 import com.senalflow.ui.tokens.SfSizes
+import com.senalflow.ui.tokens.SfSpacing
 
 /**
- * Outlined text field; a non-null [error] turns it amber (the needs-attention colour, as problems are everywhere) and shows the message under it, in a polite live region.
+ * Outlined text field; a non-null [error] turns it amber (the needs-attention colour, as problems are everywhere) and shows the message under it,
+ * after a warning icon, in a polite live region.
  * [mono] is for typing a code: JetBrains Mono, a taller field, capitals and no autocorrect.
  * A non-null [onDone] makes the keyboard's action key Done and runs it on press, then closes the keyboard and drops focus
  * (keeps it when typing with keys).
@@ -66,8 +72,18 @@ public fun SfTextField(
         placeholder = placeholder?.let { { Text(it, style = textStyle) } },
         isError = error != null,
         // Spec 7: an error that appears is spoken once, politely (a failed save or rename).
+        // Amber always comes with an icon and words: the warning icon (decoration) sits before the message, a line tall.
         supportingText = error?.let {
-            { Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }.graphicsLayer { translationX = shakeOffset.value * density }) }
+            {
+                Row(
+                    Modifier.graphicsLayer { translationX = shakeOffset.value * density },
+                    horizontalArrangement = Arrangement.spacedBy(SfSpacing.xs),
+                ) {
+                    val line = with(LocalDensity.current) { LocalTextStyle.current.lineHeight.toDp() }
+                    SfIconImage(SfIcon.Alert, null, Modifier.size(line))
+                    Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                }
+            }
         },
         singleLine = singleLine,
         keyboardOptions = (if (mono) {
