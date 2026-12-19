@@ -20,6 +20,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ImageBitmap
@@ -37,7 +43,8 @@ import com.senalflow.ui.tokens.SfSpacing
 
 /**
  * A card row: optional [leading] icon on a tile (teal when [leadingActive], grey otherwise), headline,
- * optional supporting line (crossfading when it changes), optional trailing content (under the text above 150 % font). Tappable when [onClick] is set.
+ * optional supporting line (crossfading when it changes), optional trailing content (under the text above 150 % font, or when
+ * the text beside it would get under 120 dp, as in a narrow grid cell). Tappable when [onClick] is set.
  * [leadingTone] Warning paints the tile amber. [leadingText] draws a letter on the tile when [leading] is null; [leadingImage]
  * (an app icon) wins over both. [highlight] tints the row, bumps it once and fades the tint (see [rememberListItemHighlight]).
  * [minHeight] is the row's least height. [leadingImageSize] is the side of the app icon or letter tile (an [SfAppIcon]); Warning also
@@ -67,8 +74,15 @@ public fun SfListItem(
 ) {
     val colors = MaterialTheme.colorScheme
     val hl = rememberListItemHighlight(highlight)
-    // At large font sizes trailing content squeezes the text to a sliver: it moves under the text instead.
-    val trailingBelow = trailing != null && LocalDensity.current.fontScale > 1.5f
+    // At large font sizes, or in a narrow cell, trailing content squeezes the text to a sliver: it moves under the text instead.
+    // The widths come from the last layout; the text's width beside the trailing is the same whichever place it is in now.
+    var besidePx by remember { mutableIntStateOf(0) } // the text's width with the trailing beside it; 0 until measured
+    var trailingPx by remember { mutableIntStateOf(0) }
+    val density = LocalDensity.current
+    val narrow = besidePx in 1 until with(density) { MIN_TEXT_BESIDE_TRAILING.roundToPx() }
+    val trailingBelow = trailing != null && (density.fontScale > 1.5f || narrow)
+    val gapPx = with(density) { SfSpacing.m.roundToPx() }
+    val measuredTrailing: @Composable () -> Unit = { Box(Modifier.onSizeChanged { trailingPx = it.width }) { trailing?.invoke() } }
     val row: @Composable () -> Unit = {
         Row(
             Modifier.fillMaxWidth().heightIn(min = if (onClick != null) maxOf(minHeight, SfSizes.minTouchTarget) else minHeight).padding(horizontal = SfSpacing.m, vertical = SfSpacing.s),
@@ -92,13 +106,13 @@ public fun SfListItem(
                     }
                 }
             }
-            Column(Modifier.weight(1f)) {
+            Column(Modifier.weight(1f).onSizeChanged { besidePx = if (trailingBelow) it.width - trailingPx - gapPx else it.width }) {
                 Text(headline, style = MaterialTheme.typography.titleMedium)
                 // A changed line crosses over; the headline stays put.
                 SupportingLine(supporting, supportingIcon)
-                if (trailingBelow) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { trailing?.invoke() }
+                if (trailingBelow) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) { measuredTrailing() }
             }
-            if (!trailingBelow) trailing?.invoke()
+            if (!trailingBelow && trailing != null) measuredTrailing()
         }
     }
     val bumped = modifier.graphicsLayer { scaleX = hl.scale; scaleY = hl.scale }
@@ -138,6 +152,9 @@ private fun WarningBadge(iconSize: Dp, modifier: Modifier) {
         SfIconImage(SfIcon.Alert, null, Modifier.size(side * BADGE_GLYPH), ink)
     }
 }
+
+/** Least width the headline and supporting line keep beside the trailing content before it moves under them. */
+private val MIN_TEXT_BESIDE_TRAILING = 120.dp
 
 private const val BADGE = 0.4f
 private const val BADGE_GLYPH = 0.7f

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -55,6 +56,8 @@ private fun ScrollColumn(
     val width = if (!readableWidth || sfWidth() == SfWidth.Compact) Modifier else Modifier.widthIn(max = SfSizes.readableWidth)
     val currentTop by rememberUpdatedState(top)
     var topPx by remember { mutableIntStateOf(0) }
+    // A strip that comes back starts pinned again, not at the last height of one that left.
+    if (top == null) SideEffect { topPx = 0 }
     // Movable, so the strip keeps its state when it moves between pinned and scrolling.
     val topArea = remember {
         movableContentOf {

@@ -363,6 +363,12 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         ) {
             repeat(4) { SfListItem("Tablet ${it + 1}", supporting = "Online") }
         }
+        Text("SfScrollScreen, readableWidth = false (cards in columns)", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        SfScrollScreen(Modifier.height(200.dp), readableWidth = false) {
+            Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.m)) {
+                repeat(2) { SfListItem("Tablet ${it + 1}", Modifier.weight(1f), supporting = "Online") }
+            }
+        }
         Text("SfSheet", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         var showSheet by remember { mutableStateOf(false) }
         SfButton("Show the sheet", { showSheet = true }, variant = SfButtonVariant.Tonal)
