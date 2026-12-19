@@ -12,7 +12,12 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
+import com.senalflow.ui.tokens.SfSpacing
+import org.junit.Assert.assertEquals
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Rule
@@ -46,6 +51,16 @@ class SfScrollScreenTopTest {
     @Test fun top_pinned_light() = shot("sfScrollScreen_top_light", dark = false)
     @Test fun top_pinned_dark() = shot("sfScrollScreen_top_dark", dark = true)
 
+    // Two columns of cards on a wide, short window need the whole width, not the readable 600 dp.
+    @Test
+    @Config(qualifiers = "w900dp-h400dp-xxhdpi")
+    fun readable_width_off_uses_the_whole_width() {
+        compose.setContent { SfTheme(false, reducedMotion = true) { Sample(stripHeight = 80.dp, readableWidth = false, size = DpSize(900.dp, 400.dp)) } }
+        val strip = compose.onNodeWithTag("strip").fetchSemanticsNode().size.width
+        assertEquals(with(compose.density) { (900.dp - SfSpacing.m * 2).roundToPx() }, strip)
+        compose.onRoot().captureRoboImage("screenshots/sfScrollScreen_fullWidth_light.png")
+    }
+
     private fun shot(name: String, dark: Boolean) {
         compose.setContent { SfTheme(dark, reducedMotion = true) { Sample(stripHeight = 80.dp) } }
         compose.onNodeWithText("Tablet 10").performScrollTo()
@@ -54,9 +69,10 @@ class SfScrollScreenTopTest {
 }
 
 @Composable
-private fun Sample(stripHeight: Dp) = SfScrollScreen(
-    Modifier.size(600.dp, 360.dp),
-    top = { SfCard(Modifier.fillMaxWidth().height(stripHeight)) { SfText("Strip", style = SfTextStyle.Title) } },
+private fun Sample(stripHeight: Dp, readableWidth: Boolean = true, size: DpSize = DpSize(600.dp, 360.dp)) = SfScrollScreen(
+    Modifier.size(size),
+    top = { SfCard(Modifier.fillMaxWidth().height(stripHeight).testTag("strip")) { SfText("Strip", style = SfTextStyle.Title) } },
+    readableWidth = readableWidth,
 ) {
     repeat(10) { SfListItem("Tablet ${it + 1}", supporting = "Online") }
 }

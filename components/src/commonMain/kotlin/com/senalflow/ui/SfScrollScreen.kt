@@ -29,7 +29,8 @@ import com.senalflow.ui.tokens.SfSpacing
 /**
  * An [SfScreen] whose [content] scrolls, with a [bottom] area (main buttons) pinned below it.
  * On short windows, such as a phone in landscape, the bottom area scrolls with the content instead.
- * On Medium and Expanded widths the column keeps a readable width, centered.
+ * On Medium and Expanded widths the column keeps a readable width, centered, unless [readableWidth] is false (content in
+ * columns, such as cards two abreast on a short, wide window, takes the whole width).
  * A [top] area (a status strip) stays pinned above the content while it takes at most a third of the height; taller (large
  * text), it scrolls with the content so nothing is cut off.
  */
@@ -38,18 +39,20 @@ public fun SfScrollScreen(
     modifier: Modifier = Modifier,
     top: (@Composable ColumnScope.() -> Unit)? = null,
     bottom: @Composable ColumnScope.() -> Unit = {},
+    readableWidth: Boolean = true,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    SfScreen(modifier) { ScrollColumn(top, bottom, content) }
+    SfScreen(modifier) { ScrollColumn(top, bottom, readableWidth, content) }
 }
 
 @Composable
 private fun ScrollColumn(
     top: (@Composable ColumnScope.() -> Unit)?,
     bottom: @Composable ColumnScope.() -> Unit,
+    readableWidth: Boolean,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val width = if (sfWidth() == SfWidth.Compact) Modifier else Modifier.widthIn(max = SfSizes.readableWidth)
+    val width = if (!readableWidth || sfWidth() == SfWidth.Compact) Modifier else Modifier.widthIn(max = SfSizes.readableWidth)
     val currentTop by rememberUpdatedState(top)
     var topPx by remember { mutableIntStateOf(0) }
     // Movable, so the strip keeps its state when it moves between pinned and scrolling.
