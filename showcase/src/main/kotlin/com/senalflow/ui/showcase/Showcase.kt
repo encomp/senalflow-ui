@@ -356,7 +356,11 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfIconImage(SfIcon.Info, null)
         }
         Text("SfScrollScreen", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
-        SfScrollScreen(Modifier.height(260.dp), bottom = { SfButton("Pair a tablet", {}, Modifier.fillMaxWidth()) }) {
+        SfScrollScreen(
+            Modifier.height(260.dp),
+            top = { SfCard(Modifier.fillMaxWidth()) { SfText("2 of 2 tablets linked", style = SfTextStyle.Title) } },
+            bottom = { SfButton("Pair a tablet", {}, Modifier.fillMaxWidth()) },
+        ) {
             repeat(4) { SfListItem("Tablet ${it + 1}", supporting = "Online") }
         }
         Text("SfSheet", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
