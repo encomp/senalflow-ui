@@ -67,6 +67,8 @@ public object SfSizes {
     /** Link illustration: height with up to two tablets; three need [linkIllustrationTall]. */
     public val linkIllustration: Dp = 84.dp
     public val linkIllustrationTall: Dp = 124.dp
+    /** Link illustration on short windows (height class Compact). */
+    public val linkIllustrationCompact: Dp = 64.dp
 
     /** Trip tab: a card header that opens and closes the card. */
     public val expandHeaderMinHeight: Dp = 64.dp

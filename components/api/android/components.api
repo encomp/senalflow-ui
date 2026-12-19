@@ -140,6 +140,15 @@ public final class com/senalflow/ui/SfGridRowsKt {
 	public static final fun sfSameRowHeight (Landroidx/compose/ui/Modifier;Lcom/senalflow/ui/SfGridRows;Ljava/lang/Object;I)Landroidx/compose/ui/Modifier;
 }
 
+public final class com/senalflow/ui/SfHeight : java/lang/Enum {
+	public static final field Compact Lcom/senalflow/ui/SfHeight;
+	public static final field Expanded Lcom/senalflow/ui/SfHeight;
+	public static final field Medium Lcom/senalflow/ui/SfHeight;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/senalflow/ui/SfHeight;
+	public static fun values ()[Lcom/senalflow/ui/SfHeight;
+}
+
 public final class com/senalflow/ui/SfIcon : java/lang/Enum {
 	public static final field Add Lcom/senalflow/ui/SfIcon;
 	public static final field Alert Lcom/senalflow/ui/SfIcon;
@@ -184,7 +193,7 @@ public final class com/senalflow/ui/SfLinkBadgeKt {
 
 public final class com/senalflow/ui/SfLinkIllustrationKt {
 	public static final field SF_LINK_MAX_TABLETS I
-	public static final fun SfLinkIllustration (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/util/Set;ZLandroidx/compose/runtime/Composer;II)V
+	public static final fun SfLinkIllustration (Ljava/util/List;Landroidx/compose/ui/Modifier;Ljava/util/Set;ZZLandroidx/compose/runtime/Composer;II)V
 }
 
 public final class com/senalflow/ui/SfLinkLineKt {
@@ -547,6 +556,8 @@ public final class com/senalflow/ui/SfWidth : java/lang/Enum {
 }
 
 public final class com/senalflow/ui/SfWindowKt {
+	public static final fun sfHeight (Landroidx/compose/runtime/Composer;I)Lcom/senalflow/ui/SfHeight;
+	public static final fun sfHeightFor (I)Lcom/senalflow/ui/SfHeight;
 	public static final fun sfWidth (Landroidx/compose/runtime/Composer;I)Lcom/senalflow/ui/SfWidth;
 	public static final fun sfWidthFor (I)Lcom/senalflow/ui/SfWidth;
 }

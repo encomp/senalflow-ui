@@ -6,6 +6,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -31,28 +32,30 @@ public const val SF_LINK_MAX_TABLETS: Int = 3
 /**
  * The shared link motif (LinkStates board): the phone on the left, a dotted line to each tablet on the right.
  * [linked] has one entry per drawn tablet, true when it is linked; coral dots sit only on linked lines.
+ * [compact] draws it 64 dp tall and at most 210 dp wide for short windows, shrinking the drawing when several tablets need it.
  * An empty list draws one outline tablet with a plus. Decorative: the text beside it says the state.
  * The dots travel phone to tablet ([SfMotion.linkDot]) while on screen; under reduced motion they sit still on the line.
  * [linkingIn] are the drawn tablets that just linked: their line draws from the phone, the tablet pops in, then the
  * dots start. With [moving] false the dots rest at their quarter positions. It plays when an index joins the set, so pass it from a real state change, not on every screen visit.
  */
 @Composable
-public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifier, linkingIn: Set<Int> = emptySet(), moving: Boolean = true) {
+public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifier, linkingIn: Set<Int> = emptySet(), moving: Boolean = true, compact: Boolean = false) {
     val tablets = linked.take(SF_LINK_MAX_TABLETS)
     val colors = MaterialTheme.colorScheme
-    val height = if (tablets.size > 2) SfSizes.linkIllustrationTall else SfSizes.linkIllustration
+    val height = if (compact) SfSizes.linkIllustrationCompact else if (tablets.size > 2) SfSizes.linkIllustrationTall else SfSizes.linkIllustration
     val gate = rememberLoopGate()
     val run = gate.running(moving && tablets.any { it })
     // One loop per dot, shared by every linked line; at rest the dots sit at a quarter, half and three quarters.
     val dots = List(DOTS) { rememberLoop(SfMotion.linkDot(it), rest = (it + 1f) / (DOTS + 1), run = run) }
     val line = rememberOnce(linkingIn, tween(SfMotion.STATE_CHANGE_LONG_MILLIS, easing = SfMotion.easing))
     val popIn = rememberOnce(linkingIn, tween(SfMotion.POP_MILLIS, easing = LinearEasing), delayMillis = SfMotion.STATE_CHANGE_MILLIS)
-    Canvas(modifier.then(gate.modifier).fillMaxWidth().height(height).clearAndSetSemantics {}) {
+    Canvas(modifier.then(gate.modifier).then(if (compact) Modifier.widthIn(max = 210.dp) else Modifier).fillMaxWidth().height(height).clearAndSetSemantics {}) {
         // Board units are dp: the phone is 36x64 at x 4, each tablet 62x38 at the right edge, 42 apart.
-        val u = 1.dp.toPx()
+        val count = maxOf(tablets.size, 1)
+        // Compact shrinks the whole drawing when the tablets would not fit in its height.
+        val u = if (compact) minOf(1.dp.toPx(), size.height / maxOf(64f, (count - 1) * 42f + 38f)) else 1.dp.toPx()
         val phoneTop = size.height / 2 - 32 * u
         val tabletLeft = size.width - 66 * u
-        val count = maxOf(tablets.size, 1)
         val firstTabletTop = (size.height - (count - 1) * 42 * u - 38 * u) / 2
         val lineStart = Offset(46 * u, size.height / 2)
         for (i in 0 until count) {
