@@ -55,7 +55,8 @@ public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifi
     val popIn = rememberOnce(linkingIn, tween(SfMotion.POP_MILLIS, easing = LinearEasing), delayMillis = SfMotion.STATE_CHANGE_MILLIS)
     val morph = rememberOnce(snapped, tween(SfMotion.MORPH_MILLIS, easing = SfMotion.easing))
     val bump = rememberOnce(snapped, tween(SfMotion.POP_MILLIS, easing = SfMotion.easing), delayMillis = SfMotion.MORPH_MILLIS)
-    Canvas(modifier.then(gate.modifier).then(if (compact) Modifier.widthIn(max = 210.dp) else Modifier).fillMaxWidth().height(height).clearAndSetSemantics {}) {
+    val width = if (compact) Modifier.widthIn(max = SfSizes.linkIllustrationCompactMaxWidth) else Modifier
+    Canvas(modifier.then(gate.modifier).then(width).fillMaxWidth().height(height).clearAndSetSemantics {}) {
         // Board units are dp: the phone is 36x64 at x 4, each tablet 62x38 at the right edge, 42 apart.
         val count = maxOf(tablets.size, 1)
         // Compact shrinks the whole drawing when the tablets would not fit in its height.
