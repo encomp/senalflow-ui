@@ -3,6 +3,7 @@ package com.senalflow.ui
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,6 +21,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
 import com.senalflow.ui.tokens.SfSizes
@@ -29,6 +31,8 @@ import com.senalflow.ui.tokens.SfSpacing
  * A row to pick or leave out (StartTitle board's "Play on" rows): a check box, [headline] and an optional [supporting]
  * line. The whole row toggles. A null [onCheckedChange] is the not-selectable look: faded, and read out as disabled.
  * It has no background of its own; put the rows on a card.
+ * [trailing] (such as an "In the trip" chip) sits at the row's end, under the text above 150 % font so the text keeps its
+ * width; it is part of the row's one click target and of what TalkBack reads, so give it no click of its own.
  */
 @Composable
 public fun SfCheckRow(
@@ -37,9 +41,12 @@ public fun SfCheckRow(
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
     supporting: String? = null,
+    trailing: (@Composable () -> Unit)? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     val corner = MaterialTheme.shapes.small
+    // As SfListItem: at large font sizes trailing content would squeeze the text to a sliver.
+    val trailingBelow = trailing != null && LocalDensity.current.fontScale > 1.5f
     val on by animateFloatAsState(if (checked) 1f else 0f, MaterialTheme.motionScheme.fastEffectsSpec(), label = "check")
     Row(
         modifier
@@ -64,7 +71,9 @@ public fun SfCheckRow(
         Column(Modifier.weight(1f)) {
             Text(headline, style = MaterialTheme.typography.titleMedium)
             if (supporting != null) Text(supporting, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
+            if (trailingBelow) Box(Modifier.fillMaxWidth().padding(top = SfSpacing.xs), contentAlignment = Alignment.CenterEnd) { trailing?.invoke() }
         }
+        if (!trailingBelow) trailing?.invoke()
     }
 }
 

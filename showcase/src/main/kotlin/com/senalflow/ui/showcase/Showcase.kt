@@ -191,7 +191,7 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfLevelBars(active = true)
             SfLevelBars(active = false)
             SfMediaTile(badge = "47 min")
-            SfMediaTile(badge = null)
+            SfMediaTile(badge = null, saved = true)
         }
         Text("SfTabletBadge and SfTitleTile", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         Row(horizontalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
@@ -265,7 +265,7 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         Text("SfCheckRow", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         var picked by remember { mutableStateOf(true) }
         SfCard(Modifier.fillMaxWidth()) {
-            SfCheckRow("Ethan's tablet", picked, { picked = it }, supporting = "Online")
+            SfCheckRow("Ethan's tablet", picked, { picked = it }, supporting = "Online", trailing = { SfChip("In the trip") })
             SfCheckRow("Nate's tablet", false, null, supporting = "Out of range")
         }
         Text("SfAppCheckRow", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
