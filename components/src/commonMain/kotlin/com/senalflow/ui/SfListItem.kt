@@ -44,7 +44,7 @@ import com.senalflow.ui.tokens.SfSpacing
 /**
  * A card row: optional [leading] icon on a tile (teal when [leadingActive], grey otherwise), headline,
  * optional supporting line (crossfading when it changes), optional trailing content (under the text above 150 % font, or when
- * the text beside it would get under 120 dp, as in a narrow grid cell). Tappable when [onClick] is set.
+ * the text beside it would get under 108 dp, as in a narrow grid cell). Tappable when [onClick] is set.
  * [leadingTone] Warning paints the tile amber. [leadingText] draws a letter on the tile when [leading] is null; [leadingImage]
  * (an app icon) wins over both. [highlight] tints the row, bumps it once and fades the tint (see [rememberListItemHighlight]).
  * [minHeight] is the row's least height. [leadingImageSize] is the side of the app icon or letter tile (an [SfAppIcon]); Warning also
@@ -153,8 +153,11 @@ private fun WarningBadge(iconSize: Dp, modifier: Modifier) {
     }
 }
 
-/** Least width the headline and supporting line keep beside the trailing content before it moves under them. */
-private val MIN_TEXT_BESIDE_TRAILING = 120.dp
+/**
+ * Least width the headline and supporting line keep beside the trailing content before it moves under them. A 268 dp grid cell
+ * leaves its text 100 dp (moves under); a phone row with a Play button leaves 113 dp (stays beside).
+ */
+private val MIN_TEXT_BESIDE_TRAILING = 108.dp
 
 private const val BADGE = 0.4f
 private const val BADGE_GLYPH = 0.7f
