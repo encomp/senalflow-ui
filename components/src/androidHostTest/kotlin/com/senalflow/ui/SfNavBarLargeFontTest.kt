@@ -53,7 +53,7 @@ class SfNavBarLargeFontTest {
             val icon = bounds(NAV_ICON_TAG, 2)
             val pill = bounds(NAV_BADGE_TAG, 0)
             // The pill may only touch the icon's top end corner (its design overlap), never reach across the glyph.
-            assertTrue("scale $scale badge $badge: pill $pill covers icon $icon", pill.left >= icon.right - dp(OVERLAP_DP))
+            assertTrue("scale $scale badge $badge: pill $pill covers icon $icon", pill.left >= icon.right - dp(allowed(scale)))
             assertTrue("scale $scale badge $badge: pill $pill below the icon's top half $icon", pill.top <= icon.center.y)
         }
     }
@@ -65,7 +65,7 @@ class SfNavBarLargeFontTest {
             set(scale, badge)
             val icon = bounds(NAV_ICON_TAG, 2)
             val pill = bounds(NAV_BADGE_TAG, 0)
-            assertTrue("rtl scale $scale badge $badge: pill $pill covers icon $icon", pill.right <= icon.left + dp(OVERLAP_DP))
+            assertTrue("rtl scale $scale badge $badge: pill $pill covers icon $icon", pill.right <= icon.left + dp(allowed(scale)))
             assertTrue("rtl scale $scale badge $badge: pill $pill is far from icon $icon", icon.left - pill.right <= dp(OVERLAP_DP))
         }
     }
@@ -109,6 +109,10 @@ class SfNavBarLargeFontTest {
             assertTrue("$label is cut: ${r.size} vs ${r.multiParagraph.width}", !r.didOverflowWidth)
         }
     }
+
+    // At 100 % the small pill may tuck 4 dp over the icon's corner (the board); once text is scaled up the taller pill would
+    // reach down over the glyph's end (seen on the phone at 200 %, #82), so it sits clear of the icon.
+    private fun allowed(scale: Float) = if (scale > 1f) 0f else OVERLAP_DP
 
     private fun bounds(tag: String, index: Int): Rect =
         compose.onAllNodesWithTag(tag, useUnmergedTree = true)[index].fetchSemanticsNode().boundsInRoot

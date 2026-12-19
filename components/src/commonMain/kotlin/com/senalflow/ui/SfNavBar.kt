@@ -194,7 +194,7 @@ private fun NavItem(item: SfNavItem, selected: Boolean, onClick: () -> Unit, mod
             SideEffect { last[0] = item.badge ?: 0 }
             Box(Modifier.size(SfSizes.icon).testTag(NAV_ICON_TAG).sfBump(item.badge, rose).sfBump(full, full)) {
                 SfIconImage(item.icon, null, Modifier.size(SfSizes.icon), tint)
-                if (item.badge != null) NavBadge(item.badge, Modifier.align(Alignment.TopStart).growingAwayFromIcon())
+                if (item.badge != null) NavBadge(item.badge, Modifier.align(Alignment.TopStart).growingAwayFromIcon(scaled = LocalDensity.current.fontScale > 1f))
             }
         }
         Text(
@@ -223,12 +223,13 @@ internal const val NAV_BADGE_TAG = "sfNavBadge"
 internal const val NAV_LABEL_TAG = "sfNavLabel"
 
 /**
- * The count's start edge sits [SfSizes.navBadgeOutX] short of the pill's old far edge: where a one-digit pill always
- * started. A wider pill (two digits, "99+", large font) grows to the end and down, away from the icon, never over it
- * (#82). offset and the alignment mirror in right-to-left layouts.
+ * Where the count starts: at 100 % text, [SfSizes.navBadgeOutX] short of a one-digit pill's far edge, tucked over the
+ * icon's corner as on the board; with [scaled] text the taller pill would reach down over the glyph, so it starts at the
+ * icon's edge. Either way a wider pill (two digits, "99+") grows to the end and down, away from the icon (#82).
+ * offset and the alignment mirror in right-to-left layouts.
  */
-private fun Modifier.growingAwayFromIcon() =
-    offset(SfSizes.icon + SfSizes.navBadgeOutX - SfSizes.navBadgeMin, -SfSizes.navBadgeOutY)
+private fun Modifier.growingAwayFromIcon(scaled: Boolean) =
+    offset(if (scaled) SfSizes.icon else SfSizes.icon + SfSizes.navBadgeOutX - SfSizes.navBadgeMin, -SfSizes.navBadgeOutY)
         .wrapContentSize(Alignment.TopStart, unbounded = true)
 
 private fun badgeText(count: Int) = if (count > 99) "99+" else count.toString()
@@ -238,10 +239,10 @@ private fun NavBadge(count: Int, modifier: Modifier) {
     val colors = MaterialTheme.colorScheme
     Box(
         modifier
+            .testTag(NAV_BADGE_TAG) // the whole pill, its padding included
             .defaultMinSize(SfSizes.navBadgeMin, SfSizes.navBadgeMin)
             .background(colors.primary, CircleShape)
             .padding(horizontal = SfSpacing.xs)
-            .testTag(NAV_BADGE_TAG)
             .clearAndSetSemantics {},
         contentAlignment = Alignment.Center,
     ) { Text(badgeText(count), color = colors.onPrimary, style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.ExtraBold)) }
