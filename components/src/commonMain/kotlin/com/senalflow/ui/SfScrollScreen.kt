@@ -62,7 +62,11 @@ private fun ScrollColumn(
     val topArea = remember {
         movableContentOf {
             currentTop?.let { area ->
-                Column(Modifier.fillMaxWidth().onSizeChanged { topPx = it.height }, verticalArrangement = Arrangement.spacedBy(SfSpacing.s), content = area)
+                Column(
+                    Modifier.fillMaxWidth().onSizeChanged { topPx = it.height },
+                    verticalArrangement = Arrangement.spacedBy(SfSpacing.s),
+                    content = area,
+                )
             }
         }
     }

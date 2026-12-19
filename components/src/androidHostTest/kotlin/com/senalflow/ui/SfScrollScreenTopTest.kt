@@ -55,7 +55,9 @@ class SfScrollScreenTopTest {
     @Test
     @Config(qualifiers = "w900dp-h400dp-xxhdpi")
     fun readable_width_off_uses_the_whole_width() {
-        compose.setContent { SfTheme(false, reducedMotion = true) { Sample(stripHeight = 80.dp, readableWidth = false, size = DpSize(900.dp, 400.dp)) } }
+        compose.setContent {
+            SfTheme(false, reducedMotion = true) { Sample(stripHeight = 80.dp, readableWidth = false, size = DpSize(900.dp, 400.dp)) }
+        }
         val strip = compose.onNodeWithTag("strip").fetchSemanticsNode().size.width
         assertEquals(with(compose.density) { (900.dp - SfSpacing.m * 2).roundToPx() }, strip)
         compose.onRoot().captureRoboImage("screenshots/sfScrollScreen_fullWidth_light.png")
