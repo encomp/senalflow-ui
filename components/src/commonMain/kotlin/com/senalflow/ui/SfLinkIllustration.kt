@@ -48,7 +48,7 @@ public fun SfLinkIllustration(linked: List<Boolean>, modifier: Modifier = Modifi
     val colors = MaterialTheme.colorScheme
     val height = if (compact) SfSizes.linkIllustrationCompact else if (tablets.size > 2) SfSizes.linkIllustrationTall else SfSizes.linkIllustration
     val gate = rememberLoopGate()
-    val run = gate.running(moving && tablets.indices.any { tablets[it] && it !in snapped })
+    val run = steady(gate.running(moving && tablets.indices.any { tablets[it] && it !in snapped }))
     // One loop per dot, shared by every linked line; at rest the dots sit at a quarter, half and three quarters.
     val dots = List(DOTS) { rememberLoop(SfMotion.linkDot(it), rest = (it + 1f) / (DOTS + 1), run = run) }
     val line = rememberOnce(linkingIn, tween(SfMotion.STATE_CHANGE_LONG_MILLIS, easing = SfMotion.easing))

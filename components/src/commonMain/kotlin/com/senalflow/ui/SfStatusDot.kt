@@ -20,7 +20,7 @@ import com.senalflow.ui.tokens.SfSizes
 public fun SfStatusDot(online: Boolean, modifier: Modifier = Modifier, contentDescription: String, live: Boolean = online) {
     val colors = MaterialTheme.colorScheme
     val gate = rememberLoopGate()
-    val ping = rememberLoop(SfMotion.ping, rest = 1f, run = gate.running(online && live))
+    val ping = rememberLoop(SfMotion.ping, rest = 1f, run = steady(gate.running(online && live)))
     Canvas(modifier.then(gate.modifier).size(SfSizes.statusDot).clearAndSetSemantics { this.contentDescription = contentDescription }) {
         if (online) {
             // st-ping: scale 1 to 2.8 while fading 0.55 to 0; at rest (1) it is gone.

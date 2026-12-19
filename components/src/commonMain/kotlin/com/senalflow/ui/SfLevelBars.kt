@@ -26,7 +26,8 @@ import com.senalflow.ui.tokens.SfSizes
 public fun SfLevelBars(active: Boolean, modifier: Modifier = Modifier, still: Boolean = false) {
     val colors = MaterialTheme.colorScheme
     val gate = rememberLoopGate()
-    val bars = List(BARS) { rememberLoop(SfMotion.levelBar(it), rest = 1f, run = gate.running(active && !still)) }
+    val moving = steady(gate.running(active && !still))
+    val bars = List(BARS) { rememberLoop(SfMotion.levelBar(it), rest = 1f, run = moving) }
     // The board's 300 ms change of height and color between active and inactive.
     val on by animateFloatAsState(if (active) 1f else 0f, MaterialTheme.motionScheme.defaultEffectsSpec(), label = "active")
     val width = SfSizes.levelBarWidth * BARS + SfSizes.levelBarGap * (BARS - 1)

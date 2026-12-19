@@ -28,7 +28,7 @@ import com.senalflow.ui.tokens.SfSizes
 public fun SfEmptyTile(modifier: Modifier = Modifier, breathing: Boolean = true) {
     val colors = MaterialTheme.colorScheme
     val gate = rememberLoopGate()
-    val breathe = rememberLoop(SfMotion.breathe, rest = 0f, run = gate.running(breathing))
+    val breathe = rememberLoop(SfMotion.breathe, rest = 0f, run = steady(gate.running(breathing)))
     Box(
         modifier
             .then(gate.modifier)
