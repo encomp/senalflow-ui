@@ -85,6 +85,16 @@ class SemanticsTest {
         assertTrue("$hold", hold != null && hold!! >= SfMotion.UNDO_MILLIS)
     }
 
+    @Test fun compact_link_illustration_is_silent_and_short() {
+        set { Box(Modifier.width(340.dp)) { Box(Modifier.testTag("compact")) { SfLinkIllustration(listOf(true, false, true), compact = true) } } }
+        assertEquals(listOf<String>(), spoken("compact").map { it.config.toString() })
+        val size = compose.onNodeWithTag("compact", useUnmergedTree = true).fetchSemanticsNode().size
+        with(compose.density) {
+            assertTrue("${size.height} px", size.height <= 64.dp.roundToPx())
+            assertTrue("${size.width} px", size.width <= 210.dp.roundToPx())
+        }
+    }
+
     @Test fun loops_are_out_of_the_tree() {
         set {
             Column {
