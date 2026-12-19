@@ -32,13 +32,14 @@ public fun SfDialog(
 /**
  * A dialog with your own [content] under [title], such as steps and a field, and a confirm button. With [dismissLabel]
  * there is also a dismiss button; without it the dialog has one button, and a tap outside or back still calls [onDismiss].
+ * A null [confirmLabel] leaves only the dismiss button: a menu whose actions are in [content].
  */
 @Composable
 public fun SfDialog(
     title: String,
     onDismiss: () -> Unit,
-    confirmLabel: String,
-    onConfirm: () -> Unit,
+    confirmLabel: String?,
+    onConfirm: () -> Unit = {},
     dismissLabel: String? = null,
     content: @Composable () -> Unit,
 ) {
@@ -51,7 +52,7 @@ public fun SfDialog(
 @Composable
 internal fun SfDialogCard(
     title: String,
-    confirmLabel: String,
+    confirmLabel: String?,
     onConfirm: () -> Unit,
     dismissLabel: String?,
     onDismiss: () -> Unit,
@@ -64,7 +65,7 @@ internal fun SfDialogCard(
             content()
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(SfSpacing.s, Alignment.End)) {
                 if (dismissLabel != null) SfButton(dismissLabel, onDismiss, variant = SfButtonVariant.Text)
-                SfButton(confirmLabel, onConfirm, variant = if (destructive) SfButtonVariant.Danger else SfButtonVariant.Filled)
+                if (confirmLabel != null) SfButton(confirmLabel, onConfirm, variant = if (destructive) SfButtonVariant.Danger else SfButtonVariant.Filled)
             }
         }
     }

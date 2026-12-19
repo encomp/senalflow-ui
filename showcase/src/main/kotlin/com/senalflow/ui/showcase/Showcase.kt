@@ -72,6 +72,7 @@ import com.senalflow.ui.SfSyncLine
 import com.senalflow.ui.SfCardTone
 import com.senalflow.ui.SfCrossfade
 import com.senalflow.ui.SfCheckRow
+import com.senalflow.ui.SfAppCheckRow
 import com.senalflow.ui.SfRadioRow
 import com.senalflow.ui.SfDivider
 import com.senalflow.ui.SfExpandHeader
@@ -101,6 +102,7 @@ import com.senalflow.ui.SfTextField
 import com.senalflow.ui.SfTextStyle
 import com.senalflow.ui.SfTheme
 import com.senalflow.ui.tokens.SfCodeStyle
+import com.senalflow.ui.tokens.SfSizes
 import com.senalflow.ui.tokens.SfSpacing
 
 /** Every component, light then dark, with the palette roles to check against the Palette board. */
@@ -266,6 +268,16 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
             SfCheckRow("Ethan's tablet", picked, { picked = it }, supporting = "Online")
             SfCheckRow("Nate's tablet", false, null, supporting = "Out of range")
         }
+        Text("SfAppCheckRow", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
+        var netflixDone by remember { mutableStateOf(false) }
+        SfCard(Modifier.fillMaxWidth()) {
+            SfAppCheckRow(
+                "Netflix", "Profile icon, top right.\nPick the Kids profile.", netflixDone, { netflixDone = it },
+                { SfButton("Open Netflix", {}, variant = SfButtonVariant.Tonal) },
+                leading = { SfAppIcon(null, "Netflix", SfSizes.listItemImageTile) }, tag = "New",
+                problem = if (netflixDone) null else "No Kids profile yet",
+            )
+        }
         Text("SfRadioRow", style = MaterialTheme.typography.titleMedium, color = colors.onBackground)
         var chosen by remember { mutableStateOf(0) }
         SfCard(Modifier.fillMaxWidth().selectableGroup()) {
@@ -388,6 +400,14 @@ private fun Panel(darkTheme: Boolean, title: String) = SfTheme(darkTheme = darkT
         if (showContentDialog) {
             SfDialog("Can't play this yet", { showContentDialog = false }, "OK", { showContentDialog = false }) {
                 SfText("This app's links can't be started from here yet.", tone = SfTextTone.Muted)
+            }
+        }
+        var showMenuDialog by remember { mutableStateOf(false) }
+        SfButton("Show a menu dialog", { showMenuDialog = true }, variant = SfButtonVariant.Tonal)
+        if (showMenuDialog) {
+            SfDialog("Grown-ups", { showMenuDialog = false }, confirmLabel = null, dismissLabel = "Cancel") {
+                SfButton("Kids profiles", { showMenuDialog = false }, Modifier.fillMaxWidth())
+                SfButton("Pair with a new phone", { showMenuDialog = false }, Modifier.fillMaxWidth(), variant = SfButtonVariant.Tonal)
             }
         }
     }

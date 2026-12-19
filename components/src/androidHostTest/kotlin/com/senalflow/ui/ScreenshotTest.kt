@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.Modifier
 import com.senalflow.ui.testing.captureStill
+import com.senalflow.ui.tokens.SfSizes
 import com.senalflow.ui.tokens.SfSpacing
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -132,10 +133,27 @@ class ScreenshotTest {
     @Test fun sfStepRow_waiting_light() = capture("sfStepRow_waiting_light") { SfTheme(false) { OnBackground { StepSample(SfStepState.Waiting) } } }
     @Test fun sfStepRow_waiting_dark() = capture("sfStepRow_waiting_dark") { SfTheme(true) { OnBackground { StepSample(SfStepState.Waiting) } } }
 
+    // The Player is a tablet app: the row is drawn 600 dp wide, as on a tablet in portrait.
+    @Test @Config(qualifiers = "w640dp-h480dp-xxhdpi") fun sfAppCheckRow_light() = capture("sfAppCheckRow_light") { SfTheme(false) { OnBackground { AppCheckSample() } } }
+    @Test @Config(qualifiers = "w640dp-h480dp-xxhdpi") fun sfAppCheckRow_dark() = capture("sfAppCheckRow_dark") { SfTheme(true) { OnBackground { AppCheckSample() } } }
+    @Test @Config(qualifiers = "w640dp-h480dp-xxhdpi") fun sfAppCheckRow_checked() = capture("sfAppCheckRow_checked") { SfTheme(false) { OnBackground { AppCheckSample(checked = true, tag = "New") } } }
+    @Test @Config(qualifiers = "w640dp-h480dp-xxhdpi") fun sfAppCheckRow_tag() = capture("sfAppCheckRow_tag") { SfTheme(false) { OnBackground { AppCheckSample(tag = "Reinstalled") } } }
+    @Test @Config(qualifiers = "w640dp-h480dp-xxhdpi") fun sfAppCheckRow_problem() = capture("sfAppCheckRow_problem") { SfTheme(false) { OnBackground { AppCheckSample(problem = "No Kids profile yet") } } }
+    @Test @Config(qualifiers = "w640dp-h480dp-xxhdpi") fun sfAppCheckRow_tag_dark() = capture("sfAppCheckRow_tag_dark") { SfTheme(true) { OnBackground { AppCheckSample(tag = "Reinstalled") } } }
+    @Test @Config(qualifiers = "w640dp-h480dp-xxhdpi") fun sfAppCheckRow_problem_dark() = capture("sfAppCheckRow_problem_dark") { SfTheme(true) { OnBackground { AppCheckSample(problem = "No Kids profile yet") } } }
+    @Test @Config(qualifiers = "w640dp-h800dp-xxhdpi") fun sfAppCheckRow_font200() = capture("sfAppCheckRow_font200") {
+        SfTheme(false) { OnBackground { CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, fontScale = 2f)) { AppCheckSample(tag = "New", problem = "No Kids profile yet") } } }
+    }
+    @Test @Config(qualifiers = "w640dp-h480dp-xxhdpi") fun sfAppCheckRow_reduced() = capture("sfAppCheckRow_reduced") {
+        SfTheme(false, reducedMotion = true) { OnBackground { AppCheckSample(checked = true, tag = "New", problem = "No Kids profile yet") } }
+    }
+
     @Test fun sfDialog_content_light() = capture("sfDialog_content_light") { SfTheme(false) { OnBackground { ContentDialogSample() } } }
     @Test fun sfDialog_content_dark() = capture("sfDialog_content_dark") { SfTheme(true) { OnBackground { ContentDialogSample() } } }
     @Test fun sfDialog_one_button_light() = capture("sfDialog_one_button_light") { SfTheme(false) { OnBackground { OneButtonDialogSample() } } }
     @Test fun sfDialog_one_button_dark() = capture("sfDialog_one_button_dark") { SfTheme(true) { OnBackground { OneButtonDialogSample() } } }
+    @Test fun sfDialog_menu_light() = capture("sfDialog_menu_light") { SfTheme(false) { OnBackground { MenuDialogSample() } } }
+    @Test fun sfDialog_menu_dark() = capture("sfDialog_menu_dark") { SfTheme(true) { OnBackground { MenuDialogSample() } } }
 
     @Test fun sfText_ellipsis_light() = capture("sfText_ellipsis_light") { SfTheme(false) { OnBackground { EllipsisSample() } } }
     @Test fun sfText_ellipsis_dark() = capture("sfText_ellipsis_dark") { SfTheme(true) { OnBackground { EllipsisSample() } } }
@@ -408,6 +426,24 @@ private fun OneButtonDialogSample() = Box(Modifier.width(320.dp)) {
     SfDialogCard("Can't play this yet", "OK", {}, null, {}, destructive = false) {
         SfText("This app's links can't be started from here yet.", tone = SfTextTone.Muted)
     }
+}
+
+@Composable
+private fun MenuDialogSample() = Box(Modifier.width(320.dp)) {
+    SfDialogCard("Grown-ups", null, {}, "Cancel", {}, destructive = false) {
+        Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
+            SfButton("Kids profiles", {}, Modifier.fillMaxWidth())
+            SfButton("Pair with a new phone", {}, Modifier.fillMaxWidth(), variant = SfButtonVariant.Tonal)
+        }
+    }
+}
+
+@Composable
+private fun AppCheckSample(checked: Boolean = false, tag: String? = null, problem: String? = null) = SfCard(Modifier.width(600.dp)) {
+    SfAppCheckRow(
+        "Netflix", "Profile icon, top right.\nPick the Kids profile.", checked, {}, { SfButton("Open Netflix", {}, variant = SfButtonVariant.Tonal) },
+        leading = { SfAppIcon(null, "Netflix", SfSizes.listItemImageTile) }, tag = tag, problem = problem,
+    )
 }
 
 @Composable
