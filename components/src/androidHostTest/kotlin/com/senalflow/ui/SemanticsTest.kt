@@ -1,5 +1,7 @@
 package com.senalflow.ui
 
+import org.junit.Assert.assertTrue
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import android.view.accessibility.AccessibilityManager
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
@@ -201,6 +203,25 @@ class SemanticsTest {
         assertEquals(ImeAction.Default, compose.onNodeWithTag("without").fetchSemanticsNode().config.getOrNull(SemanticsProperties.ImeAction))
     }
 
+    // The keyboard gets the field's capitalization (Words for a name); left out, it asks for none, as before.
+    @Test fun text_field_capitalization_reaches_the_keyboard() {
+        lateinit var view: android.view.View
+        set {
+            view = androidx.compose.ui.platform.LocalView.current
+            Column {
+                SfTextField("", {}, "Name", Modifier.testTag("words"), capitalization = KeyboardCapitalization.Words)
+                SfTextField("", {}, "Plain", Modifier.testTag("plain"))
+            }
+        }
+        fun inputType(tag: String): Int {
+            compose.onNodeWithTag(tag).performClick()
+            compose.waitForIdle()
+            return android.view.inputmethod.EditorInfo().also { compose.runOnIdle { view.onCreateInputConnection(it) } }.inputType
+        }
+        assertTrue(inputType("words") and android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS != 0)
+        assertEquals(0, inputType("plain") and android.text.InputType.TYPE_MASK_FLAGS and android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS)
+    }
+
     @Test fun done_runs_callback_and_hides_keyboard() {
         var done = 0
         var hidden = 0
@@ -291,4 +312,4 @@ class SemanticsTest {
     }
 }
 
-private val TEST_ONLY = setOf("Shape", "BackgroundColor", "TestTag")
+internal val TEST_ONLY = setOf("Shape", "BackgroundColor", "TestTag")

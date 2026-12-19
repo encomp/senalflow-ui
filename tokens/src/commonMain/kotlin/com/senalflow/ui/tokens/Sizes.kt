@@ -53,6 +53,11 @@ public object SfSizes {
     public val mediaTileCorner: Dp = 10.dp
     public val mediaTileInset: Dp = 5.dp
 
+    /** AlreadySaved board A1: the saved tile's round check badge, its check, and how far it sits past the tile's corner. */
+    public val mediaTileSavedBadge: Dp = 26.dp
+    public val mediaTileSavedCheck: Dp = 14.dp
+    public val mediaTileSavedOut: Dp = 6.dp
+
     /** Remote board: the 10-second skip buttons beside the play button, and their icon. */
     public val skipButton: Dp = 56.dp
     public val skipIcon: Dp = 34.dp

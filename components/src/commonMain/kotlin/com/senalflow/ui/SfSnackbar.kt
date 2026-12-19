@@ -64,6 +64,13 @@ public fun Long.sfRecommendedHold(): Long? {
     return manager.calculateRecommendedTimeoutMillis(this, containsIcons = false, containsText = true, containsControls = true)
 }
 
+/** How long a snackbar with no action stays: this many milliseconds, or longer if the user's accessibility timeout says so; never null. */
+@Composable
+internal fun Long.sfRecommendedNoteHold(): Long {
+    val manager = LocalAccessibilityManager.current ?: return this
+    return manager.calculateRecommendedTimeoutMillis(this, containsIcons = false, containsText = true, containsControls = false)
+}
+
 /**
  * The Undo snackbar (J29, Motion picks board): [message] and an [actionLabel] button on an inverse card, at most 560 dp
  * wide, rising 24 dp and fading in over [SfMotion.STATE_CHANGE_MILLIS]. Place it at the bottom of the content, above
@@ -71,15 +78,26 @@ public fun Long.sfRecommendedHold(): Long? {
  * [sfRecommendedHold]) it calls [onTimeout]; null holds until the user acts. A swipe down also calls [onTimeout].
  * TalkBack reads the message once (polite live region); the message offers the action and "Dismiss" as custom actions,
  * and the action stays a button of its own.
+ * A null [actionLabel] is a note with no action ("Added to Mia's trip"): there is nothing to wait for, so a null
+ * [holdMillis] still times out, after the accessible timeout of a text-only message ([sfRecommendedNoteHold]).
  */
 @Composable
-public fun SfSnackbar(message: String, actionLabel: String, onAction: () -> Unit, onTimeout: () -> Unit, holdMillis: Long?, modifier: Modifier = Modifier) {
+public fun SfSnackbar(
+    message: String,
+    actionLabel: String? = null,
+    onAction: () -> Unit = {},
+    onTimeout: () -> Unit,
+    holdMillis: Long?,
+    modifier: Modifier = Modifier,
+) {
     val colors = MaterialTheme.colorScheme
     val timeout by rememberUpdatedState(onTimeout)
     val action by rememberUpdatedState(onAction)
-    LaunchedEffect(holdMillis) {
-        if (holdMillis != null) {
-            delay(holdMillis)
+    val noteHold = SfMotion.UNDO_MILLIS.toLong().sfRecommendedNoteHold()
+    val hold = if (actionLabel == null) holdMillis ?: noteHold else holdMillis
+    LaunchedEffect(hold) {
+        if (hold != null) {
+            delay(hold)
             timeout()
         }
     }
@@ -120,16 +138,14 @@ public fun SfSnackbar(message: String, actionLabel: String, onAction: () -> Unit
                     // The message is what TalkBack focuses, so the action and dismiss live here; with touch
                     // exploration the hold is null, and this is the only way to dismiss.
                     liveRegion = LiveRegionMode.Polite
-                    customActions = listOf(
-                        CustomAccessibilityAction(actionLabel) { action(); true },
-                        CustomAccessibilityAction(DISMISS_LABEL) { timeout(); true },
-                    )
+                    val dismiss = CustomAccessibilityAction(DISMISS_LABEL) { timeout(); true }
+                    customActions = if (actionLabel == null) listOf(dismiss) else listOf(CustomAccessibilityAction(actionLabel) { action(); true }, dismiss)
                     dismiss { timeout(); true }
                 },
                 color = colors.inverseOnSurface,
                 style = MaterialTheme.typography.bodyMedium,
             )
-            SfContentRipple {
+            if (actionLabel != null) SfContentRipple {
                 TextButton(onAction, colors = ButtonDefaults.textButtonColors(contentColor = colors.inversePrimary)) {
                     Text(actionLabel, fontWeight = FontWeight.Bold)
                 }
