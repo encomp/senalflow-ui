@@ -32,6 +32,7 @@ function validate(y) {
     if (!PLATFORMS.includes(name)) throw new Error(`unknown platform "${name}"`);
     if (v !== null && (typeof v !== 'object' || Array.isArray(v))) throw new Error(`platform "${name}" must be a map`);
     if (v?.mode !== undefined && !MODES.includes(v.mode)) throw new Error(`unknown mode "${v.mode}" for "${name}"`);
+    if (name === 'web' && v?.mode === 'compile-only') throw new Error('compile-only is not used for web');
     platforms[name] = { ...v };
   }
   const docs = y.docs ?? [];

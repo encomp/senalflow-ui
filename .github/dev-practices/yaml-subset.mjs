@@ -1,4 +1,4 @@
-// Tiny YAML subset: 2-space block maps/lists, inline {} and [], # comments, quoted scalars (no escapes).
+// Tiny YAML subset: 2-space block maps/lists, inline {} and [], # comments, quoted scalars (no escapes), plain null/~.
 const fail = (n, why) => { throw new Error(`line ${n}: ${why}`); };
 const BAD_KEYS = ['__proto__', 'constructor', 'prototype'];
 
@@ -65,10 +65,10 @@ function scalar(raw, n) {
     const body = s.slice(1, -1).trim();
     if (s[0] === '[') return body ? splitTop(body, ',', n).map((x) => scalar(x, n)) : [];
     const obj = {};
-    if (body) for (const p of splitTop(body, ',', n)) { const [k, v] = pair(p.trim(), n); put(obj, k, v ?? '', n); }
+    if (body) for (const p of splitTop(body, ',', n)) { const [k, v] = pair(p.trim(), n); put(obj, k, v === undefined ? '' : v, n); }
     return obj;
   }
-  return s;
+  return s === 'null' || s === '~' ? null : s;
 }
 
 // "key: value" -> [key, value-or-undefined]
