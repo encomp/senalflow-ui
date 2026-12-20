@@ -106,11 +106,12 @@ public fun rememberSfLoopGate(): SfLoopGate = remember { SfLoopGate() }
 /**
  * A looping value from 0 to 1 per [spec] while [active], this gate's [SfLoopGate.modifier] is on screen and motion is
  * not reduced; otherwise [rest]. Read it in draw or graphicsLayer only (never in composition), so a frame redraws the
- * node and recomposes nothing.
+ * node and recomposes nothing. [settle] for a steady state (playing, linked): it rests after [SfMotion.SETTLE_MILLIS]
+ * until a touch or a change; never for a waiting or problem state.
  */
 @Composable
-public fun SfLoopGate.loop(spec: InfiniteRepeatableSpec<Float>, rest: Float = 0f, active: Boolean = true): State<Float> =
-    rememberLoop(spec, rest, gate.running(active))
+public fun SfLoopGate.loop(spec: InfiniteRepeatableSpec<Float>, rest: Float = 0f, active: Boolean = true, settle: Boolean = false): State<Float> =
+    rememberLoop(spec, rest, gate.running(active).let { if (settle) steady(it) else it })
 
 /** Whether a looping component is on screen; loops run only then (no work off screen). */
 internal class LoopGate {

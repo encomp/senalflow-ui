@@ -30,6 +30,7 @@ public final class com/senalflow/ui/tokens/SfMotion {
 	public static final field MORPH_MILLIS I
 	public static final field POP_MILLIS I
 	public static final field PRESS_MILLIS I
+	public static final field SETTLE_MILLIS I
 	public static final field SHAKE_MILLIS I
 	public static final field SHEET_MILLIS I
 	public static final field STATE_CHANGE_LONG_MILLIS I

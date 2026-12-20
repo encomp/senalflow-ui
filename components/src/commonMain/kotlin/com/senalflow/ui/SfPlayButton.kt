@@ -115,7 +115,8 @@ private fun PlayButton(
     val breathing = gate.running(enabled && !playing && !still)
     val breathe = rememberLoop(SfMotion.breathe, rest = 0f, run = breathing)
     val shadow = playShadow(if (playing) PlayState.Playing else if (breathing) PlayState.Breathing else PlayState.Paused)
-    val halos = List(HALOS) { rememberLoop(SfMotion.halo(it), rest = 1f, run = gate.running(enabled && playing && !still)) }
+    val haloing = steady(gate.running(enabled && playing && !still))
+    val halos = List(HALOS) { rememberLoop(SfMotion.halo(it), rest = 1f, run = haloing) }
     val shown by animateFloatAsState(if (playing) 1f else 0f, motion.defaultEffectsSpec(), label = "icon")
     val turn by animateFloatAsState(if (playing) 1f else 0f, motion.defaultSpatialSpec(), label = "turn")
     val interaction = remember { MutableInteractionSource() }

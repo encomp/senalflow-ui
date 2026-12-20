@@ -52,6 +52,9 @@ public object SfMotion {
     public val breathe: InfiniteRepeatableSpec<Float> =
         infiniteRepeatable(tween(1400, easing = loopEasing), RepeatMode.Reverse)
 
+    /** A steady loop (playing, linked) rests after this long without a touch or a change; waiting loops never do (07-motion). */
+    public const val SETTLE_MILLIS: Int = 20_000
+
     public const val HALO_MILLIS: Int = 2400
     public const val HALO_SPACING_MILLIS: Int = 1200
 

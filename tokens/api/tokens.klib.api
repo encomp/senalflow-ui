@@ -76,6 +76,8 @@ final object com.senalflow.ui.tokens/SfMotion { // com.senalflow.ui.tokens/SfMot
         final fun <get-POP_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.POP_MILLIS.<get-POP_MILLIS>|<get-POP_MILLIS>(){}[0]
     final const val PRESS_MILLIS // com.senalflow.ui.tokens/SfMotion.PRESS_MILLIS|{}PRESS_MILLIS[0]
         final fun <get-PRESS_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.PRESS_MILLIS.<get-PRESS_MILLIS>|<get-PRESS_MILLIS>(){}[0]
+    final const val SETTLE_MILLIS // com.senalflow.ui.tokens/SfMotion.SETTLE_MILLIS|{}SETTLE_MILLIS[0]
+        final fun <get-SETTLE_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.SETTLE_MILLIS.<get-SETTLE_MILLIS>|<get-SETTLE_MILLIS>(){}[0]
     final const val SHAKE_MILLIS // com.senalflow.ui.tokens/SfMotion.SHAKE_MILLIS|{}SHAKE_MILLIS[0]
         final fun <get-SHAKE_MILLIS>(): kotlin/Int // com.senalflow.ui.tokens/SfMotion.SHAKE_MILLIS.<get-SHAKE_MILLIS>|<get-SHAKE_MILLIS>(){}[0]
     final const val SHEET_MILLIS // com.senalflow.ui.tokens/SfMotion.SHEET_MILLIS|{}SHEET_MILLIS[0]

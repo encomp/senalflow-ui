@@ -219,7 +219,7 @@ public final class com/senalflow/ui/SfMediaTileKt {
 
 public final class com/senalflow/ui/SfMotionSupportKt {
 	public static final fun SfPlayOnce (Ljava/lang/Object;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
-	public static final fun loop (Lcom/senalflow/ui/SfLoopGate;Landroidx/compose/animation/core/InfiniteRepeatableSpec;FZLandroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;
+	public static final fun loop (Lcom/senalflow/ui/SfLoopGate;Landroidx/compose/animation/core/InfiniteRepeatableSpec;FZZLandroidx/compose/runtime/Composer;II)Landroidx/compose/runtime/State;
 	public static final fun rememberSfLoopGate (Landroidx/compose/runtime/Composer;I)Lcom/senalflow/ui/SfLoopGate;
 	public static final fun sfBump (Landroidx/compose/ui/Modifier;Ljava/lang/Object;Z)Landroidx/compose/ui/Modifier;
 	public static final fun sfEnter (Landroidx/compose/ui/Modifier;ILcom/senalflow/ui/SfEnter;)Landroidx/compose/ui/Modifier;
