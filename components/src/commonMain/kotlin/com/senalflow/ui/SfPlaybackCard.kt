@@ -56,7 +56,8 @@ public sealed interface SfPlaybackState {
  * [progress], in 0..1, and [positionText] are read only while the line and time draw, so a tick never recomposes the
  * card, changes its layout or makes TalkBack re-read it. [skips] false shows the skips disabled. [group] holds the
  * letters of a group's tablets, drawn as stacked dots; empty for one tablet. [badge], if set, is a chip after the name,
- * such as "Active", read with the card. [appIcon], if set (a 20 dp [SfAppIcon]), sits before the show and service line; decoration.
+ * such as "Active", read with the card. [timeline] false drops the time and progress line, for an app that reports no
+ * position. [appIcon], if set (a 20 dp [SfAppIcon]), sits before the show and service line; decoration.
  * The card formats nothing and holds no words of its own: [stateLabel] is TalkBack's state for the card ("Playing",
  * "Pausing", "Out of reach"), [playLabel], [backLabel] and [forwardLabel] name the buttons.
  * Motion: only a [SfPlaybackState.Waiting] card loops (its play button's halo or breathe); a confirmed one tints teal
@@ -91,6 +92,7 @@ public fun SfPlaybackCard(
     announceNow: Boolean = false,
     badge: String? = null,
     appIcon: (@Composable () -> Unit)? = null,
+    timeline: Boolean = true,
 ) {
     val tone = when (state) {
         is SfPlaybackState.Confirmed -> SfCardTone.Success
@@ -120,6 +122,7 @@ public fun SfPlaybackCard(
                     bump = { bump.value },
                     skips = skips,
                     buttons = buttons,
+                    timeline = timeline,
                 )
             }
         }

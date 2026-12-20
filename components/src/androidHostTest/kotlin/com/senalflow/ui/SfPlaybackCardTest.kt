@@ -259,6 +259,20 @@ class SfPlaybackCardTest {
     }
 
     private fun List<ImageBitmap>.still() = all { it.same(first()) }
+
+    // An app that reports no position (Prime Video) gets no time and no bar, not a 0:00 that counts up by itself.
+    @Test fun no_timeline_drops_the_time_and_bar_but_keeps_the_buttons() {
+        set {
+            androidx.compose.foundation.layout.Column {
+                PlaybackSample(modifier = Modifier.width(360.dp).testTag("with"))
+                PlaybackSample(timeline = false, playing = false, modifier = Modifier.width(360.dp).testTag("without"))
+            }
+        }
+        val with = compose.onNodeWithTag("with").fetchSemanticsNode().size.height
+        val without = compose.onNodeWithTag("without").fetchSemanticsNode().size.height
+        assertTrue("card without a timeline is shorter: $with vs $without", without < with)
+        compose.onNodeWithContentDescription("Play The Sea Explorers on Nate's tablet").assertHasClickAction()
+    }
 }
 
 private const val CARD = "card"

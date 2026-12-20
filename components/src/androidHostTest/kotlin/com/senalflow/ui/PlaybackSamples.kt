@@ -18,6 +18,7 @@ internal fun PlaybackSample(
     appIcon: (@Composable () -> Unit)? = null,
     modifier: Modifier = Modifier.width(360.dp),
     position: () -> String = { "3:40" },
+    timeline: Boolean = true,
 ) = SfPlaybackCard(
     name = if (group.isEmpty()) "Nate's tablet" else "Ethan + Nate · Started together",
     show = "The Sea Explorers",
@@ -46,6 +47,7 @@ internal fun PlaybackSample(
     announceNow = announceNow,
     badge = badge,
     appIcon = appIcon,
+    timeline = timeline,
 )
 
 internal val PAUSING = SfPlaybackState.Waiting("pausing…")
