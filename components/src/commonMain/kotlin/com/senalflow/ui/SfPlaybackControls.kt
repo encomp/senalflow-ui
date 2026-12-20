@@ -37,7 +37,7 @@ internal class PlaybackButtons(
 
 /**
  * The card's progress line and its back 10 / play / forward 10 row (CardsSkips board). Only the play button may loop,
- * while [waiting]; [bump] is its scale, read only in its layer, held by the card so a retry's controls bump too.
+ * while [waiting]; [timeline] false leaves out the times and the line. [bump] is its scale, read only in its layer, held by the card so a retry's controls bump too.
  */
 @Composable
 internal fun PlaybackControls(
@@ -49,10 +49,11 @@ internal fun PlaybackControls(
     bump: () -> Float,
     skips: Boolean,
     buttons: PlaybackButtons,
+    timeline: Boolean = true,
 ) = Column(verticalArrangement = Arrangement.spacedBy(SfSpacing.s)) {
     // The times tick every second; inside the card's live region they would be read out each time, so they stay visual.
     // The position is only drawn, in a box sized once, so a tick changes no layout and TalkBack gets no event.
-    Row(
+    if (timeline) Row(
         Modifier.fillMaxWidth().clearAndSetSemantics {},
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(SfSpacing.s),

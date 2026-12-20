@@ -38,6 +38,8 @@ class SfPlaybackCardScreenshotTest {
     @Test fun badge_light() = shot("badge_light", dark = false) { PlaybackSample(badge = "Active") }
     @Test fun badge_dark() = shot("badge_dark", dark = true) { PlaybackSample(badge = "Active") }
     @Test fun badge_fontScale2() = shot("badge_fontScale2", dark = false) { Scaled { PlaybackSample(badge = "Active", modifier = Modifier) } }
+    @Test fun no_timeline_light() = shot("no_timeline_light", dark = false) { PlaybackSample(timeline = false, skips = false) }
+    @Test fun no_timeline_dark() = shot("no_timeline_dark", dark = true) { PlaybackSample(timeline = false, skips = false) }
     @Test fun ready_fontScale2() = shot("ready_fontScale2", dark = false) { Scaled { PlaybackSample(modifier = Modifier) } }
     @Test fun problem_fontScale2() =
         shot("problem_fontScale2", dark = false) { Scaled { PlaybackSample(OUT_OF_REACH, modifier = Modifier) } }
