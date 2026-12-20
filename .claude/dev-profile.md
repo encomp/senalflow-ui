@@ -8,8 +8,8 @@ This repo is a design system that apps build on (Compose Multiplatform, package 
 
 ## Motion contract (what apps can count on)
 - One central object per screen carries the state.
-- Three states. Waiting stays alive (a slow loop such as the halo or breathe). Success morphs to teal (MORPH_MILLIS) and bumps once (POP_MILLIS). A problem turns amber, says the reason and offers one way out; it never shakes.
-- Only the central object may loop, so a screen has at most one loop. Loops settle after SETTLE_MILLIS.
+- Three states. Waiting stays alive (a slow loop such as the halo or breathe). Success morphs to teal (MORPH_MILLIS) and bumps once (POP_MILLIS). A problem turns amber, says the reason and offers one way out; a problem state never shakes (SHAKE_MILLIS is only for a wrong entry).
+- Only the central object may loop, so a screen has at most one loop. Steady loops (playing, linked) rest after SETTLE_MILLIS; waiting loops never do.
 - Reduced motion keeps every state change (colour, shape, text) and drops the movement.
 
 ## Accessibility numbers

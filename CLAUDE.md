@@ -13,7 +13,7 @@ Public Compose Multiplatform design system for Edgar's apps (Showtrip first). Ap
 
 ## Design system promises
 Apps rely on these. Details and token names: .claude/dev-profile.md.
-- Motion: one central object per screen. Three states: waiting stays alive; success morphs to teal and bumps once; a problem turns amber with the reason and one way out, and never shakes.
+- Motion: one central object per screen. Three states: waiting stays alive; success morphs to teal and bumps once; a problem turns amber with the reason and one way out, and never shakes (the shake is only for a wrong entry).
 - Only the central object may loop (one loop per screen).
 - All durations come from SfMotion tokens, never raw numbers.
 - Reduced motion keeps every state change and drops the movement.
