@@ -2,6 +2,24 @@
 
 Public Compose Multiplatform design system for Edgar's apps (Showtrip first). Apache-2.0. Package com.senalflow.ui, components prefixed Sf.
 
+## Essentials (dev-practices)
+- Don't block on Edgar: decide, then record each call as `Ruling: <what> — <why> — <cost if wrong>` in docs/rulings/<plan>.md. Only hands-on or irreversible steps (devices plugged or unplugged, sign-ins, Play uploads, production, deleting data) wait for his typed yes.
+- An approved plan covers its commits, push, PR and merge to main once CI is green.
+- Fix every bug you find while building, now: failing test first, fix in the same branch.
+- Test first; never skip, ignore or weaken a test to go green.
+- Stop emulators and other heavy processes you started as soon as you're done; never stop ones you didn't start.
+- Plain English in docs and messages.
+- Full rules: the dev-practices plugin (enabled in .claude/settings.json; core plus the pack skills) and .claude/dev-profile.md for this repo's own rules. If the plugin isn't loaded, read https://github.com/encomp/claude-plugins/tree/main/plugins/dev-practices.
+
+## Design system promises
+Apps rely on these. Details and token names: .claude/dev-profile.md.
+- Motion: one central object per screen. Three states: waiting stays alive; success morphs to teal and bumps once; a problem turns amber with the reason and one way out, and never shakes (the shake is only for a wrong entry).
+- Only the central object may loop (one loop per screen).
+- All durations come from SfMotion tokens, never raw numbers.
+- Reduced motion keeps every state change and drops the movement.
+- Accessibility: 48 dp touch targets; 4.5:1 contrast in light and dark; 200% font with nothing cut off; colour is never the only signal; a state change is announced once (polite live region).
+- Components first: apps build screens only from Sf components. A new visual piece lands here first, with its showcase entry, Roborazzi light and dark screenshots of each state, and a semantics test.
+
 ## Rules
 - Material 3 under the hood; apps use only Sf* components, never Material directly.
 - :car is Android-only (Car App Library 1.7.0 exactly, no iOS targets); it takes colours from :tokens and has host tests, no screenshots.
@@ -19,7 +37,6 @@ Public Compose Multiplatform design system for Edgar's apps (Showtrip first). Ap
 ## Tests
 - Test first. Screenshot tests fail before the component exists; record with recordRoborazziAndroidHostTest and look at every PNG.
 
-## Rules from Edgar
-- An approved plan covers its local commits on a branch. Ask Edgar, in his own typed words, before: code edits outside an approved plan, pushes, PRs, creating repos, anything destructive.
+## Working agreement
 - Smallest complete change. A known limit gets a comment: // shortcut: <limit>, <when to upgrade>.
 - Plain English in docs and messages.
