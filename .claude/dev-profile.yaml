@@ -1,0 +1,5 @@
+platforms:
+  android: {}
+  ios: { mode: compile-only }
+rules: .claude/dev-profile.md
+docs: [CLAUDE.md]

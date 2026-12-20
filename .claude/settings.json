@@ -1,4 +1,15 @@
 {
+  "extraKnownMarketplaces": {
+    "encomp-plugins": {
+      "source": {
+        "source": "github",
+        "repo": "encomp/claude-plugins"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "dev-practices@encomp-plugins": true
+  },
   "permissions": {
     "allow": [
       "Bash(./gradlew *)",

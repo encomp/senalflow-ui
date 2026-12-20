@@ -5,6 +5,16 @@ on:
   pull_request:
 
 jobs:
+  dev-profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/dev-practices/check-profile.mjs .
+
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 90
